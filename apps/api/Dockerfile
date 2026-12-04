@@ -1,5 +1,6 @@
 # Build from the repo root: docker build -f apps/api/Dockerfile .
 FROM node:22-alpine AS base
+RUN apk add --no-cache openssl
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /app
 
@@ -9,10 +10,12 @@ COPY packages ./packages
 COPY apps/api ./apps/api
 RUN pnpm install --frozen-lockfile --filter @mermok/api...
 RUN pnpm --filter @mermok/shared build && pnpm --filter @mermok/api build
-RUN pnpm deploy --filter @mermok/api --prod /out && cp -r apps/api/dist apps/api/prisma /out/ \
+# Not --prod: the prisma CLI (generate, migrate deploy) and ts-node (seed) are devDependencies
+RUN pnpm deploy --filter @mermok/api /out && cp -r apps/api/dist apps/api/prisma /out/ \
   && cd /out && npx prisma generate
 
 FROM node:22-alpine AS run
+RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app/apps/api
 COPY --from=build /out ./
