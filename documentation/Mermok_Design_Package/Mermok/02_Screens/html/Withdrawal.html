@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermok — Withdraw from contract (§ 356a BGB)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&amp;family=Jost:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf7f2;color:#2a211c;font-family:'Jost','IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#8a4f2a}a:hover{color:#2a211c}
+*{box-sizing:border-box}
+.serif{font-family:'Cormorant Garamond','Noto Naskh Arabic',Georgia,serif}
+.wrap{max-width:1288px;margin:0 auto;padding:0 24px}
+.ann{background:#2a211c;color:#fbf7f2;font-size:13px;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.02em}
+.hd{height:84px;border-bottom:1px solid #e6d6c8;background:#fbf7f2}
+.hd-in{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2a211c;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.08em}
+.logo-m{width:34px;height:34px;border:2px solid #2a211c;border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:0}
+.nav{display:flex;gap:34px;font-size:14px;font-weight:500}
+.nav a{color:#4b3f37;text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:4px}
+.nav a.on{color:#2a211c;box-shadow:inset 0 -2px 0 #b8723f}
+.acts{display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;border-radius:999px;display:inline-grid;place-items:center;background:transparent;border:0;color:#2a211c;position:relative;cursor:pointer;text-decoration:none}
+.ibb{background:#fff;border:1px solid #e6d6c8}
+.ibd{background:#2a211c;color:#fbf7f2}
+.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#b8723f;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
+.lang{height:36px;padding:0 12px;border:1px solid #e6d6c8;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;background:#fff;color:#2a211c}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2a211c;color:#fbf7f2}.btn-p:hover{background:#3d3029;color:#fbf7f2}
+.btn-s{background:transparent;color:#2a211c;border-color:#c9b29f}.btn-s:hover{border-color:#2a211c;color:#2a211c}
+.btn-sm{height:42px;padding:0 20px;font-size:14px}
+.btn-w{width:100%}
+.lnk{color:#8a4f2a;font-weight:500;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a4f2a;margin:0 0 12px}
+.h1{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:48px;line-height:54px;margin:0}
+.h2{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:40px;line-height:46px;margin:0}
+.h3{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:28px;line-height:34px;margin:0}
+.h4{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:22px;line-height:28px;margin:0}
+.body{font-size:16px;line-height:26px;color:#4b3f37;margin:0}
+.sm{font-size:14px;line-height:22px;color:#4b3f37;margin:0}
+.muted{color:#76675c}
+.cap{font-size:12px;line-height:16px;color:#76675c}
+.sec{padding:88px 0}
+.sec-t{display:flex;align-items:center;justify-content:center;gap:24px;text-align:center;margin-bottom:48px}
+.sec-t i{display:block;height:1px;width:120px;background:#dba67c}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);overflow:hidden;position:relative;text-decoration:none;color:#2a211c;display:block}
+.card-f{box-shadow:0 0 0 1px rgba(219,166,124,.6),0 12px 36px rgba(184,114,63,.22)}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ecdfd3}
+.card-b{padding:16px 20px 20px;text-align:center}
+.card-n{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:20px;line-height:26px;margin:0 0 4px}
+.card-m{font-size:13px;color:#76675c;display:inline-flex;align-items:center;gap:6px}
+.card-p{font-size:17px;font-weight:600;margin-top:8px}
+.card .ib{position:absolute;top:12px;right:12px;background:#fff;border:1px solid #e6d6c8}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:#f6e4d4;color:#8a4f2a}
+.badge-d{background:#2a211c;color:#fbf7f2}.badge-g{background:#e3f0e7;color:#2f6b47}.badge-m{background:#ecdfd3;color:#76675c}.badge-w{background:#fbecd6;color:#8c5a0b}
+.card .badge{position:absolute;top:22px;left:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+.panel{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:14px;font-weight:500;color:#2a211c}
+.inp{height:50px;padding:0 16px;border:1px solid #e6d6c8;border-radius:8px;background:#fff;font-family:inherit;font-size:15px;color:#2a211c;width:100%}
+.inp::placeholder{color:#76675c}
+textarea.inp{height:132px;padding:14px 16px;resize:vertical}
+.err{font-size:13px;color:#a63a28;display:flex;gap:6px;align-items:center}
+.inp-e{border-color:#a63a28}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:22px;color:#4b3f37}
+.chk input{width:20px;height:20px;accent-color:#2a211c;margin:1px 0 0;flex:none}
+.rc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #e6d6c8;border-radius:10px;background:#fff;font-size:15px}
+.rc-on{border:2px solid #2a211c;padding:17px 19px}
+.rc input{accent-color:#2a211c;width:18px;height:18px}
+.qty{display:inline-flex;align-items:center;height:48px;border:1px solid #c9b29f;border-radius:999px;background:#fff}
+.qty button{width:44px;height:46px;border:0;background:none;font-size:20px;color:#2a211c;border-radius:999px;font-family:inherit}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.qty-s{height:40px}.qty-s button{height:38px;width:38px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:#dba67c}.dots i.on{width:22px;background:#b8723f}
+.crumb{display:flex;align-items:center;gap:10px;font-size:13px;color:#76675c;padding:24px 0}
+.crumb a{color:#4b3f37;text-decoration:none}
+.steps{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500}
+.st{display:flex;align-items:center;gap:10px;color:#76675c}
+.st b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9b29f;font-size:13px;background:#fff;color:#76675c}
+.st-d b{background:#b8723f;border-color:#b8723f;color:#fff}.st-d{color:#2a211c}
+.st-c b{background:#2a211c;border-color:#2a211c;color:#fbf7f2}.st-c{color:#2a211c}
+.st-l{width:56px;height:1px;background:#c9b29f}
+.sum{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);padding:28px}
+.sr{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#4b3f37}
+.st-tot{display:flex;justify-content:space-between;padding-top:16px;margin-top:10px;border-top:1px solid #e6d6c8;font-size:19px;font-weight:600;color:#2a211c}
+.bar{height:6px;background:#f6e4d4;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#b8723f}
+.acc{border-top:1px solid #e6d6c8}
+.acc-i{border-bottom:1px solid #e6d6c8}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:16px;font-weight:500;width:100%;background:none;border:0;font-family:inherit;color:#2a211c;text-align:left}
+.acc-b{padding:0 0 20px;font-size:14px;line-height:22px;color:#4b3f37}
+.ps{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:15px;font-weight:500;width:170px}
+.ps img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 5px #dba67c}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #e6d6c8;background:#fff;font-size:13px;font-weight:500;color:#2a211c}
+.chip-on{background:#2a211c;color:#fbf7f2;border-color:#2a211c}
+.ft{background:#f5ece3;margin-top:0}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:40px;padding:72px 0 56px}
+.ft h5{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:#2a211c}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ft li a{color:#4b3f37;text-decoration:none;font-size:14px}
+.ft-bot{border-top:1px solid #e6d6c8;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:#76675c}
+.ft-bot a{color:#4b3f37;text-decoration:none;font-size:12px}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{height:28px;padding:0 10px;border:1px solid #e6d6c8;border-radius:6px;background:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;color:#4b3f37}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tr{display:flex;gap:14px;align-items:center;font-size:14px;color:#4b3f37}
+.tr b{display:block;color:#2a211c;font-weight:600;font-size:15px}
+.tr .ic{width:48px;height:48px;border-radius:50%;background:#f6e4d4;color:#8a4f2a;display:grid;place-items:center;flex:none}
+.note{background:#fff8ef;border:1px dashed #dba67c;border-radius:10px;padding:14px 16px;font-size:13px;line-height:20px;color:#4b3f37}
+.show-m{display:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:#76675c;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #e6d6c8}
+.tbl td{padding:16px;border-bottom:1px solid #e6d6c8;color:#2a211c}
+[dir=rtl] .card .ib{right:auto;left:12px}[dir=rtl] .card .badge{left:auto;right:14px}[dir=rtl] .cnt{right:auto;left:2px}[dir=rtl] .acc-h{text-align:right}
+[dir=rtl] .flip{transform:scaleX(-1)}
+[dir=rtl] .tbl th{text-align:right}
+.hero-h{font-weight:500;font-size:68px;line-height:70px;margin:0;letter-spacing:-.01em}
+.vb-t{position:absolute;left:56px;top:50%;transform:translateY(-50%);max-width:400px;color:#fbf7f2}
+@media (max-width:1100px){.nav{gap:20px}.ft-top{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:900px){
+ .wrap{padding:0 20px}.nav,.hide-m{display:none !important}.burger{display:inline-grid}.show-m{display:flex}
+ .hd,.hd-in{height:64px}.logo{font-size:22px}.logo-m{width:28px;height:28px;font-size:16px}
+ .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g2,.split{grid-template-columns:1fr;gap:28px}
+ .trust{grid-template-columns:1fr 1fr;gap:16px}
+ .sec{padding:52px 0}.sec-t{margin-bottom:28px}.sec-t i{width:32px}
+ .h1{font-size:34px;line-height:40px}.h2{font-size:28px;line-height:34px}.h3{font-size:24px;line-height:30px}
+ .card-n{font-size:17px;line-height:22px}.card-b{padding:12px 12px 14px}.card-p{font-size:15px}
+ .ft-top{grid-template-columns:1fr 1fr;gap:28px;padding:48px 0 32px}
+ .ps{width:auto}.ps img{width:84px;height:84px}
+ .btn-wm{width:100%}
+ .hero-h{font-size:42px;line-height:46px}
+ .vb-t{left:24px;right:24px;top:auto;bottom:24px;transform:none}
+ .cb{grid-template-columns:1fr !important;gap:0 !important}.cb > div,.cb form{padding:24px !important}.cb form{grid-template-columns:1fr !important}
+ .thumbs{display:none !important}
+ .vb-play{top:28% !important;left:50% !important}
+ .tbl-wrap{overflow-x:auto}
+ .steps .st span{display:none}.st-l{width:28px}
+}
+</style>
+</head>
+<body>
+<div style="background:#fbf7f2">
+<div class="ann"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Free shipping in Germany on orders over €100 · Handmade in small batches</div><header class="hd"><div class="wrap hd-in">
+<div style="display:flex;align-items:center;gap:8px"><button class="ib burger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button><a class="logo" href="Main.html"><span class="logo-m">M</span>MERMOK</a></div>
+<nav class="nav" aria-label="Main"><a href="Main.html" class="on">Home</a><a href="Shop.html">Products<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="Manufacturing.html">Manufacturing</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="acts"><a class="ib" href="Search.html" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a><a class="ib hide-m" href="Wishlist.html" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a><a class="ib hide-m" href="Account.html" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a class="ib" href="Cart.html" aria-label="Cart, 2 items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cnt">2</span></a><span class="lang hide-m"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> EN <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+</div></header>
+<section class="wrap" style="padding-top:40px;padding-bottom:88px;max-width:880px"><nav class="crumb" aria-label="Breadcrumb" style="padding-top:0"><a href="Main.html">Home</a><svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Withdraw from contract</span></nav>
+<h1 class="h1">Withdraw from contract</h1><p class="body muted" style="margin-top:10px">You can withdraw from your purchase within 14 days of delivery without giving a reason. Fill in the form and confirm — you get an immediate receipt by email with date and time. <a href="#">Cancellation policy</a></p>
+<div style="margin-top:28px"><div class="steps"><div class="st st-c"><b>1</b><span>Your order</span></div><i class="st-l"></i><div class="st "><b>2</b><span>Choose items</span></div><i class="st-l"></i><div class="st "><b>3</b><span>Confirm withdrawal</span></div></div></div>
+<form class="panel" style="margin-top:28px;padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="fld"><span class="lbl">Order number *</span><input class="inp" value="MRK-2026-00031"></label>
+<label class="fld"><span class="lbl">Email used for the order *</span><input class="inp" value="anna.schmidt@example.de"></label>
+<label class="fld" style="grid-column:1 / -1"><span class="lbl">Full name *</span><input class="inp" value="Anna Schmidt"></label>
+<div style="grid-column:1 / -1"><span class="lbl">Items to withdraw *</span><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><label class="rc rc-on"><span style="display:flex;gap:14px;align-items:center"><input type="checkbox" checked style="accent-color:#2a211c;width:18px;height:18px"><img src="images/trio.jpg" alt="" style="width:52px;height:52px;border-radius:8px;object-fit:cover"><span><b>Trio Copper Candlestick</b><br><span class="cap">Delivered 05.11.2026 · withdrawal possible until 19.11.2026</span></span></span><b>€59.00</b></label></div></div>
+<label class="fld" style="grid-column:1 / -1"><span class="lbl">Reason (optional — helps us improve)</span><select class="inp"><option>Prefer not to say</option></select></label>
+<div class="note" style="grid-column:1 / -1">After “Withdraw from contract” the next screen shows a summary with a second button “Confirm withdrawal”. Both labels are fixed by § 356a BGB — do not rename them. No login required.</div>
+<button class="btn btn-p" type="button" style="grid-column:1 / -1">Withdraw from contract</button>
+</form></section>
+<footer class="ft"><div class="wrap">
+<div class="ft-top">
+<div style="display:flex;flex-direction:column;gap:18px"><a class="logo" href="Main.html"><span class="logo-m">M</span>MERMOK</a><p class="sm muted" style="max-width:260px">Hand-hammered copper homeware, made in small batches by artisans in Cairo.</p><div style="display:flex;gap:6px"><a class="ib ibb" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a><a class="ib ibb" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="ib ibb" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a class="ib ibb" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div></div>
+<div><h5>Shop</h5><ul><li><a href="Shop.html">Candleholders</a></li><li><a href="Shop.html">Table &amp; kitchen</a></li><li><a href="Shop.html">Decor &amp; vases</a></li><li><a href="Shop.html">Gifts</a></li></ul></div>
+<div><h5>Mermok</h5><ul><li><a href="About.html">About us</a></li><li><a href="Manufacturing.html">Manufacturing</a></li><li><a href="Contact.html">Contact &amp; custom orders</a></li><li><a href="Contact.html">FAQ</a></li></ul></div>
+<div><h5>Service</h5><ul><li><a href="#">Shipping &amp; payment</a></li><li><a href="#">Returns</a></li><li><a href="Withdrawal.html">Withdraw from contract</a></li><li><a href="#">Copper care guide</a></li></ul></div>
+<div style="display:flex;flex-direction:column;gap:14px"><h5 style="margin:0">Newsletter</h5><p class="sm muted">New pieces and workshop stories, once a month.</p><div style="display:flex;gap:8px"><label style="flex:1"><span class="sr">Email</span><input class="inp" placeholder="Email address" style="height:46px"></label><button class="btn btn-p btn-sm" style="height:46px">Subscribe</button></div><p class="cap">Double opt-in. Unsubscribe anytime. See our privacy policy.</p></div>
+</div>
+<div class="ft-bot"><span>© 2026 Mermok. All prices incl. VAT, plus shipping.</span><div style="display:flex;gap:18px;flex-wrap:wrap"><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms (AGB)</a><a href="#">Cancellation policy</a><a href="#">Accessibility</a><a href="#">Cookie settings</a></div><div class="pay"><span>PayPal</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Bank transfer</span></div></div>
+</div></footer>
+</div>
+</body>
+</html>

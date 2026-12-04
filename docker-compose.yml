@@ -1,0 +1,53 @@
+# Local development stack.
+#   Infra only:  pnpm infra:up   (postgres, mailpit) and run apps with `pnpm dev`
+#   Everything:  docker compose --profile apps up --build
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mermok
+      POSTGRES_PASSWORD: mermok
+      POSTGRES_DB: mermok
+    ports: ['5433:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mermok']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ['1025:1025', '8025:8025']
+
+  api:
+    profiles: [apps]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://mermok:mermok@postgres:5432/mermok
+      SMTP_HOST: mailpit
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes: [uploads:/app/apps/api/uploads]
+    ports: ['4000:4000']
+
+  web:
+    profiles: [apps]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    env_file: [.env]
+    environment:
+      API_INTERNAL_URL: http://api:4000
+    depends_on: [api]
+    ports: ['3000:3000']
+
+  admin:
+    profiles: [apps]
+    build: { context: ., dockerfile: apps/admin/Dockerfile }
+    env_file: [.env]
+    depends_on: [api]
+    ports: ['3001:3001']
+
+volumes:
+  pgdata:
+  uploads:

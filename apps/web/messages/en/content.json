@@ -1,0 +1,216 @@
+{
+  "manufacturing": {
+    "metaTitle": "Manufacturing – from raw material to heirloom",
+    "metaDescription": "Four steps, all by hand: how Mermok pieces are made in our Cairo workshop.",
+    "eyebrow": "Manufacturing",
+    "title": "From raw material to heirloom",
+    "lead": "Four steps, two pairs of hands, no shortcuts. Watch our artisans at work.",
+    "watch": "Watch the film · 2:40",
+    "processEyebrow": "The process",
+    "processTitle": "Four steps, all by hand",
+    "steps": {
+      "s1": {
+        "title": "Raw material",
+        "text": "We work with copper, brass, glass and gold leaf from selected Egyptian suppliers. Every material is checked and cut by hand to the pattern of the piece."
+      },
+      "s2": {
+        "title": "Shaped by hand",
+        "text": "Our artisans shape every piece with techniques passed down for generations — metal is hammered and chased, glass is mouth-blown and painted. That is why no two pieces are exactly alike."
+      },
+      "s3": {
+        "title": "Polishing & finishing",
+        "text": "Joints are silver-soldered, then the surface is polished in three stages. Customers choose a natural finish that patinates with time, a clear protective lacquer, or a darkened antique patina."
+      },
+      "s4": {
+        "title": "Final product",
+        "text": "Every piece is inspected, signed with the Mermok stamp and wrapped in recycled paper. Bestsellers wait in our EU stock so they reach you in 3–5 days."
+      }
+    },
+    "stats": {
+      "hours": "4–6 h",
+      "hoursLabel": "of hammering per candelabra",
+      "hammers": "30",
+      "hammersLabel": "hammers and stakes in use",
+      "purity": "100%",
+      "purityLabel": "handmade in Egypt",
+      "signed": "1",
+      "signedLabel": "artisan signs every piece"
+    },
+    "galleryEyebrow": "In the workshop",
+    "galleryTitle": "A look over the shoulder",
+    "galleryAlt1": "Copper sheets before cutting",
+    "galleryAlt2": "Hands hammering a copper form",
+    "galleryAlt3": "Polished copper pieces before final inspection",
+    "quotesEyebrow": "Voices from the workshop",
+    "quotesTitle": "What our artisans say",
+    "quotes": {
+      "q1": {
+        "text": "The copper tells me when it is done. You can hear it in the sound of the hammer.",
+        "author": "Hassan",
+        "role": "Coppersmith, 31 years in the workshop"
+      },
+      "q2": {
+        "text": "My father showed me the first pattern. Today I show it to my son.",
+        "author": "Mahmoud",
+        "role": "Third-generation coppersmith"
+      },
+      "q3": {
+        "text": "Polishing decides whether a piece feels warm or cold. It takes patience.",
+        "author": "Amal",
+        "role": "Finishing and final inspection"
+      }
+    },
+    "customEyebrow": "Made to order",
+    "customTitle": "Have something special in mind?",
+    "customText": "Custom sizes, engravings and larger orders for hotels and restaurants — made in 3–4 weeks.",
+    "customCta": "Send a custom request",
+    "customAlt": "Copper candelabra and napkin holder on a marble plinth"
+  },
+  "about": {
+    "metaTitle": "About us – handcrafts from Egypt",
+    "metaDescription": "Mermok is a family workshop from Old Cairo pairing Egyptian craftsmanship with modern living.",
+    "eyebrow": "About Mermok",
+    "title": "Heritage you can hold",
+    "lead": "Mermok is a family workshop from Old Cairo. We pair Egyptian craftsmanship — from copper and brass to glass and golden accents — with modern living, and bring it straight to homes in Germany.",
+    "heroAlt": "Mermok pieces on marble",
+    "valuesEyebrow": "What we stand for",
+    "valuesTitle": "Our values",
+    "values": {
+      "hand": {
+        "title": "Made by hand",
+        "text": "No machine shapes our pieces — each one carries the marks of the hands that made it."
+      },
+      "material": {
+        "title": "Honest material",
+        "text": "Real materials like copper, brass and glass — they age beautifully and last generations."
+      },
+      "last": {
+        "title": "Made to last",
+        "text": "Care guide included; we re-polish any Mermok piece at cost."
+      }
+    },
+    "storyEyebrow": "Our story",
+    "storyTitle": "From a bazaar stall to your table",
+    "storyP1": "[YOUR STORY — founding year, the founder, how the workshop grew. Two short paragraphs, real names and dates.]",
+    "storyP2": "Today 12 artisans work in our Cairo workshop, and a small team in Germany handles orders, shipping and service in German, English and Arabic.",
+    "storyAlt": "Hands hammering copper",
+    "numbers": {
+      "years": "Years of craft",
+      "artisans": "Artisans",
+      "copper": "Handmade"
+    },
+    "workshopEyebrow": "Inside the workshop",
+    "workshopTitle": "A day at Mermok",
+    "workshopAlt1": "Raw copper sheet",
+    "workshopAlt2": "Polishing a copper piece",
+    "workshopAlt3": "Artisan hammering a copper dome",
+    "explore": "Explore the collection"
+  },
+  "contact": {
+    "metaTitle": "Contact & custom orders",
+    "metaDescription": "Questions about a piece, an order or a custom request — write to us in German, English or Arabic.",
+    "title": "Contact & custom orders",
+    "lead": "Questions about a piece, an order or something made just for you — write to us in German, English or Arabic.",
+    "email": "Email",
+    "emailNote": "Answer within 1 business day",
+    "phone": "Phone",
+    "phoneNote": "Mon–Fri 9:00–17:00 CET",
+    "workshop": "Workshop",
+    "workshopNote": "Visits by appointment",
+    "languages": "German, English, Arabic",
+    "mapTitle": "Our workshop in Cairo",
+    "mapNote": "For your privacy we do not embed third-party maps.",
+    "faqEyebrow": "Good to know",
+    "faqTitle": "Frequently asked questions",
+    "faqAll": "See all questions"
+  },
+  "faq": {
+    "metaTitle": "Frequently asked questions",
+    "metaDescription": "Answers about shipping, returns, care and custom orders at Mermok.",
+    "eyebrow": "Good to know",
+    "title": "Frequently asked questions",
+    "lead": "Answers about shipping, returns, care and custom orders.",
+    "categories": {
+      "shipping": "Shipping",
+      "returns": "Returns & withdrawal",
+      "care": "Care",
+      "custom": "Custom orders"
+    },
+    "empty": "There are no questions yet.",
+    "moreTitle": "Your question is not here?",
+    "moreText": "Write to us — we reply within one business day.",
+    "moreCta": "Get in touch"
+  },
+  "withdrawal": {
+    "metaTitle": "Withdraw from contract",
+    "metaDescription": "Withdraw from your purchase online within 14 days of delivery and get an immediate receipt.",
+    "title": "Withdraw from contract",
+    "lead": "You can withdraw from your purchase within 14 days of delivery without giving a reason. Fill in the form and confirm — you get an immediate receipt by email with date and time.",
+    "policyLink": "Cancellation policy",
+    "stepOrder": "Your order",
+    "stepItems": "Choose items",
+    "stepConfirm": "Confirm withdrawal",
+    "orderNumber": "Order number",
+    "orderNumberPlaceholder": "MRK-2026-00031",
+    "email": "Email used for the order",
+    "name": "Full name",
+    "items": "Items to withdraw (optional)",
+    "itemsHint": "Leave empty to withdraw from the whole order.",
+    "itemsPlaceholder": "e.g. Trio Copper Candlestick",
+    "itemsAll": "Whole order",
+    "reason": "Reason (optional — helps us improve)",
+    "reasons": {
+      "none": "Prefer not to say",
+      "changedMind": "I changed my mind",
+      "notAsExpected": "Not as expected",
+      "damaged": "Arrived damaged",
+      "late": "Delivery too late",
+      "other": "Other reason"
+    },
+    "required": "Required",
+    "submit": "Withdraw from contract",
+    "noLogin": "No login required.",
+    "summaryTitle": "Please check and confirm your withdrawal",
+    "summaryText": "By clicking “Confirm withdrawal” you declare your withdrawal from the following contract.",
+    "confirm": "Confirm withdrawal",
+    "back": "Edit details",
+    "sending": "Sending …",
+    "doneTitle": "We received your withdrawal",
+    "doneText": "We received your withdrawal on {date}. A confirmation has been sent to {email}.",
+    "doneUnmatched": "We could not match the order number automatically. Our team will review your withdrawal and get back to you.",
+    "doneNext": "We will be in touch with return instructions.",
+    "reference": "Reference",
+    "home": "Back to home"
+  },
+  "legal": {
+    "updated": "Last updated: {date}"
+  },
+  "newsletter": {
+    "metaTitle": "Newsletter subscription",
+    "confirming": "Confirming your subscription …",
+    "successTitle": "Thank you for subscribing",
+    "successText": "From now on you will receive new pieces and workshop stories once a month.",
+    "failureTitle": "This link is invalid or has expired",
+    "failureText": "Please subscribe again using the form in the footer.",
+    "missingTitle": "No confirmation link found",
+    "missingText": "Please open the link from our email.",
+    "home": "Back to home"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page has lost its shine",
+    "text": "The page you are looking for was moved or no longer exists. Try a search or start from our collection.",
+    "searchLabel": "Search the shop",
+    "searchPlaceholder": "Search for candelabras, vases …",
+    "home": "Back to home",
+    "shop": "Shop all pieces",
+    "popularEyebrow": "Popular right now",
+    "popularTitle": "Our bestsellers"
+  },
+  "error": {
+    "title": "Something went wrong here",
+    "text": "Please try again in a moment. If the problem persists, write to us at hello@mermok.de.",
+    "retry": "Try again",
+    "home": "Back to home"
+  }
+}

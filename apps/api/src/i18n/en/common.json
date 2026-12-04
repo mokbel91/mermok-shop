@@ -1,0 +1,78 @@
+{
+  "auth": {
+    "invalidCredentials": "Email address or password is incorrect.",
+    "emailTaken": "An account already exists for this email address.",
+    "resetInvalid": "This link is invalid or has expired."
+  },
+  "errors": {
+    "notFound": "Not found.",
+    "outOfStock": "This item is no longer available in the requested quantity.",
+    "cartEmpty": "Your cart is empty.",
+    "invalidTransition": "This status change is not allowed.",
+    "missingTranslations": "Translations missing before publishing: {locales}",
+    "orderNotFound": "We could not find an order with this number and email address.",
+    "spam": "Your message could not be sent."
+  },
+  "delivery": {
+    "DHL_STANDARD": "DHL Standard",
+    "DHL_EXPRESS": "DHL Express"
+  },
+  "email": {
+    "footer": "Mermok · Oriental décor & handcrafts from Egypt · hello@mermok.de · All prices incl. VAT.",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "giftWrap": "Gift wrap",
+    "total": "Total",
+    "vatIncluded": "Included VAT (19%):",
+    "withdrawalHint": "You can withdraw from this contract within 14 days of receiving the goods via “Withdraw from contract” on mermok.de.",
+    "passwordReset": {
+      "subject": "Reset your password",
+      "body": "You asked for a new password for your Mermok account. The link is valid for one hour.",
+      "cta": "Set a new password"
+    },
+    "orderReceived": {
+      "subject": "We received your order request {number}",
+      "intro": "Thank you for your order request {number}. This is not yet a binding order.",
+      "next": "We check availability and shipping and send you a confirmation with payment details within one business day."
+    },
+    "orderConfirmed": {
+      "subject": "Order {number} confirmed – payment details",
+      "intro": "Good news: your order {number} is available and reserved for you.",
+      "paymentTitle": "How to pay",
+      "paymentDefault": "Please transfer the total within 7 days quoting your order number. You will receive our bank details in a separate email shortly; we are also happy to send a PayPal invoice."
+    },
+    "orderPaid": {
+      "subject": "Payment received for {number}",
+      "body": "Thank you, we have received your payment for order {number}. We are preparing your shipment."
+    },
+    "orderShipped": {
+      "subject": "Your order {number} is on its way",
+      "body": "Your order {number} has been handed to DHL.",
+      "cta": "Track your parcel",
+      "tracking": "Tracking number"
+    },
+    "orderCompleted": {
+      "subject": "Order {number} completed",
+      "body": "We hope your piece from Egypt brings you joy. You can find care instructions at mermok.de at any time."
+    },
+    "orderCancelled": {
+      "subject": "Order {number} cancelled",
+      "body": "Your order request {number} has been cancelled. If you have any questions, simply reply to this email."
+    },
+    "withdrawalReceipt": {
+      "subject": "Confirmation of your withdrawal ({number})",
+      "body": "We confirm receipt of your withdrawal from contract {number}. We will be in touch with return instructions.",
+      "receivedAt": "Received on",
+      "items": "Items concerned"
+    },
+    "inquiryReceived": {
+      "subject": "We received your message",
+      "body": "Thank you, {name}. We will reply within one business day."
+    },
+    "newsletterConfirm": {
+      "subject": "Please confirm your subscription",
+      "body": "Please confirm that you would like to receive the Mermok newsletter. Without confirmation you will not receive any emails.",
+      "cta": "Confirm subscription"
+    }
+  }
+}

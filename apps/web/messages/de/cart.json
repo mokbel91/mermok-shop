@@ -1,0 +1,31 @@
+{
+  "metaTitle": "Warenkorb",
+  "loading": "Warenkorb wird geladen …",
+  "title": "Ihr Warenkorb",
+  "count": "({count, plural, one {# Artikel} other {# Artikel}})",
+  "empty": {
+    "title": "Ihr Warenkorb ist leer",
+    "text": "Entdecken Sie unsere handgefertigten Stücke aus Ägypten.",
+    "cta": "Kollektion entdecken"
+  },
+  "unitPrice": "Stückpreis {price}",
+  "removeItem": "{name} entfernen",
+  "giftWrap": "Geschenkverpackung mit handgeschriebener Karte (+{price})",
+  "summary": "Bestellübersicht",
+  "freeShippingAway": "Noch <b>{amount}</b> bis zum kostenlosen Versand.",
+  "freeShippingReached": "Ihre Bestellung wird kostenlos versendet.",
+  "freeShippingProgress": "Fortschritt bis zum kostenlosen Versand",
+  "subtotal": "Zwischensumme ({count, plural, one {# Artikel} other {# Artikel}})",
+  "shipping": "Versand ({method})",
+  "free": "Kostenlos",
+  "giftWrapLine": "Geschenkverpackung",
+  "total": "Gesamt",
+  "vat": "inkl. {rate} % MwSt. ({amount})",
+  "delivery": "Lieferzeit {min}–{max} Werktage",
+  "checkout": "Weiter zur Kasse",
+  "phase1Note": "Sie senden uns eine Bestellanfrage – wir bestätigen die Verfügbarkeit und senden Ihnen die Zahlungsinformationen (PayPal oder Überweisung) innerhalb von 24 Stunden per E-Mail. Jetzt wird nichts berechnet.",
+  "methods": {
+    "DHL_STANDARD": "DHL Standard",
+    "DHL_EXPRESS": "DHL Express"
+  }
+}

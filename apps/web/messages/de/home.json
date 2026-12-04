@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Orientalische Deko & Handwerk aus Ägypten",
+    "description": "Vasen, goldene Akzente, Kupfer- und Messingwaren, Kerzenständer und Teesets – direkt aus Ägypten zu Ihnen nach Hause. Kostenloser Versand in Deutschland ab 100 €."
+  },
+  "hero": {
+    "eyebrow": "Handgefertigt in Ägypten · Seit 1987",
+    "title": "Ägyptisches Handwerk trifft modernes Wohnen",
+    "tagline": "Herkunft. Design. Eleganz.",
+    "text": "Orientalische Deko & Handwerk aus Ägypten: Vasen, goldene Akzente, Kupfer- und Messingwaren, Kerzenständer und Teesets – direkt aus Ägypten zu Ihnen nach Hause.",
+    "cta": "Kollektion entdecken",
+    "secondary": "So entsteht ein Stück",
+    "imageAlt": "Kupferkandelaber und Serviettenhalter auf einem Marmorsockel",
+    "bestseller": "Bestseller"
+  },
+  "featured": {
+    "eyebrow": "Die Kollektion",
+    "title": "Ausgewählte Stücke",
+    "viewAll": "Alle {count} Stücke ansehen"
+  },
+  "categories": {
+    "eyebrow": "Nach Kategorie einkaufen",
+    "title": "Finden Sie Ihr Stück"
+  },
+  "story": {
+    "eyebrow": "Unsere Geschichte",
+    "title": "Drei Generationen ägyptisches Handwerk",
+    "text": "Mermok begann in einer kleinen Werkstatt in Alt-Kairo. Bis heute wird jedes Stück von Hand gefertigt – wir haben nur moderne Formen hinzugefügt und einen Shop, der sie an Ihren Tisch in Deutschland bringt.",
+    "imageAlt": "Kupfervase mit Olivenzweigen",
+    "years": "Jahre Handwerk",
+    "artisans": "Kunsthandwerker",
+    "copper": "Handgefertigt",
+    "cta": "Unsere Geschichte lesen"
+  },
+  "contact": {
+    "title": "Kontakt aufnehmen",
+    "text": "Haben Sie eine Frage oder einen besonderen Wunsch – Gravur, Sondergrößen, Bestellungen für Hotels und Restaurants? Wir antworten innerhalb eines Werktags.",
+    "workshop": "Werkstatt: {address}"
+  }
+}

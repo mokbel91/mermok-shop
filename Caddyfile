@@ -1,0 +1,31 @@
+{
+	email {$ACME_EMAIL:ops@mermok.de}
+}
+
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	encode zstd gzip
+}
+
+{$WEB_DOMAIN:mermok.de}, www.{$WEB_DOMAIN:mermok.de} {
+	import security
+	@www host www.{$WEB_DOMAIN:mermok.de}
+	redir @www https://{$WEB_DOMAIN:mermok.de}{uri} 301
+	reverse_proxy web:3000
+}
+
+admin.{$WEB_DOMAIN:mermok.de} {
+	import security
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy admin:3001
+}
+
+api.{$WEB_DOMAIN:mermok.de} {
+	import security
+	reverse_proxy api:4000
+}

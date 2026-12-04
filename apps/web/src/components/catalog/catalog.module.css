@@ -1,0 +1,102 @@
+.galleryMain {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-cream-200);
+  touch-action: pan-y;
+}
+
+.thumbs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.thumb {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 96px;
+  height: 96px;
+  background: var(--color-cream-200);
+  cursor: pointer;
+  flex: none;
+}
+
+.thumb[data-on] {
+  border: 2px solid var(--color-ink-900);
+}
+
+.zoomDialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+
+.zoomDialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.pdp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 56px;
+  align-items: start;
+}
+
+.specs {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.specs li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.specs b {
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.infoPanel {
+  margin-top: 24px;
+  background: var(--color-cream-100);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoPanel > div {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.wishItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .pdp {
+    gap: 28px;
+  }
+  .specs b {
+    min-width: 100px;
+  }
+}

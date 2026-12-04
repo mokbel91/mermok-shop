@@ -1,0 +1,433 @@
+{
+  "app": {
+    "title": "Mermok Admin",
+    "language": "Language",
+    "logout": "Log out",
+    "loading": "Loading …",
+    "noAccess": "You do not have access to this page.",
+    "role": "Role"
+  },
+  "resources": {
+    "dashboard": "Start",
+    "products": "Products",
+    "categories": "Categories",
+    "pages": "Pages",
+    "faq": "FAQ",
+    "media": "Media",
+    "redirects": "Redirects",
+    "settings": "Settings",
+    "orders": "Order requests",
+    "customers": "Customers",
+    "inquiries": "Inquiries",
+    "withdrawals": "Withdrawals",
+    "newsletter": "Newsletter",
+    "staff": "Staff users",
+    "catalog": "Catalog",
+    "content": "Content",
+    "service": "Service",
+    "system": "System"
+  },
+  "buttons": {
+    "create": "Create",
+    "save": "Save",
+    "logout": "Log out",
+    "delete": "Delete",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "confirm": "Are you sure?",
+    "filter": "Filter",
+    "clear": "Clear",
+    "refresh": "Refresh",
+    "show": "Show",
+    "undo": "Undo",
+    "import": "Import",
+    "clone": "Clone",
+    "notAccessTitle": "You don't have permission to access",
+    "list": "List"
+  },
+  "actions": {
+    "list": "List",
+    "create": "Create",
+    "edit": "Edit",
+    "show": "Show"
+  },
+  "notifications": {
+    "success": "Successful",
+    "error": "Error (status code: {{statusCode}})",
+    "undoable": "You have {{seconds}} seconds to undo",
+    "createSuccess": "Successfully created {{resource}}",
+    "createError": "There was an error creating {{resource}} (status code: {{statusCode}})",
+    "deleteSuccess": "Successfully deleted {{resource}}",
+    "deleteError": "Error when deleting {{resource}} (status code: {{statusCode}})",
+    "editSuccess": "Successfully edited {{resource}}",
+    "editError": "Error when editing {{resource}} (status code: {{statusCode}})",
+    "importProgress": "Importing: {{processed}}/{{total}}"
+  },
+  "warnWhenUnsavedChanges": "Are you sure you want to leave? You have unsaved changes.",
+  "loading": "Loading",
+  "table": {
+    "actions": "Actions"
+  },
+  "pages": {
+    "login": {
+      "title": "Sign in to Mermok Admin",
+      "signin": "Sign in",
+      "fields": {
+        "email": "Email",
+        "password": "Password"
+      },
+      "errors": {
+        "requiredEmail": "Email is required",
+        "requiredPassword": "Password is required",
+        "validEmail": "Invalid email address"
+      },
+      "buttons": {
+        "submit": "Sign in",
+        "forgotPassword": "Forgot password?",
+        "rememberMe": "Remember me",
+        "noAccount": "No account?"
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "fields": {
+        "email": "Email"
+      },
+      "errors": {
+        "requiredEmail": "Email is required",
+        "validEmail": "Invalid email address"
+      },
+      "buttons": {
+        "submit": "Send reset instructions",
+        "haveAccount": "Have an account?"
+      },
+      "signin": "Sign in",
+      "sent": "If an account exists for this address, we have sent a reset link."
+    },
+    "updatePassword": {
+      "title": "Set a new password",
+      "fields": {
+        "password": "New password",
+        "confirmPassword": "Confirm new password"
+      },
+      "errors": {
+        "confirmPasswordNotMatch": "Passwords do not match",
+        "requiredPassword": "Password is required"
+      },
+      "buttons": {
+        "submit": "Update"
+      }
+    },
+    "error": {
+      "info": "You may have forgotten to add the {{action}} component to {{resource}} resource.",
+      "404": "Sorry, the page you visited does not exist.",
+      "resource404": "Are you sure you have created the {{resource}} resource.",
+      "backHome": "Back home"
+    },
+    "titles": {
+      "list": "Pages",
+      "show": "Show Page",
+      "edit": "Edit Page",
+      "create": "Create Page"
+    }
+  },
+  "dashboard": {
+    "title": "Today at Mermok",
+    "newToday": "New requests today",
+    "newOpen": "New order requests",
+    "awaitingPayment": "Awaiting payment > 3 days",
+    "lowStock": "Low stock (≤ 3)",
+    "untranslated": "Untranslated items",
+    "openInquiries": "Open inquiries",
+    "openWithdrawals": "Open withdrawals",
+    "ordersByStatus": "Orders by status",
+    "none": "Nothing to do here.",
+    "missing": "Missing: {{locales}}"
+  },
+  "status": {
+    "NEW": "New",
+    "CONFIRMED": "Confirmed",
+    "AWAITING_PAYMENT": "Awaiting payment",
+    "PAID": "Paid",
+    "SHIPPED": "Shipped",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived",
+    "OPEN": "Open",
+    "ANSWERED": "Answered",
+    "CLOSED": "Closed"
+  },
+  "fields": {
+    "sku": "SKU",
+    "name": "Name",
+    "price": "Price (€, gross)",
+    "compareAt": "Compare-at price (€)",
+    "stock": "Stock",
+    "status": "Status",
+    "badge": "Badge",
+    "featured": "Featured",
+    "sort": "Sort order",
+    "foodSafe": "Food-safe (EU 1935/2004)",
+    "finish": "Finish",
+    "height": "Height (cm)",
+    "width": "Width (cm)",
+    "depth": "Depth (cm)",
+    "weight": "Weight (g)",
+    "videoUrl": "Video URL",
+    "category": "Category",
+    "slug": "URL slug",
+    "subtitle": "Subtitle",
+    "description": "Description",
+    "material": "Material",
+    "manufacturing": "Manufacturing",
+    "finishLabel": "Finish label",
+    "care": "Care instructions",
+    "safetyInfo": "Product safety (GPSR)",
+    "seoTitle": "SEO title",
+    "seoDescription": "SEO description",
+    "images": "Images",
+    "variants": "Variants",
+    "option": "Option",
+    "priceDelta": "Price difference (€)",
+    "label": "Label",
+    "key": "Key",
+    "title": "Title",
+    "body": "Text (Markdown)",
+    "question": "Question",
+    "answer": "Answer",
+    "email": "Email",
+    "role": "Role",
+    "active": "Active",
+    "password": "Password",
+    "passwordHint": "Leave empty to keep the current password (min. 10 characters)",
+    "locale": "Language",
+    "fromPath": "From path",
+    "toPath": "To path",
+    "statusCode": "HTTP status",
+    "createdAt": "Created",
+    "total": "Total",
+    "number": "Number",
+    "customer": "Customer",
+    "topic": "Topic",
+    "message": "Message",
+    "orderNumber": "Order number",
+    "receivedAt": "Received",
+    "processed": "Processed",
+    "items": "Items",
+    "reason": "Reason",
+    "confirmedAt": "Confirmed",
+    "alt": "Alt text",
+    "image": "Image",
+    "productCount": "Products",
+    "orderCount": "Orders",
+    "phone": "Phone",
+    "marketing": "Marketing consent",
+    "note": "Note",
+    "customerNote": "Customer note",
+    "internalNote": "Internal note",
+    "trackingNo": "Tracking number",
+    "delivery": "Delivery",
+    "shippingAddress": "Shipping address",
+    "billingAddress": "Billing address",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "giftWrap": "Gift wrap",
+    "vat": "Included VAT",
+    "announcement": "Announcement bar",
+    "heroEyebrow": "Hero eyebrow",
+    "heroTitle": "Hero title",
+    "heroTagline": "Hero tagline",
+    "heroText": "Hero text",
+    "matched": "Order matched",
+    "updatedAt": "Updated"
+  },
+  "products": {
+    "translateDraft": "Translate draft (DeepL)",
+    "translateDone": "EN and AR drafts were created. Please have them reviewed before publishing.",
+    "missingLocales": "Missing translations: {{locales}} – the product cannot be published yet.",
+    "seoPreview": "Search preview",
+    "upload": "Upload image",
+    "pickExisting": "Choose from library",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "addVariant": "Add variant",
+    "lowStockOnly": "Low stock only",
+    "search": "Search name or SKU",
+    "draft": "Draft translation",
+    "general": "General",
+    "texts": "Texts",
+    "dimensions": "Dimensions",
+    "saveFirst": "Save the product first.",
+    "titles": {
+      "list": "Products",
+      "show": "Show Product",
+      "edit": "Edit Product",
+      "create": "Create Product"
+    }
+  },
+  "finish": {
+    "natural": "Natural",
+    "lacquered": "Lacquered",
+    "antique": "Antique patina"
+  },
+  "badge": {
+    "NEW": "New",
+    "BESTSELLER": "Bestseller",
+    "HANDMADE": "Handmade",
+    "none": "None"
+  },
+  "orders": {
+    "exportCsv": "Export CSV",
+    "timeline": "Timeline",
+    "changeStatus": "Change status",
+    "setStatus": "Set to: {{status}}",
+    "notifyCustomer": "Email the customer",
+    "packingSlip": "Packing slip",
+    "print": "Print",
+    "items": "Items",
+    "totals": "Totals",
+    "saveNotes": "Save notes",
+    "allStatuses": "All",
+    "qty": "Qty",
+    "unitPrice": "Unit price",
+    "lineTotal": "Line total",
+    "statusChanged": "Status updated",
+    "search": "Search number or email",
+    "noTransitions": "No further status changes possible.",
+    "withdrawals": "Withdrawals for this order",
+    "system": "System",
+    "titles": {
+      "list": "Order requests",
+      "show": "Show Order request",
+      "edit": "Edit Order request",
+      "create": "Create Order request"
+    }
+  },
+  "settings": {
+    "title": "Shop settings",
+    "freeShippingThreshold": "Free shipping from (€)",
+    "shippingStandard": "DHL Standard (€)",
+    "shippingExpress": "DHL Express (€)",
+    "giftWrap": "Gift wrap (€)",
+    "vatRate": "VAT rate",
+    "contactEmail": "Contact email",
+    "contactPhone": "Contact phone",
+    "workshopAddress": "Workshop address",
+    "legalEntity": "Legal entity (Impressum)",
+    "bankDetails": "Bank details (sent with confirmations)",
+    "announcement": "Announcement (fallback)",
+    "saved": "Settings saved"
+  },
+  "faqCategory": {
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "care": "Care",
+    "custom": "Custom orders"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "EDITOR": "Editor",
+    "ORDER_DESK": "Order desk"
+  },
+  "topics": {
+    "GENERAL": "General",
+    "ORDER": "Order",
+    "CUSTOM": "Custom request",
+    "B2B": "B2B"
+  },
+  "locales": {
+    "de": "German",
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "common": {
+    "search": "Search",
+    "yes": "Yes",
+    "no": "No",
+    "all": "All",
+    "details": "Details",
+    "uploadHint": "JPEG, PNG, WebP or AVIF, max. 15 MB",
+    "copied": "Copied",
+    "open": "Open",
+    "markProcessed": "Mark as processed",
+    "markOpen": "Mark as open",
+    "saved": "Saved",
+    "select": "Select",
+    "close": "Close"
+  },
+  "categories": {
+    "titles": {
+      "list": "Categories",
+      "show": "Show Category",
+      "edit": "Edit Category",
+      "create": "Create Category"
+    }
+  },
+  "faq": {
+    "titles": {
+      "list": "FAQ",
+      "show": "Show FAQ entry",
+      "edit": "Edit FAQ entry",
+      "create": "Create FAQ entry"
+    }
+  },
+  "media": {
+    "titles": {
+      "list": "Media",
+      "show": "Show Media file",
+      "edit": "Edit Media file",
+      "create": "Create Media file"
+    }
+  },
+  "redirects": {
+    "titles": {
+      "list": "Redirects",
+      "show": "Show Redirect",
+      "edit": "Edit Redirect",
+      "create": "Create Redirect"
+    }
+  },
+  "customers": {
+    "titles": {
+      "list": "Customers",
+      "show": "Show Customer",
+      "edit": "Edit Customer",
+      "create": "Create Customer"
+    }
+  },
+  "inquiries": {
+    "titles": {
+      "list": "Inquiries",
+      "show": "Show Inquiry",
+      "edit": "Edit Inquiry",
+      "create": "Create Inquiry"
+    }
+  },
+  "withdrawals": {
+    "titles": {
+      "list": "Withdrawals",
+      "show": "Show Withdrawal",
+      "edit": "Edit Withdrawal",
+      "create": "Create Withdrawal"
+    }
+  },
+  "newsletter": {
+    "titles": {
+      "list": "Newsletter",
+      "show": "Show Subscriber",
+      "edit": "Edit Subscriber",
+      "create": "Create Subscriber"
+    }
+  },
+  "staff": {
+    "titles": {
+      "list": "Staff users",
+      "show": "Show Staff member",
+      "edit": "Edit Staff member",
+      "create": "Create Staff member"
+    }
+  }
+}

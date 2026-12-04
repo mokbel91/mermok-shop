@@ -1,0 +1,31 @@
+{
+  "metaTitle": "Cart",
+  "loading": "Loading your cart …",
+  "title": "Your cart",
+  "count": "({count, plural, one {# item} other {# items}})",
+  "empty": {
+    "title": "Your cart is empty",
+    "text": "Discover our handmade pieces from Egypt.",
+    "cta": "Explore our collection"
+  },
+  "unitPrice": "Unit price {price}",
+  "removeItem": "Remove {name}",
+  "giftWrap": "Add gift wrap and a handwritten card (+{price})",
+  "summary": "Order summary",
+  "freeShippingAway": "You're <b>{amount}</b> away from free shipping.",
+  "freeShippingReached": "You get free shipping.",
+  "freeShippingProgress": "Progress towards free shipping",
+  "subtotal": "Subtotal ({count, plural, one {# item} other {# items}})",
+  "shipping": "Shipping ({method})",
+  "free": "Free",
+  "giftWrapLine": "Gift wrap",
+  "total": "Total",
+  "vat": "incl. {rate}% VAT ({amount})",
+  "delivery": "Delivery in {min}–{max} business days",
+  "checkout": "Continue to checkout",
+  "phase1Note": "You send an order request — we confirm availability and email you payment details (PayPal or bank transfer) within 24 hours. Nothing is charged now.",
+  "methods": {
+    "DHL_STANDARD": "DHL Standard",
+    "DHL_EXPRESS": "DHL Express"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "app": {
+    "title": "Mermok Admin",
+    "language": "Sprache",
+    "logout": "Abmelden",
+    "loading": "Wird geladen …",
+    "noAccess": "Sie haben keinen Zugriff auf diese Seite.",
+    "role": "Rolle"
+  },
+  "resources": {
+    "dashboard": "Start",
+    "products": "Produkte",
+    "categories": "Kategorien",
+    "pages": "Seiten",
+    "faq": "FAQ",
+    "media": "Medien",
+    "redirects": "Weiterleitungen",
+    "settings": "Einstellungen",
+    "orders": "Bestellanfragen",
+    "customers": "Kunden",
+    "inquiries": "Anfragen",
+    "withdrawals": "Widerrufe",
+    "newsletter": "Newsletter",
+    "staff": "Mitarbeitende",
+    "catalog": "Katalog",
+    "content": "Inhalte",
+    "service": "Service",
+    "system": "System"
+  },
+  "buttons": {
+    "create": "Anlegen",
+    "save": "Speichern",
+    "logout": "Abmelden",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "cancel": "Abbrechen",
+    "confirm": "Sind Sie sicher?",
+    "filter": "Filtern",
+    "clear": "Zurücksetzen",
+    "refresh": "Aktualisieren",
+    "show": "Anzeigen",
+    "undo": "Rückgängig",
+    "import": "Importieren",
+    "clone": "Duplizieren",
+    "notAccessTitle": "Sie haben keine Berechtigung für diese Aktion",
+    "list": "Liste"
+  },
+  "actions": {
+    "list": "Liste",
+    "create": "Anlegen",
+    "edit": "Bearbeiten",
+    "show": "Anzeigen"
+  },
+  "notifications": {
+    "success": "Erfolgreich",
+    "error": "Fehler (Statuscode: {{statusCode}})",
+    "undoable": "Sie haben {{seconds}} Sekunden zum Rückgängigmachen",
+    "createSuccess": "{{resource}} wurde angelegt",
+    "createError": "Fehler beim Anlegen von {{resource}} (Statuscode: {{statusCode}})",
+    "deleteSuccess": "{{resource}} wurde gelöscht",
+    "deleteError": "Fehler beim Löschen von {{resource}} (Statuscode: {{statusCode}})",
+    "editSuccess": "{{resource}} wurde gespeichert",
+    "editError": "Fehler beim Speichern von {{resource}} (Statuscode: {{statusCode}})",
+    "importProgress": "Import: {{processed}}/{{total}}"
+  },
+  "warnWhenUnsavedChanges": "Möchten Sie die Seite wirklich verlassen? Es gibt ungespeicherte Änderungen.",
+  "loading": "Wird geladen",
+  "table": {
+    "actions": "Aktionen"
+  },
+  "pages": {
+    "login": {
+      "title": "Bei Mermok Admin anmelden",
+      "signin": "Anmelden",
+      "fields": {
+        "email": "E-Mail",
+        "password": "Passwort"
+      },
+      "errors": {
+        "requiredEmail": "E-Mail ist erforderlich",
+        "requiredPassword": "Passwort ist erforderlich",
+        "validEmail": "Ungültige E-Mail-Adresse"
+      },
+      "buttons": {
+        "submit": "Anmelden",
+        "forgotPassword": "Passwort vergessen?",
+        "rememberMe": "Angemeldet bleiben",
+        "noAccount": "Kein Konto?"
+      }
+    },
+    "forgotPassword": {
+      "title": "Passwort vergessen?",
+      "fields": {
+        "email": "E-Mail"
+      },
+      "errors": {
+        "requiredEmail": "E-Mail ist erforderlich",
+        "validEmail": "Ungültige E-Mail-Adresse"
+      },
+      "buttons": {
+        "submit": "Link zum Zurücksetzen senden",
+        "haveAccount": "Sie haben ein Konto?"
+      },
+      "signin": "Anmelden",
+      "sent": "Falls ein Konto mit dieser Adresse existiert, haben wir einen Link gesendet."
+    },
+    "updatePassword": {
+      "title": "Neues Passwort festlegen",
+      "fields": {
+        "password": "Neues Passwort",
+        "confirmPassword": "Neues Passwort bestätigen"
+      },
+      "errors": {
+        "confirmPasswordNotMatch": "Die Passwörter stimmen nicht überein",
+        "requiredPassword": "Passwort ist erforderlich"
+      },
+      "buttons": {
+        "submit": "Speichern"
+      }
+    },
+    "error": {
+      "info": "Die Komponente {{action}} fehlt für die Ressource {{resource}}.",
+      "404": "Diese Seite existiert leider nicht.",
+      "resource404": "Die Ressource {{resource}} existiert nicht.",
+      "backHome": "Zur Startseite"
+    },
+    "titles": {
+      "list": "Seiten",
+      "show": "Seite anzeigen",
+      "edit": "Seite bearbeiten",
+      "create": "Seite anlegen"
+    }
+  },
+  "dashboard": {
+    "title": "Heute bei Mermok",
+    "newToday": "Neue Anfragen heute",
+    "newOpen": "Neue Bestellanfragen",
+    "awaitingPayment": "Zahlung offen > 3 Tage",
+    "lowStock": "Geringer Bestand (≤ 3)",
+    "untranslated": "Nicht übersetzte Artikel",
+    "openInquiries": "Offene Anfragen",
+    "openWithdrawals": "Offene Widerrufe",
+    "ordersByStatus": "Bestellungen nach Status",
+    "none": "Hier gibt es nichts zu tun.",
+    "missing": "Fehlt: {{locales}}"
+  },
+  "status": {
+    "NEW": "Neu",
+    "CONFIRMED": "Bestätigt",
+    "AWAITING_PAYMENT": "Zahlung ausstehend",
+    "PAID": "Bezahlt",
+    "SHIPPED": "Versendet",
+    "COMPLETED": "Abgeschlossen",
+    "CANCELLED": "Storniert",
+    "DRAFT": "Entwurf",
+    "PUBLISHED": "Veröffentlicht",
+    "ARCHIVED": "Archiviert",
+    "OPEN": "Offen",
+    "ANSWERED": "Beantwortet",
+    "CLOSED": "Geschlossen"
+  },
+  "fields": {
+    "sku": "Artikelnummer",
+    "name": "Name",
+    "price": "Preis (€, brutto)",
+    "compareAt": "Streichpreis (€)",
+    "stock": "Bestand",
+    "status": "Status",
+    "badge": "Label",
+    "featured": "Hervorgehoben",
+    "sort": "Reihenfolge",
+    "foodSafe": "Lebensmittelecht (EU 1935/2004)",
+    "finish": "Oberfläche",
+    "height": "Höhe (cm)",
+    "width": "Breite (cm)",
+    "depth": "Tiefe (cm)",
+    "weight": "Gewicht (g)",
+    "videoUrl": "Video-URL",
+    "category": "Kategorie",
+    "slug": "URL-Slug",
+    "subtitle": "Untertitel",
+    "description": "Beschreibung",
+    "material": "Material",
+    "manufacturing": "Herstellung",
+    "finishLabel": "Bezeichnung der Oberfläche",
+    "care": "Pflegehinweise",
+    "safetyInfo": "Produktsicherheit (GPSR)",
+    "seoTitle": "SEO-Titel",
+    "seoDescription": "SEO-Beschreibung",
+    "images": "Bilder",
+    "variants": "Varianten",
+    "option": "Option",
+    "priceDelta": "Preisaufschlag (€)",
+    "label": "Bezeichnung",
+    "key": "Schlüssel",
+    "title": "Titel",
+    "body": "Text (Markdown)",
+    "question": "Frage",
+    "answer": "Antwort",
+    "email": "E-Mail",
+    "role": "Rolle",
+    "active": "Aktiv",
+    "password": "Passwort",
+    "passwordHint": "Leer lassen, um das Passwort zu behalten (mind. 10 Zeichen)",
+    "locale": "Sprache",
+    "fromPath": "Von Pfad",
+    "toPath": "Nach Pfad",
+    "statusCode": "HTTP-Status",
+    "createdAt": "Angelegt",
+    "total": "Gesamt",
+    "number": "Nummer",
+    "customer": "Kunde",
+    "topic": "Thema",
+    "message": "Nachricht",
+    "orderNumber": "Bestellnummer",
+    "receivedAt": "Eingegangen",
+    "processed": "Bearbeitet",
+    "items": "Artikel",
+    "reason": "Grund",
+    "confirmedAt": "Bestätigt",
+    "alt": "Alternativtext",
+    "image": "Bild",
+    "productCount": "Produkte",
+    "orderCount": "Bestellungen",
+    "phone": "Telefon",
+    "marketing": "Werbeeinwilligung",
+    "note": "Notiz",
+    "customerNote": "Notiz des Kunden",
+    "internalNote": "Interne Notiz",
+    "trackingNo": "Sendungsnummer",
+    "delivery": "Versand",
+    "shippingAddress": "Lieferadresse",
+    "billingAddress": "Rechnungsadresse",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "giftWrap": "Geschenkverpackung",
+    "vat": "Enthaltene MwSt.",
+    "announcement": "Hinweisleiste",
+    "heroEyebrow": "Hero-Überzeile",
+    "heroTitle": "Hero-Titel",
+    "heroTagline": "Hero-Tagline",
+    "heroText": "Hero-Text",
+    "matched": "Bestellung zugeordnet",
+    "updatedAt": "Geändert"
+  },
+  "products": {
+    "translateDraft": "Entwurf übersetzen (DeepL)",
+    "translateDone": "EN- und AR-Entwürfe wurden erstellt. Bitte vor dem Veröffentlichen prüfen lassen.",
+    "missingLocales": "Fehlende Übersetzungen: {{locales}} – das Produkt kann noch nicht veröffentlicht werden.",
+    "seoPreview": "Suchvorschau",
+    "upload": "Bild hochladen",
+    "pickExisting": "Aus Mediathek wählen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "remove": "Entfernen",
+    "addVariant": "Variante hinzufügen",
+    "lowStockOnly": "Nur geringer Bestand",
+    "search": "Name oder Artikelnummer suchen",
+    "draft": "Übersetzungsentwurf",
+    "general": "Allgemein",
+    "texts": "Texte",
+    "dimensions": "Maße",
+    "saveFirst": "Bitte speichern Sie das Produkt zuerst.",
+    "titles": {
+      "list": "Produkte",
+      "show": "Produkt anzeigen",
+      "edit": "Produkt bearbeiten",
+      "create": "Produkt anlegen"
+    }
+  },
+  "finish": {
+    "natural": "Natur",
+    "lacquered": "Lackiert",
+    "antique": "Antike Patina"
+  },
+  "badge": {
+    "NEW": "Neu",
+    "BESTSELLER": "Bestseller",
+    "HANDMADE": "Handgefertigt",
+    "none": "Keins"
+  },
+  "orders": {
+    "exportCsv": "CSV exportieren",
+    "timeline": "Verlauf",
+    "changeStatus": "Status ändern",
+    "setStatus": "Setzen auf: {{status}}",
+    "notifyCustomer": "Kunden per E-Mail informieren",
+    "packingSlip": "Lieferschein",
+    "print": "Drucken",
+    "items": "Artikel",
+    "totals": "Summen",
+    "saveNotes": "Notizen speichern",
+    "allStatuses": "Alle",
+    "qty": "Menge",
+    "unitPrice": "Einzelpreis",
+    "lineTotal": "Summe",
+    "statusChanged": "Status aktualisiert",
+    "search": "Nummer oder E-Mail suchen",
+    "noTransitions": "Keine weiteren Statuswechsel möglich.",
+    "withdrawals": "Widerrufe zu dieser Bestellung",
+    "system": "System",
+    "titles": {
+      "list": "Bestellanfragen",
+      "show": "Bestellanfrage anzeigen",
+      "edit": "Bestellanfrage bearbeiten",
+      "create": "Bestellanfrage anlegen"
+    }
+  },
+  "settings": {
+    "title": "Shop-Einstellungen",
+    "freeShippingThreshold": "Kostenloser Versand ab (€)",
+    "shippingStandard": "DHL Standard (€)",
+    "shippingExpress": "DHL Express (€)",
+    "giftWrap": "Geschenkverpackung (€)",
+    "vatRate": "MwSt.-Satz",
+    "contactEmail": "Kontakt-E-Mail",
+    "contactPhone": "Kontakttelefon",
+    "workshopAddress": "Werkstattadresse",
+    "legalEntity": "Rechtsträger (Impressum)",
+    "bankDetails": "Bankverbindung (wird mit Bestätigungen versendet)",
+    "announcement": "Hinweis (Fallback)",
+    "saved": "Einstellungen gespeichert"
+  },
+  "faqCategory": {
+    "shipping": "Versand",
+    "returns": "Rückgabe",
+    "care": "Pflege",
+    "custom": "Sonderanfertigungen"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "EDITOR": "Redaktion",
+    "ORDER_DESK": "Bestellservice"
+  },
+  "topics": {
+    "GENERAL": "Allgemein",
+    "ORDER": "Bestellung",
+    "CUSTOM": "Sonderanfertigung",
+    "B2B": "B2B"
+  },
+  "locales": {
+    "de": "Deutsch",
+    "en": "Englisch",
+    "ar": "Arabisch"
+  },
+  "common": {
+    "search": "Suchen",
+    "yes": "Ja",
+    "no": "Nein",
+    "all": "Alle",
+    "details": "Details",
+    "uploadHint": "JPEG, PNG, WebP oder AVIF, max. 15 MB",
+    "copied": "Kopiert",
+    "open": "Öffnen",
+    "markProcessed": "Als bearbeitet markieren",
+    "markOpen": "Als offen markieren",
+    "saved": "Gespeichert",
+    "select": "Auswählen",
+    "close": "Schließen"
+  },
+  "categories": {
+    "titles": {
+      "list": "Kategorien",
+      "show": "Kategorie anzeigen",
+      "edit": "Kategorie bearbeiten",
+      "create": "Kategorie anlegen"
+    }
+  },
+  "faq": {
+    "titles": {
+      "list": "FAQ",
+      "show": "FAQ-Eintrag anzeigen",
+      "edit": "FAQ-Eintrag bearbeiten",
+      "create": "FAQ-Eintrag anlegen"
+    }
+  },
+  "media": {
+    "titles": {
+      "list": "Medien",
+      "show": "Medium anzeigen",
+      "edit": "Medium bearbeiten",
+      "create": "Medium anlegen"
+    }
+  },
+  "redirects": {
+    "titles": {
+      "list": "Weiterleitungen",
+      "show": "Weiterleitung anzeigen",
+      "edit": "Weiterleitung bearbeiten",
+      "create": "Weiterleitung anlegen"
+    }
+  },
+  "customers": {
+    "titles": {
+      "list": "Kunden",
+      "show": "Kunde anzeigen",
+      "edit": "Kunde bearbeiten",
+      "create": "Kunde anlegen"
+    }
+  },
+  "inquiries": {
+    "titles": {
+      "list": "Anfragen",
+      "show": "Anfrage anzeigen",
+      "edit": "Anfrage bearbeiten",
+      "create": "Anfrage anlegen"
+    }
+  },
+  "withdrawals": {
+    "titles": {
+      "list": "Widerrufe",
+      "show": "Widerruf anzeigen",
+      "edit": "Widerruf bearbeiten",
+      "create": "Widerruf anlegen"
+    }
+  },
+  "newsletter": {
+    "titles": {
+      "list": "Newsletter",
+      "show": "Abonnent anzeigen",
+      "edit": "Abonnent bearbeiten",
+      "create": "Abonnent anlegen"
+    }
+  },
+  "staff": {
+    "titles": {
+      "list": "Mitarbeitende",
+      "show": "Mitarbeiter:in anzeigen",
+      "edit": "Mitarbeiter:in bearbeiten",
+      "create": "Mitarbeiter:in anlegen"
+    }
+  }
+}

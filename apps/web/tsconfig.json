@@ -1,0 +1,14 @@
+{
+  "extends": "@mermok/config/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      // Next's own .d.ts files would otherwise resolve the admin's React 18 types (pnpm hoisting).
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "global.d.ts"],
+  "exclude": ["node_modules"]
+}

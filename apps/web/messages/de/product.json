@@ -1,0 +1,57 @@
+{
+  "products": "Produkte",
+  "gallery": "Produktbilder",
+  "zoom": "Bild vergrößern",
+  "closeZoom": "Vergrößerung schließen",
+  "previousImage": "Vorheriges Bild",
+  "nextImage": "Nächstes Bild",
+  "showImage": "Bild {index} von {total} anzeigen",
+  "inclVat": "inkl. MwSt., zzgl.",
+  "shipping": "Versand",
+  "inStock": "Auf Lager – Versand in 2–4 Werktagen",
+  "lowStock": "Nur noch {count} auf Lager – Versand in 2–4 Werktagen",
+  "soldOut": "Derzeit ausverkauft – gerne fertigen wir das Stück für Sie nach.",
+  "specs": {
+    "material": "Material:",
+    "dimensions": "Maße:",
+    "finish": "Ausführung:",
+    "manufacturing": "Herstellung:",
+    "weight": "Gewicht:"
+  },
+  "dims": "Höhe {h} cm × Breite {w} cm",
+  "dimsDepth": "Höhe {h} cm × Breite {w} cm × Tiefe {d} cm",
+  "weightValue": "{g} g",
+  "foodSafe": "Lebensmittelecht",
+  "decorOnly": "Nur zur Dekoration – nicht für Lebensmittel",
+  "option": {
+    "finish": "Ausführung",
+    "size": "Größe"
+  },
+  "selected": "{option}: {value}",
+  "addToCart": "In den Warenkorb",
+  "requestCustom": "Nachfertigung anfragen",
+  "delivery": "Lieferung in 3–5 Werktagen",
+  "deliveryText": "DHL, versichert, plastikfreie Verpackung",
+  "freeShipping": "Kostenloser Versand",
+  "freeShippingAway": "Noch {amount} bis zum kostenlosen Versand.",
+  "freeShippingYes": "Dieses Stück wird kostenlos versendet.",
+  "giftWrap": "Geschenkverpackung möglich",
+  "giftWrapText": "Für {amount} mit handgeschriebener Karte – wählbar an der Kasse",
+  "acc": {
+    "description": "Beschreibung",
+    "care": "Pflegehinweise",
+    "shipping": "Versand & Rückgabe",
+    "safety": "Produktsicherheit"
+  },
+  "shippingText": "Versand mit DHL innerhalb Deutschlands in 3–5 Werktagen (Express 1–2 Werktage). Ab {amount} versenden wir kostenlos. Sie können den Vertrag innerhalb von 14 Tagen nach Erhalt widerrufen.",
+  "shippingLink": "Versand & Zahlung",
+  "withdrawalLink": "Widerrufsbelehrung",
+  "making": {
+    "eyebrow": "Von Hand gemacht",
+    "title": "So entsteht dieses Stück"
+  },
+  "related": {
+    "eyebrow": "Den Tisch vervollständigen",
+    "title": "Das könnte Ihnen auch gefallen"
+  }
+}

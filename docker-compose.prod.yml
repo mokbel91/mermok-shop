@@ -1,0 +1,72 @@
+# Production / staging stack on one VM (Oracle Always Free or any EU VPS).
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d
+# Caddy terminates TLS for mermok.de, admin.mermok.de and api.mermok.de (behind Cloudflare).
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mermok}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-mermok}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-mermok}']
+      interval: 10s
+      retries: 10
+
+  api:
+    image: ${REGISTRY:-ghcr.io/mermok}/api:${TAG:-latest}
+    restart: unless-stopped
+    env_file: [.env.production]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-mermok}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mermok}
+      WEB_URL: http://web:3000
+    volumes: [uploads:/app/apps/api/uploads]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    image: ${REGISTRY:-ghcr.io/mermok}/web:${TAG:-latest}
+    restart: unless-stopped
+    env_file: [.env.production]
+    environment:
+      API_INTERNAL_URL: http://api:4000
+    depends_on: [api]
+
+  admin:
+    image: ${REGISTRY:-ghcr.io/mermok}/admin:${TAG:-latest}
+    restart: unless-stopped
+    env_file: [.env.production]
+    environment:
+      API_INTERNAL_URL: http://api:4000
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web, admin, api]
+
+  # Nightly pg_dump → Cloudflare R2, kept 30 days (see scripts/backup.sh)
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: [.env.production]
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-mermok}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-mermok}
+    volumes: [./scripts/backup.sh:/backup.sh:ro]
+    entrypoint: ['/bin/sh', '-c', 'apk add --no-cache aws-cli >/dev/null && echo "15 3 * * * /bin/sh /backup.sh" | crontab - && crond -f']
+    depends_on: [postgres]
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:

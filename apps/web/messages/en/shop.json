@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "All pieces",
+    "description": "Oriental décor and handcrafts from Egypt: vases, candle holders, tea sets, copper and brass ware. Prices incl. VAT.",
+    "categoryDescription": "{category} – handmade in Egypt in small batches."
+  },
+  "title": "All pieces",
+  "subtitle": "{count, plural, one {# handmade piece} other {# handmade pieces}} · every one made by hand in Egypt",
+  "all": "All",
+  "gifts": "Gifts under €50",
+  "giftsTitle": "Gifts under €50",
+  "filters": "Filters",
+  "filtersCount": "Filters ({count})",
+  "closeFilters": "Close filters",
+  "clearAll": "Clear all",
+  "category": "Category",
+  "price": "Price",
+  "priceMin": "Minimum price in euros",
+  "priceMax": "Maximum price in euros",
+  "apply": "Apply",
+  "finish": "Finish",
+  "finishes": {
+    "natural": "Natural finish",
+    "lacquered": "Lacquered (tarnish-free)",
+    "antique": "Antique patina"
+  },
+  "height": "Height",
+  "heights": {
+    "lt20": "Under 20 cm",
+    "20to35": "20–35 cm",
+    "gt35": "Over 35 cm"
+  },
+  "activeFilters": "Active filters",
+  "removeFilter": "Remove filter: {label}",
+  "priceChip": "{min} – {max}",
+  "showing": "Showing {shown} of {total}",
+  "sort": "Sort:",
+  "sorts": {
+    "featured": "Featured",
+    "newest": "Newest",
+    "price_asc": "Price: low to high",
+    "price_desc": "Price: high to low"
+  },
+  "seen": "You've seen {shown} of {total} pieces",
+  "loadMore": "Load more",
+  "loading": "Loading …",
+  "showResults": "{count, plural, =0 {No results} one {Show # result} other {Show # results}}",
+  "empty": "We currently have no pieces for these filters.",
+  "customTitle": "Custom size or engraving?",
+  "customText": "We make pieces to order in 3–4 weeks.",
+  "customLink": "Send a request",
+  "search": {
+    "metaTitle": "Search",
+    "label": "Search term",
+    "submit": "Search",
+    "clear": "Clear search",
+    "popular": "Popular:",
+    "popularTerms": ["candlestick", "vase", "gift", "napkin holder"],
+    "title": "{count, plural, =0 {No results} one {# result} other {# results}} for “{q}”",
+    "prompt": "What are you looking for?",
+    "categories": "Categories:",
+    "noResultsTitle": "No results for “{q}”",
+    "noResultsText": "Check the spelling or try a broader word. Looking for something we don't make yet? We take custom requests.",
+    "browse": "Browse all pieces",
+    "customRequest": "Send a custom request"
+  },
+  "wishlist": {
+    "metaTitle": "Wishlist",
+    "title": "Your wishlist",
+    "count": "{count, plural, one {# saved piece} other {# saved pieces}} · saved on this device.",
+    "countSynced": "{count, plural, one {# saved piece} other {# saved pieces}} · saved to your account.",
+    "signIn": "Sign in",
+    "signInSuffix": "to keep them everywhere.",
+    "share": "Share wishlist",
+    "copied": "Link copied",
+    "moveToCart": "Move to cart",
+    "remove": "Remove",
+    "unavailable": "Unavailable",
+    "emptyTitle": "Nothing saved yet",
+    "empty": "Tap the heart on any piece to keep it here.",
+    "discover": "Discover the collection"
+  }
+}

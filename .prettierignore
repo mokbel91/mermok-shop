@@ -1,0 +1,4 @@
+documentation
+pnpm-lock.yaml
+**/dist
+**/.next

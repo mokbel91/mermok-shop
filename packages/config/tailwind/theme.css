@@ -1,0 +1,56 @@
+/*
+ * Mermok Tailwind v4 theme — maps 1:1 to design-system tokens (design/tokens.css).
+ * Import after `@import "tailwindcss";` in each app. Never use raw hex values in components.
+ */
+@theme {
+  --color-*: initial;
+  --color-cream-50: #fbf7f2;
+  --color-cream-100: #f5ece3;
+  --color-cream-200: #ecdfd3;
+  --color-surface: #ffffff;
+  --color-line: #e6d6c8;
+  --color-line-strong: #c9b29f;
+  --color-ink-900: #2a211c;
+  --color-ink-700: #4b3f37;
+  --color-ink-500: #76675c;
+  --color-ink-on-dark: #fbf7f2;
+  --color-copper-700: #8a4f2a;
+  --color-copper-500: #b8723f;
+  --color-copper-300: #dba67c;
+  --color-copper-100: #f6e4d4;
+  --color-on-copper: #ffffff;
+  --color-success-700: #2f6b47;
+  --color-success-100: #e3f0e7;
+  --color-warning-700: #8c5a0b;
+  --color-warning-100: #fbecd6;
+  --color-error-700: #a63a28;
+  --color-error-100: #f8e2dd;
+  --color-overlay: rgba(42, 33, 28, 0.48);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --spacing: 4px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(42, 33, 28, 0.04), 0 8px 24px rgba(42, 33, 28, 0.06);
+  --shadow-raised: 0 2px 4px rgba(42, 33, 28, 0.06), 0 16px 40px rgba(42, 33, 28, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(219, 166, 124, 0.6), 0 12px 36px rgba(184, 114, 63, 0.22);
+
+  --font-display: var(--font-cormorant), var(--font-naskh), Georgia, serif;
+  --font-sans: var(--font-jost), var(--font-plex-arabic), system-ui, sans-serif;
+
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+
+  --container-content: 1240px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 250ms;
+}

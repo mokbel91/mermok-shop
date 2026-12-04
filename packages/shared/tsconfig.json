@@ -1,0 +1,5 @@
+{
+  "extends": "@mermok/config/tsconfig/node-lib.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist", "lib": ["ES2022"], "types": ["node"] },
+  "include": ["src"]
+}

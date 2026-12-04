@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermok — Checkout 2 · Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&amp;family=Jost:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf7f2;color:#2a211c;font-family:'Jost','IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#8a4f2a}a:hover{color:#2a211c}
+*{box-sizing:border-box}
+.serif{font-family:'Cormorant Garamond','Noto Naskh Arabic',Georgia,serif}
+.wrap{max-width:1288px;margin:0 auto;padding:0 24px}
+.ann{background:#2a211c;color:#fbf7f2;font-size:13px;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.02em}
+.hd{height:84px;border-bottom:1px solid #e6d6c8;background:#fbf7f2}
+.hd-in{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2a211c;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.08em}
+.logo-m{width:34px;height:34px;border:2px solid #2a211c;border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:0}
+.nav{display:flex;gap:34px;font-size:14px;font-weight:500}
+.nav a{color:#4b3f37;text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:4px}
+.nav a.on{color:#2a211c;box-shadow:inset 0 -2px 0 #b8723f}
+.acts{display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;border-radius:999px;display:inline-grid;place-items:center;background:transparent;border:0;color:#2a211c;position:relative;cursor:pointer;text-decoration:none}
+.ibb{background:#fff;border:1px solid #e6d6c8}
+.ibd{background:#2a211c;color:#fbf7f2}
+.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#b8723f;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
+.lang{height:36px;padding:0 12px;border:1px solid #e6d6c8;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;background:#fff;color:#2a211c}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2a211c;color:#fbf7f2}.btn-p:hover{background:#3d3029;color:#fbf7f2}
+.btn-s{background:transparent;color:#2a211c;border-color:#c9b29f}.btn-s:hover{border-color:#2a211c;color:#2a211c}
+.btn-sm{height:42px;padding:0 20px;font-size:14px}
+.btn-w{width:100%}
+.lnk{color:#8a4f2a;font-weight:500;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a4f2a;margin:0 0 12px}
+.h1{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:48px;line-height:54px;margin:0}
+.h2{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:40px;line-height:46px;margin:0}
+.h3{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:28px;line-height:34px;margin:0}
+.h4{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:22px;line-height:28px;margin:0}
+.body{font-size:16px;line-height:26px;color:#4b3f37;margin:0}
+.sm{font-size:14px;line-height:22px;color:#4b3f37;margin:0}
+.muted{color:#76675c}
+.cap{font-size:12px;line-height:16px;color:#76675c}
+.sec{padding:88px 0}
+.sec-t{display:flex;align-items:center;justify-content:center;gap:24px;text-align:center;margin-bottom:48px}
+.sec-t i{display:block;height:1px;width:120px;background:#dba67c}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);overflow:hidden;position:relative;text-decoration:none;color:#2a211c;display:block}
+.card-f{box-shadow:0 0 0 1px rgba(219,166,124,.6),0 12px 36px rgba(184,114,63,.22)}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ecdfd3}
+.card-b{padding:16px 20px 20px;text-align:center}
+.card-n{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:20px;line-height:26px;margin:0 0 4px}
+.card-m{font-size:13px;color:#76675c;display:inline-flex;align-items:center;gap:6px}
+.card-p{font-size:17px;font-weight:600;margin-top:8px}
+.card .ib{position:absolute;top:12px;right:12px;background:#fff;border:1px solid #e6d6c8}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:#f6e4d4;color:#8a4f2a}
+.badge-d{background:#2a211c;color:#fbf7f2}.badge-g{background:#e3f0e7;color:#2f6b47}.badge-m{background:#ecdfd3;color:#76675c}.badge-w{background:#fbecd6;color:#8c5a0b}
+.card .badge{position:absolute;top:22px;left:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+.panel{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:14px;font-weight:500;color:#2a211c}
+.inp{height:50px;padding:0 16px;border:1px solid #e6d6c8;border-radius:8px;background:#fff;font-family:inherit;font-size:15px;color:#2a211c;width:100%}
+.inp::placeholder{color:#76675c}
+textarea.inp{height:132px;padding:14px 16px;resize:vertical}
+.err{font-size:13px;color:#a63a28;display:flex;gap:6px;align-items:center}
+.inp-e{border-color:#a63a28}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:22px;color:#4b3f37}
+.chk input{width:20px;height:20px;accent-color:#2a211c;margin:1px 0 0;flex:none}
+.rc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #e6d6c8;border-radius:10px;background:#fff;font-size:15px}
+.rc-on{border:2px solid #2a211c;padding:17px 19px}
+.rc input{accent-color:#2a211c;width:18px;height:18px}
+.qty{display:inline-flex;align-items:center;height:48px;border:1px solid #c9b29f;border-radius:999px;background:#fff}
+.qty button{width:44px;height:46px;border:0;background:none;font-size:20px;color:#2a211c;border-radius:999px;font-family:inherit}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.qty-s{height:40px}.qty-s button{height:38px;width:38px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:#dba67c}.dots i.on{width:22px;background:#b8723f}
+.crumb{display:flex;align-items:center;gap:10px;font-size:13px;color:#76675c;padding:24px 0}
+.crumb a{color:#4b3f37;text-decoration:none}
+.steps{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500}
+.st{display:flex;align-items:center;gap:10px;color:#76675c}
+.st b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9b29f;font-size:13px;background:#fff;color:#76675c}
+.st-d b{background:#b8723f;border-color:#b8723f;color:#fff}.st-d{color:#2a211c}
+.st-c b{background:#2a211c;border-color:#2a211c;color:#fbf7f2}.st-c{color:#2a211c}
+.st-l{width:56px;height:1px;background:#c9b29f}
+.sum{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);padding:28px}
+.sr{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#4b3f37}
+.st-tot{display:flex;justify-content:space-between;padding-top:16px;margin-top:10px;border-top:1px solid #e6d6c8;font-size:19px;font-weight:600;color:#2a211c}
+.bar{height:6px;background:#f6e4d4;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#b8723f}
+.acc{border-top:1px solid #e6d6c8}
+.acc-i{border-bottom:1px solid #e6d6c8}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:16px;font-weight:500;width:100%;background:none;border:0;font-family:inherit;color:#2a211c;text-align:left}
+.acc-b{padding:0 0 20px;font-size:14px;line-height:22px;color:#4b3f37}
+.ps{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:15px;font-weight:500;width:170px}
+.ps img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 5px #dba67c}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #e6d6c8;background:#fff;font-size:13px;font-weight:500;color:#2a211c}
+.chip-on{background:#2a211c;color:#fbf7f2;border-color:#2a211c}
+.ft{background:#f5ece3;margin-top:0}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:40px;padding:72px 0 56px}
+.ft h5{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:#2a211c}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ft li a{color:#4b3f37;text-decoration:none;font-size:14px}
+.ft-bot{border-top:1px solid #e6d6c8;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:#76675c}
+.ft-bot a{color:#4b3f37;text-decoration:none;font-size:12px}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{height:28px;padding:0 10px;border:1px solid #e6d6c8;border-radius:6px;background:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;color:#4b3f37}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tr{display:flex;gap:14px;align-items:center;font-size:14px;color:#4b3f37}
+.tr b{display:block;color:#2a211c;font-weight:600;font-size:15px}
+.tr .ic{width:48px;height:48px;border-radius:50%;background:#f6e4d4;color:#8a4f2a;display:grid;place-items:center;flex:none}
+.note{background:#fff8ef;border:1px dashed #dba67c;border-radius:10px;padding:14px 16px;font-size:13px;line-height:20px;color:#4b3f37}
+.show-m{display:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:#76675c;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #e6d6c8}
+.tbl td{padding:16px;border-bottom:1px solid #e6d6c8;color:#2a211c}
+[dir=rtl] .card .ib{right:auto;left:12px}[dir=rtl] .card .badge{left:auto;right:14px}[dir=rtl] .cnt{right:auto;left:2px}[dir=rtl] .acc-h{text-align:right}
+[dir=rtl] .flip{transform:scaleX(-1)}
+[dir=rtl] .tbl th{text-align:right}
+.hero-h{font-weight:500;font-size:68px;line-height:70px;margin:0;letter-spacing:-.01em}
+.vb-t{position:absolute;left:56px;top:50%;transform:translateY(-50%);max-width:400px;color:#fbf7f2}
+@media (max-width:1100px){.nav{gap:20px}.ft-top{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:900px){
+ .wrap{padding:0 20px}.nav,.hide-m{display:none !important}.burger{display:inline-grid}.show-m{display:flex}
+ .hd,.hd-in{height:64px}.logo{font-size:22px}.logo-m{width:28px;height:28px;font-size:16px}
+ .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g2,.split{grid-template-columns:1fr;gap:28px}
+ .trust{grid-template-columns:1fr 1fr;gap:16px}
+ .sec{padding:52px 0}.sec-t{margin-bottom:28px}.sec-t i{width:32px}
+ .h1{font-size:34px;line-height:40px}.h2{font-size:28px;line-height:34px}.h3{font-size:24px;line-height:30px}
+ .card-n{font-size:17px;line-height:22px}.card-b{padding:12px 12px 14px}.card-p{font-size:15px}
+ .ft-top{grid-template-columns:1fr 1fr;gap:28px;padding:48px 0 32px}
+ .ps{width:auto}.ps img{width:84px;height:84px}
+ .btn-wm{width:100%}
+ .hero-h{font-size:42px;line-height:46px}
+ .vb-t{left:24px;right:24px;top:auto;bottom:24px;transform:none}
+ .cb{grid-template-columns:1fr !important;gap:0 !important}.cb > div,.cb form{padding:24px !important}.cb form{grid-template-columns:1fr !important}
+ .thumbs{display:none !important}
+ .vb-play{top:28% !important;left:50% !important}
+ .tbl-wrap{overflow-x:auto}
+ .steps .st span{display:none}.st-l{width:28px}
+}
+</style>
+</head>
+<body>
+<div style="background:#fbf7f2">
+<header class="hd" style="background:#fff"><div class="wrap hd-in"><a class="logo" href="Main.html"><span class="logo-m">M</span>MERMOK</a>
+<span class="sm hide-m" style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Secure checkout</span>
+<a class="lnk" href="Cart.html" style="font-size:14px;display:inline-flex;gap:6px;align-items:center"><svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to cart</a></div></header>
+<section class="wrap" style="padding-top:36px"><div style="display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0">
+<div class="steps"><div class="st st-d"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></b><span>Address</span></div><i class="st-l"></i><div class="st st-c"><b>2</b><span>Delivery</span></div><i class="st-l"></i><div class="st "><b>3</b><span>Review &amp; send</span></div></div>
+<div class="sum" style="margin-top:32px;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><span class="sm"><b style="color:#2a211c">Ship to</b><br>Anna Schmidt · Kastanienallee 12 · 10435 Berlin · anna.schmidt@example.de</span><a class="lnk" href="Checkout.html" style="font-size:13px">Change</a></div>
+<h1 class="h2" style="margin-top:32px">Delivery method</h1>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:22px">
+<label class="rc rc-on"><span style="display:flex;gap:14px;align-items:center"><input type="radio" name="d" checked><span><b>DHL Standard</b><br><span class="sm muted">3–5 business days · Estimated Tue 24 – Thu 26 Nov</span></span></span><b>Free <s class="muted" style="font-weight:400">€4.90</s></b></label>
+<label class="rc"><span style="display:flex;gap:14px;align-items:center"><input type="radio" name="d"><span><b>DHL Express</b><br><span class="sm muted">1–2 business days · order before 2 pm</span></span></span><b>€12.90</b></label>
+<label class="rc"><span style="display:flex;gap:14px;align-items:center"><input type="radio" name="d"><span><b>DHL Packstation / Post office</b><br><span class="sm muted">3–5 business days · enter your Postnummer</span></span></span><b>Free</b></label>
+</div>
+<h2 class="h3" style="margin-top:36px">Gift options</h2>
+<label class="chk" style="margin-top:14px"><input type="checkbox"> Gift wrap with handwritten card (+€4.90)</label>
+<label class="fld" style="margin-top:14px"><span class="lbl">Card message (optional)</span><textarea class="inp" placeholder="Max. 200 characters" style="height:96px"></textarea></label>
+<div class="note" style="margin-top:28px"><b>Phase 2 slot:</b> a fourth step “Payment” (PayPal, card, Apple Pay, Google Pay) is inserted after this step. Keep the stepper and layout width ready for 4 steps.</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:16px;flex-wrap:wrap"><a class="lnk" href="Checkout.html"><svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to address</a><a class="btn btn-p btn-wm" href="CheckoutReview.html">Review order <svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+</div>
+<aside style="flex:1 1 340px;max-width:400px"><div class="sum" style="position:sticky;top:24px"><h2 class="h4" style="margin-bottom:8px">Order summary</h2><div style="display:flex;gap:14px;align-items:center;padding:10px 0"><span style="position:relative;flex:none"><img src="images/candelabra.jpg" alt="" style="width:64px;height:64px;border-radius:10px;object-fit:cover"><span class="cnt" style="top:-6px;right:-6px">1</span></span><span style="flex:1;min-width:0"><b class="serif" style="font-size:17px;display:block">Luxury Copper Candelabra</b><span class="cap">Natural · 35 cm</span></span><b style="font-size:15px">€79.00</b></div><div style="display:flex;gap:14px;align-items:center;padding:10px 0"><span style="position:relative;flex:none"><img src="images/napkin.jpg" alt="" style="width:64px;height:64px;border-radius:10px;object-fit:cover"><span class="cnt" style="top:-6px;right:-6px">2</span></span><span style="flex:1;min-width:0"><b class="serif" style="font-size:17px;display:block">Copper Napkin Holder</b><span class="cap">Natural</span></span><b style="font-size:15px">€48.00</b></div><div style="border-top:1px solid #e6d6c8;margin-top:10px;padding-top:10px"><div class="sr"><span>Subtotal</span><span>€127.00</span></div><div class="sr"><span>Shipping</span><span>DHL Standard</span></div></div><div class="st-tot"><span>Total</span><span>€127.00</span></div><p class="cap" style="margin:6px 0 0">incl. 19% VAT (€20.28)</p></div></aside>
+</div></section>
+<div style="border-top:1px solid #e6d6c8;margin-top:40px"><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;padding:22px 24px;font-size:12px"><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms (AGB)</a><a href="#">Cancellation policy</a><a href="#">Shipping &amp; payment</a></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermok — Product detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&amp;family=Jost:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf7f2;color:#2a211c;font-family:'Jost','IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#8a4f2a}a:hover{color:#2a211c}
+*{box-sizing:border-box}
+.serif{font-family:'Cormorant Garamond','Noto Naskh Arabic',Georgia,serif}
+.wrap{max-width:1288px;margin:0 auto;padding:0 24px}
+.ann{background:#2a211c;color:#fbf7f2;font-size:13px;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.02em}
+.hd{height:84px;border-bottom:1px solid #e6d6c8;background:#fbf7f2}
+.hd-in{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2a211c;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.08em}
+.logo-m{width:34px;height:34px;border:2px solid #2a211c;border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:0}
+.nav{display:flex;gap:34px;font-size:14px;font-weight:500}
+.nav a{color:#4b3f37;text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:4px}
+.nav a.on{color:#2a211c;box-shadow:inset 0 -2px 0 #b8723f}
+.acts{display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;border-radius:999px;display:inline-grid;place-items:center;background:transparent;border:0;color:#2a211c;position:relative;cursor:pointer;text-decoration:none}
+.ibb{background:#fff;border:1px solid #e6d6c8}
+.ibd{background:#2a211c;color:#fbf7f2}
+.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#b8723f;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
+.lang{height:36px;padding:0 12px;border:1px solid #e6d6c8;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;background:#fff;color:#2a211c}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2a211c;color:#fbf7f2}.btn-p:hover{background:#3d3029;color:#fbf7f2}
+.btn-s{background:transparent;color:#2a211c;border-color:#c9b29f}.btn-s:hover{border-color:#2a211c;color:#2a211c}
+.btn-sm{height:42px;padding:0 20px;font-size:14px}
+.btn-w{width:100%}
+.lnk{color:#8a4f2a;font-weight:500;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a4f2a;margin:0 0 12px}
+.h1{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:48px;line-height:54px;margin:0}
+.h2{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:40px;line-height:46px;margin:0}
+.h3{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:500;font-size:28px;line-height:34px;margin:0}
+.h4{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:22px;line-height:28px;margin:0}
+.body{font-size:16px;line-height:26px;color:#4b3f37;margin:0}
+.sm{font-size:14px;line-height:22px;color:#4b3f37;margin:0}
+.muted{color:#76675c}
+.cap{font-size:12px;line-height:16px;color:#76675c}
+.sec{padding:88px 0}
+.sec-t{display:flex;align-items:center;justify-content:center;gap:24px;text-align:center;margin-bottom:48px}
+.sec-t i{display:block;height:1px;width:120px;background:#dba67c}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);overflow:hidden;position:relative;text-decoration:none;color:#2a211c;display:block}
+.card-f{box-shadow:0 0 0 1px rgba(219,166,124,.6),0 12px 36px rgba(184,114,63,.22)}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ecdfd3}
+.card-b{padding:16px 20px 20px;text-align:center}
+.card-n{font-family:'Cormorant Garamond','Noto Naskh Arabic',serif;font-weight:600;font-size:20px;line-height:26px;margin:0 0 4px}
+.card-m{font-size:13px;color:#76675c;display:inline-flex;align-items:center;gap:6px}
+.card-p{font-size:17px;font-weight:600;margin-top:8px}
+.card .ib{position:absolute;top:12px;right:12px;background:#fff;border:1px solid #e6d6c8}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:#f6e4d4;color:#8a4f2a}
+.badge-d{background:#2a211c;color:#fbf7f2}.badge-g{background:#e3f0e7;color:#2f6b47}.badge-m{background:#ecdfd3;color:#76675c}.badge-w{background:#fbecd6;color:#8c5a0b}
+.card .badge{position:absolute;top:22px;left:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+.panel{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:14px;font-weight:500;color:#2a211c}
+.inp{height:50px;padding:0 16px;border:1px solid #e6d6c8;border-radius:8px;background:#fff;font-family:inherit;font-size:15px;color:#2a211c;width:100%}
+.inp::placeholder{color:#76675c}
+textarea.inp{height:132px;padding:14px 16px;resize:vertical}
+.err{font-size:13px;color:#a63a28;display:flex;gap:6px;align-items:center}
+.inp-e{border-color:#a63a28}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:22px;color:#4b3f37}
+.chk input{width:20px;height:20px;accent-color:#2a211c;margin:1px 0 0;flex:none}
+.rc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #e6d6c8;border-radius:10px;background:#fff;font-size:15px}
+.rc-on{border:2px solid #2a211c;padding:17px 19px}
+.rc input{accent-color:#2a211c;width:18px;height:18px}
+.qty{display:inline-flex;align-items:center;height:48px;border:1px solid #c9b29f;border-radius:999px;background:#fff}
+.qty button{width:44px;height:46px;border:0;background:none;font-size:20px;color:#2a211c;border-radius:999px;font-family:inherit}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.qty-s{height:40px}.qty-s button{height:38px;width:38px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:#dba67c}.dots i.on{width:22px;background:#b8723f}
+.crumb{display:flex;align-items:center;gap:10px;font-size:13px;color:#76675c;padding:24px 0}
+.crumb a{color:#4b3f37;text-decoration:none}
+.steps{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500}
+.st{display:flex;align-items:center;gap:10px;color:#76675c}
+.st b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9b29f;font-size:13px;background:#fff;color:#76675c}
+.st-d b{background:#b8723f;border-color:#b8723f;color:#fff}.st-d{color:#2a211c}
+.st-c b{background:#2a211c;border-color:#2a211c;color:#fbf7f2}.st-c{color:#2a211c}
+.st-l{width:56px;height:1px;background:#c9b29f}
+.sum{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(42,33,28,.04),0 8px 24px rgba(42,33,28,.06);padding:28px}
+.sr{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#4b3f37}
+.st-tot{display:flex;justify-content:space-between;padding-top:16px;margin-top:10px;border-top:1px solid #e6d6c8;font-size:19px;font-weight:600;color:#2a211c}
+.bar{height:6px;background:#f6e4d4;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#b8723f}
+.acc{border-top:1px solid #e6d6c8}
+.acc-i{border-bottom:1px solid #e6d6c8}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:16px;font-weight:500;width:100%;background:none;border:0;font-family:inherit;color:#2a211c;text-align:left}
+.acc-b{padding:0 0 20px;font-size:14px;line-height:22px;color:#4b3f37}
+.ps{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:15px;font-weight:500;width:170px}
+.ps img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 5px #dba67c}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #e6d6c8;background:#fff;font-size:13px;font-weight:500;color:#2a211c}
+.chip-on{background:#2a211c;color:#fbf7f2;border-color:#2a211c}
+.ft{background:#f5ece3;margin-top:0}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:40px;padding:72px 0 56px}
+.ft h5{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:#2a211c}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ft li a{color:#4b3f37;text-decoration:none;font-size:14px}
+.ft-bot{border-top:1px solid #e6d6c8;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:#76675c}
+.ft-bot a{color:#4b3f37;text-decoration:none;font-size:12px}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{height:28px;padding:0 10px;border:1px solid #e6d6c8;border-radius:6px;background:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;color:#4b3f37}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tr{display:flex;gap:14px;align-items:center;font-size:14px;color:#4b3f37}
+.tr b{display:block;color:#2a211c;font-weight:600;font-size:15px}
+.tr .ic{width:48px;height:48px;border-radius:50%;background:#f6e4d4;color:#8a4f2a;display:grid;place-items:center;flex:none}
+.note{background:#fff8ef;border:1px dashed #dba67c;border-radius:10px;padding:14px 16px;font-size:13px;line-height:20px;color:#4b3f37}
+.show-m{display:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:#76675c;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #e6d6c8}
+.tbl td{padding:16px;border-bottom:1px solid #e6d6c8;color:#2a211c}
+[dir=rtl] .card .ib{right:auto;left:12px}[dir=rtl] .card .badge{left:auto;right:14px}[dir=rtl] .cnt{right:auto;left:2px}[dir=rtl] .acc-h{text-align:right}
+[dir=rtl] .flip{transform:scaleX(-1)}
+[dir=rtl] .tbl th{text-align:right}
+.hero-h{font-weight:500;font-size:68px;line-height:70px;margin:0;letter-spacing:-.01em}
+.vb-t{position:absolute;left:56px;top:50%;transform:translateY(-50%);max-width:400px;color:#fbf7f2}
+@media (max-width:1100px){.nav{gap:20px}.ft-top{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:900px){
+ .wrap{padding:0 20px}.nav,.hide-m{display:none !important}.burger{display:inline-grid}.show-m{display:flex}
+ .hd,.hd-in{height:64px}.logo{font-size:22px}.logo-m{width:28px;height:28px;font-size:16px}
+ .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g2,.split{grid-template-columns:1fr;gap:28px}
+ .trust{grid-template-columns:1fr 1fr;gap:16px}
+ .sec{padding:52px 0}.sec-t{margin-bottom:28px}.sec-t i{width:32px}
+ .h1{font-size:34px;line-height:40px}.h2{font-size:28px;line-height:34px}.h3{font-size:24px;line-height:30px}
+ .card-n{font-size:17px;line-height:22px}.card-b{padding:12px 12px 14px}.card-p{font-size:15px}
+ .ft-top{grid-template-columns:1fr 1fr;gap:28px;padding:48px 0 32px}
+ .ps{width:auto}.ps img{width:84px;height:84px}
+ .btn-wm{width:100%}
+ .hero-h{font-size:42px;line-height:46px}
+ .vb-t{left:24px;right:24px;top:auto;bottom:24px;transform:none}
+ .cb{grid-template-columns:1fr !important;gap:0 !important}.cb > div,.cb form{padding:24px !important}.cb form{grid-template-columns:1fr !important}
+ .thumbs{display:none !important}
+ .vb-play{top:28% !important;left:50% !important}
+ .tbl-wrap{overflow-x:auto}
+ .steps .st span{display:none}.st-l{width:28px}
+}
+</style>
+</head>
+<body>
+<div style="background:#fbf7f2">
+<div class="ann"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Free shipping in Germany on orders over €100 · Handmade in small batches</div><header class="hd"><div class="wrap hd-in">
+<div style="display:flex;align-items:center;gap:8px"><button class="ib burger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button><a class="logo" href="Main.html"><span class="logo-m">M</span>MERMOK</a></div>
+<nav class="nav" aria-label="Main"><a href="Main.html">Home</a><a href="Shop.html" class="on">Products<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="Manufacturing.html">Manufacturing</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="acts"><a class="ib" href="Search.html" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a><a class="ib hide-m" href="Wishlist.html" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a><a class="ib hide-m" href="Account.html" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a class="ib" href="Cart.html" aria-label="Cart, 2 items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cnt">2</span></a><span class="lang hide-m"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> EN <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+</div></header>
+<section class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="Main.html" aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="Shop.html">Products</a><svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="Shop.html">Candleholders</a><svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Luxury Copper Candelabra</span></nav></section>
+<section class="wrap" style="padding-bottom:72px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="position:relative"><img src="images/candelabra.jpg" alt="Luxury Copper Candelabra" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;background:#ecdfd3"><span class="badge badge-d" style="position:absolute;top:20px;left:20px">Bestseller</span><button class="ib ibb" type="button" aria-label="Zoom" style="position:absolute;bottom:20px;right:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></button></div>
+<div class="thumbs" style="display:flex;gap:12px;align-items:center"><button class="ib ibb hide-m" aria-label="Previous image" type="button"><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" style="padding:0;border:2px solid #2a211c;border-radius:10px;overflow:hidden;width:96px;height:96px;background:#ecdfd3"><img src="images/candelabra.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></button><button type="button" style="padding:0;border:1px solid #e6d6c8;border-radius:10px;overflow:hidden;width:96px;height:96px;background:#ecdfd3"><img src="images/hero.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></button><button type="button" style="padding:0;border:1px solid #e6d6c8;border-radius:10px;overflow:hidden;width:96px;height:96px;background:#ecdfd3"><img src="images/p2.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></button><button type="button" style="padding:0;border:1px solid #e6d6c8;border-radius:10px;overflow:hidden;width:96px;height:96px;background:#ecdfd3"><img src="images/p4.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></button><button class="ib ibb hide-m" aria-label="Next image" type="button"><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div class="dots show-m" style="justify-content:center"><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+<div>
+<span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v1"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg> Handmade</span>
+<h1 class="h1" style="margin-top:16px">Luxury Copper Candelabra</h1>
+<p class="serif" style="font-size:21px;font-style:italic;color:#4b3f37;margin:8px 0 0">A statement of elegance for your space</p>
+<div style="display:flex;align-items:baseline;gap:12px;margin-top:22px"><b class="serif" style="font-size:34px;font-weight:600">€79.00</b><span class="cap">incl. VAT, plus <a href="#">shipping</a></span></div>
+<p class="sm" style="margin-top:10px;color:#2f6b47;display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> In stock — ships in 2–4 business days</p>
+<p class="body" style="margin-top:18px">Handcrafted from premium copper, this five-arm candelabra blends traditional craftsmanship with timeless design. Each arm is shaped and soldered by hand, so no two pieces are exactly alike.</p>
+<ul style="list-style:none;padding:0;margin:24px 0;display:flex;flex-direction:column;gap:14px"><li style="display:flex;gap:14px;align-items:center;font-size:15px"><span style="color:#b8723f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><b style="font-weight:600;min-width:120px">Material:</b><span class="muted" style="color:#4b3f37">Pure copper (99.9%)</span></li><li style="display:flex;gap:14px;align-items:center;font-size:15px"><span style="color:#b8723f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg></span><b style="font-weight:600;min-width:120px">Dimensions:</b><span class="muted" style="color:#4b3f37">Height 35 cm × Width 20 cm</span></li><li style="display:flex;gap:14px;align-items:center;font-size:15px"><span style="color:#b8723f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.6H17a5 5 0 0 0 5-5c0-4.9-4.5-8.6-10-8.6Z"/></svg></span><b style="font-weight:600;min-width:120px">Finish:</b><span class="muted" style="color:#4b3f37">Natural copper tone</span></li><li style="display:flex;gap:14px;align-items:center;font-size:15px"><span style="color:#b8723f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25a2.4 2.4 0 0 1-.7-1.7v-.86L16.24 5.2A5.8 5.8 0 0 0 12.15 3.5H9l.92.82A6.2 6.2 0 0 1 12 9l2 2h1.86l2.4 2.4"/></svg></span><b style="font-weight:600;min-width:120px">Manufacturing:</b><span class="muted" style="color:#4b3f37">Hand-hammered</span></li></ul>
+<div style="border-top:1px solid #e6d6c8;padding-top:22px;display:flex;flex-direction:column;gap:18px">
+<div><span class="lbl">Finish: <span class="muted" style="font-weight:400">Natural</span></span><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><span class="chip" style="border:2px solid #2a211c;background:#f6e4d4">Natural</span><span class="chip">Lacquered</span><span class="chip">Antique</span></div></div>
+<div><span class="lbl">Size</span><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><span class="chip" style="border:2px solid #2a211c;background:#f6e4d4">Classic · 35 cm</span><span class="chip">Grand · 48 cm  +€30</span></div></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty" aria-label="Quantity"><button type="button" aria-label="-">−</button><span>1</span><button type="button" aria-label="+">+</button></div><a class="btn btn-p" href="Cart.html" style="flex:1;min-width:200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Add to cart</a><button class="ib ibb" type="button" aria-label="Add to wishlist" style="width:52px;height:52px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button></div>
+</div>
+<div style="margin-top:24px;background:#f5ece3;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:12px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span class="sm"><b style="color:#2a211c">Delivery 3–5 business days</b><br>DHL, insured, plastic-free packaging</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="sm"><b style="color:#2a211c">Free shipping</b><br>This order qualifies? Add €21.00 more.</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span class="sm"><b style="color:#2a211c">Gift wrap available</b><br>Add a handwritten card at checkout</span></div>
+</div>
+<div class="acc" style="margin-top:24px"><div class="acc-i"><button class="acc-h" type="button">Description <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button><div class="acc-b">Five candle cups for standard 2.2 cm dinner candles. Weighted base for stability. Wipe with a soft dry cloth.</div></div><div class="acc-i"><button class="acc-h" type="button">Care instructions <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="acc-i"><button class="acc-h" type="button">Shipping &amp; returns <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="acc-i"><button class="acc-h" type="button">Product safety <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+</div>
+</div></section>
+<section class="sec" style="padding-top:24px"><div class="wrap"><div style="position:relative;border-radius:24px;overflow:hidden;height:380px;background:#2a211c">
+<img src="images/video.jpg" alt="Artisan hammering a copper dome" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,33,28,.86) 0%,rgba(42,33,28,.55) 45%,rgba(42,33,28,0) 75%)"></div>
+<div class="vb-t">
+<p class="eyebrow" style="color:#dba67c">Craft film · 2:40</p><h3 class="h2" style="color:#fbf7f2">Watch the craftsmanship in action</h3><p style="font-size:16px;line-height:26px;color:#ecdfd3;margin:14px 0 0">Four hours of hammering go into every candelabra. See how a copper sheet becomes a heirloom.</p></div>
+<button class="ib vb-play" aria-label="Play video" style="position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;background:rgba(251,247,242,.92);color:#2a211c"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+</div><div style="margin-top:64px"><div class="sec-t"><i class="hide-m"></i><div><p class="eyebrow">Made by hand</p><h2 class="h2">The making of this piece</h2></div><i class="hide-m"></i></div></div><div class="proc" style="display:flex;justify-content:center;align-items:flex-start;gap:28px;flex-wrap:wrap"><div class="ps"><img src="images/p1.jpg" alt="">1. Raw material</div><span class="hide-m" style="margin-top:50px;color:#4b3f37"><svg class="flip" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="ps"><img src="images/p2.jpg" alt="">2. Hand hammering</div><span class="hide-m" style="margin-top:50px;color:#4b3f37"><svg class="flip" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="ps"><img src="images/p3.jpg" alt="">3. Polishing &amp; finishing</div><span class="hide-m" style="margin-top:50px;color:#4b3f37"><svg class="flip" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="ps"><img src="images/p4.jpg" alt="">4. Final product</div></div></div></section>
+<section class="sec" style="background:#f5ece3"><div class="wrap"><div class="sec-t"><i class="hide-m"></i><div><p class="eyebrow">Complete the table</p><h2 class="h2">You may also like</h2></div><i class="hide-m"></i></div><div class="g4"><a class="card" href="Product.html"><img src="images/trio.jpg" alt="Trio Copper Candlestick"><span class="badge ">Handmade</span><span class="ib" aria-label="Add to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><div class="card-b"><p class="card-n">Trio Copper Candlestick</p><span class="card-m"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Pure copper</span><div class="card-p">€59.00</div></div></a><a class="card" href="Product.html"><img src="images/napkin.jpg" alt="Copper Napkin Holder"><span class="ib" aria-label="Add to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><div class="card-b"><p class="card-n">Copper Napkin Holder</p><span class="card-m"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Pure copper</span><div class="card-p">€24.00</div></div></a><a class="card" href="Product.html"><img src="images/vase.jpg" alt="Hammered Copper Vase"><span class="badge ">New</span><span class="ib" aria-label="Add to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><div class="card-b"><p class="card-n">Hammered Copper Vase</p><span class="card-m"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Pure copper</span><div class="card-p">€45.00</div></div></a><a class="card" href="Product.html"><img src="images/candelabra.jpg" alt="Petite Copper Candelabra"><span class="ib" aria-label="Add to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><div class="card-b"><p class="card-n">Petite Copper Candelabra</p><span class="card-m"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Pure copper</span><div class="card-p">€64.00</div></div></a></div></div></section>
+<footer class="ft"><div class="wrap">
+<div class="ft-top">
+<div style="display:flex;flex-direction:column;gap:18px"><a class="logo" href="Main.html"><span class="logo-m">M</span>MERMOK</a><p class="sm muted" style="max-width:260px">Hand-hammered copper homeware, made in small batches by artisans in Cairo.</p><div style="display:flex;gap:6px"><a class="ib ibb" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a><a class="ib ibb" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="ib ibb" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a class="ib ibb" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div></div>
+<div><h5>Shop</h5><ul><li><a href="Shop.html">Candleholders</a></li><li><a href="Shop.html">Table &amp; kitchen</a></li><li><a href="Shop.html">Decor &amp; vases</a></li><li><a href="Shop.html">Gifts</a></li></ul></div>
+<div><h5>Mermok</h5><ul><li><a href="About.html">About us</a></li><li><a href="Manufacturing.html">Manufacturing</a></li><li><a href="Contact.html">Contact &amp; custom orders</a></li><li><a href="Contact.html">FAQ</a></li></ul></div>
+<div><h5>Service</h5><ul><li><a href="#">Shipping &amp; payment</a></li><li><a href="#">Returns</a></li><li><a href="Withdrawal.html">Withdraw from contract</a></li><li><a href="#">Copper care guide</a></li></ul></div>
+<div style="display:flex;flex-direction:column;gap:14px"><h5 style="margin:0">Newsletter</h5><p class="sm muted">New pieces and workshop stories, once a month.</p><div style="display:flex;gap:8px"><label style="flex:1"><span class="sr">Email</span><input class="inp" placeholder="Email address" style="height:46px"></label><button class="btn btn-p btn-sm" style="height:46px">Subscribe</button></div><p class="cap">Double opt-in. Unsubscribe anytime. See our privacy policy.</p></div>
+</div>
+<div class="ft-bot"><span>© 2026 Mermok. All prices incl. VAT, plus shipping.</span><div style="display:flex;gap:18px;flex-wrap:wrap"><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms (AGB)</a><a href="#">Cancellation policy</a><a href="#">Accessibility</a><a href="#">Cookie settings</a></div><div class="pay"><span>PayPal</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Bank transfer</span></div></div>
+</div></footer>
+</div>
+</body>
+</html>

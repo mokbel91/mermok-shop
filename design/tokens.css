@@ -1,0 +1,64 @@
+/* Mermok — generated from tokens.json */
+:root{
+  --cream-50: #fbf7f2;
+  --cream-100: #f5ece3;
+  --cream-200: #ecdfd3;
+  --surface: #ffffff;
+  --line: #e6d6c8;
+  --line-strong: #c9b29f;
+  --ink-900: #2a211c;
+  --ink-700: #4b3f37;
+  --ink-500: #76675c;
+  --ink-on-dark: #fbf7f2;
+  --copper-700: #8a4f2a;
+  --copper-500: #b8723f;
+  --copper-300: #dba67c;
+  --copper-100: #f6e4d4;
+  --on-copper: #ffffff;
+  --success-700: #2f6b47;
+  --success-100: #e3f0e7;
+  --warning-700: #8c5a0b;
+  --error-700: #a63a28;
+  --error-100: #f8e2dd;
+  --overlay: rgba(42, 33, 28, 0.48);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --container: 1240px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(42,33,28,0.04), 0 8px 24px rgba(42,33,28,0.06);
+  --shadow-raised: 0 2px 4px rgba(42,33,28,0.06), 0 16px 40px rgba(42,33,28,0.12);
+  --shadow-glow: 0 0 0 1px rgba(219,166,124,0.6), 0 12px 36px rgba(184,114,63,0.22);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --bp-sm: 375px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+  --font-display: "Cormorant Garamond", "Noto Naskh Arabic", Georgia, serif;
+  --font-sans: "Jost", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+.display-xl{font-family:var(--font-display);font-size:64px;line-height:68px;font-weight:500;letter-spacing:-0.01em}
+.h1{font-family:var(--font-display);font-size:48px;line-height:54px;font-weight:500}
+.h2{font-family:var(--font-display);font-size:36px;line-height:42px;font-weight:500}
+.h3{font-family:var(--font-display);font-size:28px;line-height:34px;font-weight:500}
+.h4{font-family:var(--font-display);font-size:22px;line-height:28px;font-weight:600}
+.subtitle{font-family:var(--font-display);font-size:20px;line-height:28px;font-weight:400;font-style:italic}
+.price-lg{font-family:var(--font-display);font-size:30px;line-height:36px;font-weight:600}
+.body-lg{font-family:var(--font-sans);font-size:18px;line-height:28px;font-weight:400}
+.body{font-family:var(--font-sans);font-size:16px;line-height:26px;font-weight:400}
+.body-sm{font-family:var(--font-sans);font-size:14px;line-height:22px;font-weight:400}
+.label{font-family:var(--font-sans);font-size:14px;line-height:20px;font-weight:500}
+.price{font-family:var(--font-sans);font-size:17px;line-height:24px;font-weight:600}
+.caption{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:400}
+.overline{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.14em}

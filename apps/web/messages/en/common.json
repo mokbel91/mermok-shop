@@ -1,0 +1,209 @@
+{
+  "skip": "Skip to content",
+  "brandTagline": "Oriental décor & handcrafts from Egypt — vases, golden accents, copper and brass ware, delivered straight to your home.",
+  "announcement": "Free shipping in Germany on orders over €100 · Handmade in small batches",
+  "nav": {
+    "main": "Main",
+    "home": "Home",
+    "products": "Products",
+    "manufacturing": "Manufacturing",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "allProducts": "All products"
+  },
+  "header": {
+    "search": "Search",
+    "wishlist": "Wishlist",
+    "wishlistCount": "Wishlist ({count})",
+    "account": "Account",
+    "signIn": "Sign in / Account",
+    "cart": "Cart, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "language": "Language",
+    "languageCurrent": "Language: {language}"
+  },
+  "mega": {
+    "giftIdea": "Gift idea",
+    "shopNow": "Shop now · {price}",
+    "pieces": "{count, plural, one {# piece} other {# pieces}}",
+    "sub": {
+      "candleholders": [
+        "Candelabras",
+        "Candlesticks",
+        "Tea light holders"
+      ],
+      "table-kitchen": [
+        "Napkin holders",
+        "Trays",
+        "Serving bowls"
+      ],
+      "decor-vases": [
+        "Vases",
+        "Planters",
+        "Wall decor"
+      ]
+    }
+  },
+  "footer": {
+    "shop": "Shop",
+    "mermok": "Mermok",
+    "service": "Service",
+    "newsletter": "Newsletter",
+    "newsletterText": "New pieces and workshop stories, once a month.",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "doubleOptIn": "Double opt-in. Unsubscribe anytime. See our privacy policy.",
+    "subscribed": "Almost there: please confirm your subscription via the link in our email.",
+    "gifts": "Gifts under €50",
+    "aboutUs": "About us",
+    "contactCustom": "Contact & custom orders",
+    "faq": "FAQ",
+    "shipping": "Shipping & payment",
+    "returns": "Returns",
+    "withdraw": "Withdraw from contract",
+    "care": "Care guide",
+    "copyright": "© {year} Mermok. All prices incl. VAT, plus shipping.",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms (AGB)",
+    "cancellation": "Cancellation policy",
+    "accessibility": "Accessibility",
+    "cookieSettings": "Cookie settings",
+    "bankTransfer": "Bank transfer",
+    "social": "Mermok on {network}"
+  },
+  "product": {
+    "pureCopper": "Handmade",
+    "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "quickAdd": "Add to cart",
+    "soldOut": "Sold out",
+    "inclVat": "incl. VAT, plus",
+    "shippingLink": "shipping",
+    "badge": {
+      "NEW": "New",
+      "BESTSELLER": "Bestseller",
+      "HANDMADE": "Handmade",
+      "LOW_STOCK": "Only {count} left",
+      "SOLD_OUT": "Sold out"
+    }
+  },
+  "qty": {
+    "label": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "miniCart": {
+    "title": "Your cart ({count})",
+    "close": "Close cart",
+    "added": "Added: {name}",
+    "freeShippingAway": "You're <b>{amount}</b> away from free shipping.",
+    "freeShippingReached": "Your order ships free.",
+    "inStock": "In stock · ships in 2–4 days",
+    "lowStock": "Only {count} left",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "vatNote": "incl. VAT · shipping calculated at checkout",
+    "checkout": "Checkout",
+    "viewCart": "View cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "progressLabel": "Progress towards free shipping"
+  },
+  "search": {
+    "label": "Search the shop",
+    "placeholder": "What are you looking for?",
+    "close": "Close search",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "category": "category",
+    "recent": "Recent",
+    "seeAll": "See all {count} results",
+    "noResults": "No results for “{q}”.",
+    "popular": "Popular"
+  },
+  "cookie": {
+    "title": "Your privacy",
+    "text": "We use necessary cookies to run the shop. With your consent we also use statistics to improve it. You can change this anytime under “Cookie settings”.",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "settings": "Settings",
+    "save": "Save selection",
+    "necessary": "Necessary",
+    "necessaryText": "Cart, sign-in, language preference. Always on.",
+    "statistics": "Statistics",
+    "statisticsText": "Anonymous usage statistics to improve the shop.",
+    "privacy": "Privacy policy",
+    "imprint": "Imprint"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "trust": {
+    "handmade": "Handmade",
+    "handmadeText": "By artisans in Egypt",
+    "copper": "Straight from Egypt",
+    "copperText": "Authentic craftsmanship",
+    "shipping": "Free shipping",
+    "shippingText": "In Germany from {amount}",
+    "returns": "14-day returns",
+    "returnsText": "Simple online withdrawal"
+  },
+  "process": {
+    "eyebrow": "From raw material to heirloom",
+    "title": "Our manufacturing process",
+    "step1": "1. Raw material",
+    "step2": "2. Shaped by hand",
+    "step3": "3. Polishing & finishing",
+    "step4": "4. Final product"
+  },
+  "video": {
+    "eyebrow": "Craft film · 2:40",
+    "title": "Watch the craftsmanship in action",
+    "text": "Hours of handwork go into every piece. See how raw material becomes an heirloom in our workshop.",
+    "play": "Play video",
+    "close": "Close video",
+    "imageAlt": "Artisan hammering a copper dome",
+    "unavailable": "The film will be published soon."
+  },
+  "contactForm": {
+    "name": "Your name",
+    "namePlaceholder": "Anna Schmidt",
+    "email": "Email address",
+    "emailPlaceholder": "anna@example.de",
+    "topic": "Topic",
+    "topics": {
+      "GENERAL": "General question",
+      "ORDER": "About an order",
+      "CUSTOM": "Custom request",
+      "B2B": "Hotels, restaurants & B2B"
+    },
+    "product": "Product (optional)",
+    "noProduct": "No specific product",
+    "orderNumber": "Order number (optional)",
+    "message": "Your message",
+    "messagePlaceholder": "Tell us what you have in mind",
+    "privacy": "We use your data only to answer your request.",
+    "privacyLink": "Privacy policy",
+    "send": "Send message",
+    "sending": "Sending …",
+    "sent": "Thank you. We will reply within one business day."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "required": "Please fill in this field.",
+    "email": "Please enter a valid email address.",
+    "postalCode": "Please enter a five-digit postcode.",
+    "minLength": "Please enter at least {min} characters.",
+    "terms": "Please accept the terms and the cancellation policy."
+  },
+  "a11y": {
+    "previous": "Previous",
+    "next": "Next",
+    "slide": "Slide {index} of {total}",
+    "close": "Close",
+    "newWindow": "opens in a new window"
+  }
+}

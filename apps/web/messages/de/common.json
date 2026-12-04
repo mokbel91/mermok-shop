@@ -1,0 +1,209 @@
+{
+  "skip": "Zum Inhalt springen",
+  "brandTagline": "Orientalische Deko & Handwerk aus Ägypten – Vasen, goldene Akzente, Kupfer- und Messingwaren, direkt zu Ihnen nach Hause.",
+  "announcement": "Kostenloser Versand in Deutschland ab 100 € · Handgefertigt in kleinen Serien",
+  "nav": {
+    "main": "Hauptnavigation",
+    "home": "Start",
+    "products": "Produkte",
+    "manufacturing": "Herstellung",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "allProducts": "Alle Produkte"
+  },
+  "header": {
+    "search": "Suche",
+    "wishlist": "Merkliste",
+    "wishlistCount": "Merkliste ({count})",
+    "account": "Konto",
+    "signIn": "Anmelden / Konto",
+    "cart": "Warenkorb, {count, plural, =0 {leer} one {# Artikel} other {# Artikel}}",
+    "language": "Sprache",
+    "languageCurrent": "Sprache: {language}"
+  },
+  "mega": {
+    "giftIdea": "Geschenkidee",
+    "shopNow": "Jetzt entdecken · {price}",
+    "pieces": "{count, plural, one {# Stück} other {# Stücke}}",
+    "sub": {
+      "candleholders": [
+        "Kandelaber",
+        "Kerzenleuchter",
+        "Teelichthalter"
+      ],
+      "table-kitchen": [
+        "Serviettenhalter",
+        "Tabletts",
+        "Servierschalen"
+      ],
+      "decor-vases": [
+        "Vasen",
+        "Übertöpfe",
+        "Wanddeko"
+      ]
+    }
+  },
+  "footer": {
+    "shop": "Shop",
+    "mermok": "Mermok",
+    "service": "Service",
+    "newsletter": "Newsletter",
+    "newsletterText": "Neue Stücke und Geschichten aus der Werkstatt, einmal im Monat.",
+    "emailLabel": "E-Mail-Adresse",
+    "subscribe": "Abonnieren",
+    "doubleOptIn": "Double-Opt-in. Abmeldung jederzeit möglich. Siehe Datenschutzerklärung.",
+    "subscribed": "Fast geschafft: Bitte bestätigen Sie Ihre Anmeldung über den Link in unserer E-Mail.",
+    "gifts": "Geschenke unter 50 €",
+    "aboutUs": "Über uns",
+    "contactCustom": "Kontakt & Sonderanfertigungen",
+    "faq": "FAQ",
+    "shipping": "Versand & Zahlung",
+    "returns": "Rückgabe",
+    "withdraw": "Vertrag widerrufen",
+    "care": "Pflegeanleitung",
+    "copyright": "© {year} Mermok. Alle Preise inkl. MwSt., zzgl. Versand.",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "cancellation": "Widerrufsbelehrung",
+    "accessibility": "Barrierefreiheit",
+    "cookieSettings": "Cookie-Einstellungen",
+    "bankTransfer": "Überweisung",
+    "social": "Mermok auf {network}"
+  },
+  "product": {
+    "pureCopper": "Handgefertigt",
+    "addToWishlist": "Auf die Merkliste",
+    "removeFromWishlist": "Von der Merkliste entfernen",
+    "quickAdd": "In den Warenkorb",
+    "soldOut": "Ausverkauft",
+    "inclVat": "inkl. MwSt., zzgl.",
+    "shippingLink": "Versand",
+    "badge": {
+      "NEW": "Neu",
+      "BESTSELLER": "Bestseller",
+      "HANDMADE": "Handgefertigt",
+      "LOW_STOCK": "Nur noch {count} verfügbar",
+      "SOLD_OUT": "Ausverkauft"
+    }
+  },
+  "qty": {
+    "label": "Menge",
+    "decrease": "Menge verringern",
+    "increase": "Menge erhöhen"
+  },
+  "miniCart": {
+    "title": "Ihr Warenkorb ({count})",
+    "close": "Warenkorb schließen",
+    "added": "Hinzugefügt: {name}",
+    "freeShippingAway": "Noch <b>{amount}</b> bis zum kostenlosen Versand.",
+    "freeShippingReached": "Ihre Bestellung wird kostenlos versendet.",
+    "inStock": "Auf Lager · Versand in 2–4 Werktagen",
+    "lowStock": "Nur noch {count} verfügbar",
+    "remove": "Entfernen",
+    "subtotal": "Zwischensumme",
+    "vatNote": "inkl. MwSt. · Versand wird an der Kasse berechnet",
+    "checkout": "Zur Kasse",
+    "viewCart": "Warenkorb ansehen",
+    "empty": "Ihr Warenkorb ist leer.",
+    "continue": "Weiter einkaufen",
+    "progressLabel": "Fortschritt bis zum kostenlosen Versand"
+  },
+  "search": {
+    "label": "Shop durchsuchen",
+    "placeholder": "Wonach suchen Sie?",
+    "close": "Suche schließen",
+    "suggestions": "Vorschläge",
+    "products": "Produkte",
+    "category": "Kategorie",
+    "recent": "Zuletzt gesucht",
+    "seeAll": "Alle {count} Ergebnisse anzeigen",
+    "noResults": "Keine Treffer für „{q}“.",
+    "popular": "Beliebt"
+  },
+  "cookie": {
+    "title": "Ihre Privatsphäre",
+    "text": "Wir verwenden notwendige Cookies, um den Shop zu betreiben. Mit Ihrer Einwilligung nutzen wir außerdem Statistiken, um ihn zu verbessern. Sie können dies jederzeit unter „Cookie-Einstellungen“ ändern.",
+    "acceptAll": "Alle akzeptieren",
+    "necessaryOnly": "Nur notwendige",
+    "settings": "Einstellungen",
+    "save": "Auswahl speichern",
+    "necessary": "Notwendig",
+    "necessaryText": "Warenkorb, Anmeldung, Spracheinstellung. Immer aktiv.",
+    "statistics": "Statistik",
+    "statisticsText": "Anonyme Nutzungsstatistik, um den Shop zu verbessern.",
+    "privacy": "Datenschutzerklärung",
+    "imprint": "Impressum"
+  },
+  "breadcrumb": {
+    "label": "Brotkrümelnavigation",
+    "home": "Start"
+  },
+  "trust": {
+    "handmade": "Handgefertigt",
+    "handmadeText": "Von Kunsthandwerkern in Ägypten",
+    "copper": "Direkt aus Ägypten",
+    "copperText": "Authentisches Kunsthandwerk",
+    "shipping": "Kostenloser Versand",
+    "shippingText": "In Deutschland ab {amount}",
+    "returns": "14 Tage Widerruf",
+    "returnsText": "Einfacher Online-Widerruf"
+  },
+  "process": {
+    "eyebrow": "Vom Rohmaterial zum Erbstück",
+    "title": "Unser Herstellungsprozess",
+    "step1": "1. Rohmaterial",
+    "step2": "2. Formen von Hand",
+    "step3": "3. Polieren & Veredeln",
+    "step4": "4. Fertiges Stück"
+  },
+  "video": {
+    "eyebrow": "Werkstattfilm · 2:40",
+    "title": "Handwerk in Bewegung",
+    "text": "In jedem Stück stecken Stunden Handarbeit. Sehen Sie, wie in unserer Werkstatt aus Rohmaterial ein Erbstück wird.",
+    "play": "Video abspielen",
+    "close": "Video schließen",
+    "imageAlt": "Kunsthandwerker hämmert eine Kupferkuppel",
+    "unavailable": "Der Film wird in Kürze veröffentlicht."
+  },
+  "contactForm": {
+    "name": "Ihr Name",
+    "namePlaceholder": "Anna Schmidt",
+    "email": "E-Mail-Adresse",
+    "emailPlaceholder": "anna@example.de",
+    "topic": "Thema",
+    "topics": {
+      "GENERAL": "Allgemeine Frage",
+      "ORDER": "Zu einer Bestellung",
+      "CUSTOM": "Sonderanfertigung",
+      "B2B": "Hotel, Gastronomie & B2B"
+    },
+    "product": "Produkt (optional)",
+    "noProduct": "Kein bestimmtes Produkt",
+    "orderNumber": "Bestellnummer (optional)",
+    "message": "Ihre Nachricht",
+    "messagePlaceholder": "Erzählen Sie uns, was Sie sich vorstellen",
+    "privacy": "Wir verwenden Ihre Daten ausschließlich zur Beantwortung Ihrer Anfrage.",
+    "privacyLink": "Datenschutzerklärung",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet …",
+    "sent": "Vielen Dank. Wir antworten Ihnen innerhalb eines Werktags."
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "required": "Bitte füllen Sie dieses Feld aus.",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "postalCode": "Bitte geben Sie eine fünfstellige Postleitzahl ein.",
+    "minLength": "Bitte geben Sie mindestens {min} Zeichen ein.",
+    "terms": "Bitte bestätigen Sie die AGB und die Widerrufsbelehrung."
+  },
+  "a11y": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "slide": "Folie {index} von {total}",
+    "close": "Schließen",
+    "newWindow": "öffnet in neuem Fenster"
+  }
+}

@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css">
+<meta charset="utf-8">
+<title>Mermok</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--cream-50); color:var(--ink-900); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .copper { fill:var(--copper-500); }
+  .ink { fill:var(--ink-900); }
+  .tint { fill:var(--cream-200); }
+  .glow { fill:var(--copper-100); }
+  .dent { fill:var(--copper-300); }
+  .dent-ink { fill:var(--ink-700); }
+  .rule { stroke:var(--copper-300); stroke-width:1; }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:120px; line-height:.92; font-weight:500; letter-spacing:-.01em; color:var(--ink-900); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-500); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      copper-500 slab 160×272 bled off the top (identity, largest) · ink-900 176×208 bleeding off the right · cream-200 tint 96×128 · copper-100 glow 96×64 — ≈38% of 960×288
+  arrangement one tall copper slab with satellites, bottoms on one line space-6 above the edge, space-4 gutters
+  pattern     literal motif — hammer dents: discs from radius scale cut into the copper slab and the ink block ("hand-hammered from pure copper"); plus 3 copper hairlines echoing the hairline beside section titles
+  scales      sides in space-4 multiples; gutters space-4; disc pitch space-6; corners radius-lg on large blocks, radius-md on satellites
+-->
+<rect class="copper" x="16" y="-16" width="160" height="272" rx="24"/>
+<rect class="tint" x="192" y="128" width="96" height="128" rx="14"/>
+<rect class="glow" x="192" y="48" width="96" height="64" rx="14"/>
+<rect class="ink" x="304" y="48" width="192" height="208" rx="24"/>
+<circle class="dent" cx="56" cy="40" r="12"/><circle class="dent" cx="104" cy="56" r="8"/><circle class="dent" cx="144" cy="32" r="10"/>
+<circle class="dent" cx="48" cy="96" r="8"/><circle class="dent" cx="96" cy="112" r="14"/><circle class="dent" cx="144" cy="96" r="8"/>
+<circle class="dent" cx="64" cy="160" r="10"/><circle class="dent" cx="120" cy="168" r="8"/><circle class="dent" cx="56" cy="216" r="8"/>
+<circle class="dent" cx="112" cy="216" r="12"/><circle class="dent" cx="152" cy="200" r="6"/>
+<circle class="dent-ink" cx="352" cy="96" r="10"/><circle class="dent-ink" cx="400" cy="128" r="14"/><circle class="dent-ink" cx="448" cy="96" r="8"/>
+<circle class="dent-ink" cx="360" cy="176" r="8"/><circle class="dent-ink" cx="432" cy="200" r="10"/>
+<line class="rule" x1="192" y1="24" x2="288" y2="24"/><line class="rule" x1="208" y1="32" x2="288" y2="32"/><line class="rule" x1="224" y1="40" x2="288" y2="40"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Mermok</h1>
+<p class="tag">Timeless copper craftsmanship — heritage, design, elegance.</p>
+</div>
+</div>
+</body>
+</html>

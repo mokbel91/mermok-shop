@@ -1,0 +1,57 @@
+{
+  "products": "Products",
+  "gallery": "Product images",
+  "zoom": "Zoom image",
+  "closeZoom": "Close zoom",
+  "previousImage": "Previous image",
+  "nextImage": "Next image",
+  "showImage": "Show image {index} of {total}",
+  "inclVat": "incl. VAT, plus",
+  "shipping": "shipping",
+  "inStock": "In stock — ships in 2–4 business days",
+  "lowStock": "Only {count} in stock — ships in 2–4 business days",
+  "soldOut": "Currently sold out — we are happy to make it again for you.",
+  "specs": {
+    "material": "Material:",
+    "dimensions": "Dimensions:",
+    "finish": "Finish:",
+    "manufacturing": "Manufacturing:",
+    "weight": "Weight:"
+  },
+  "dims": "Height {h} cm × Width {w} cm",
+  "dimsDepth": "Height {h} cm × Width {w} cm × Depth {d} cm",
+  "weightValue": "{g} g",
+  "foodSafe": "Food-safe",
+  "decorOnly": "Decorative only – not for food",
+  "option": {
+    "finish": "Finish",
+    "size": "Size"
+  },
+  "selected": "{option}: {value}",
+  "addToCart": "Add to cart",
+  "requestCustom": "Request a remake",
+  "delivery": "Delivery 3–5 business days",
+  "deliveryText": "DHL, insured, plastic-free packaging",
+  "freeShipping": "Free shipping",
+  "freeShippingAway": "Add {amount} more to ship free.",
+  "freeShippingYes": "This piece ships free.",
+  "giftWrap": "Gift wrap available",
+  "giftWrapText": "For {amount} with a handwritten card – choose at checkout",
+  "acc": {
+    "description": "Description",
+    "care": "Care instructions",
+    "shipping": "Shipping & returns",
+    "safety": "Product safety"
+  },
+  "shippingText": "Shipped with DHL within Germany in 3–5 business days (Express 1–2 business days). Free shipping from {amount}. You can withdraw from the contract within 14 days of receipt.",
+  "shippingLink": "Shipping & payment",
+  "withdrawalLink": "Cancellation policy",
+  "making": {
+    "eyebrow": "Made by hand",
+    "title": "The making of this piece"
+  },
+  "related": {
+    "eyebrow": "Complete the table",
+    "title": "You may also like"
+  }
+}

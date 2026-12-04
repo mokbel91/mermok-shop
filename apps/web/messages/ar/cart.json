@@ -1,0 +1,31 @@
+{
+  "metaTitle": "سلة التسوق",
+  "loading": "جارٍ تحميل السلة …",
+  "title": "سلة التسوق",
+  "count": "({count, plural, zero {لا منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}})",
+  "empty": {
+    "title": "سلة التسوق فارغة",
+    "text": "اكتشف قطعنا المصنوعة يدويًا في مصر.",
+    "cta": "اكتشف مجموعتنا"
+  },
+  "unitPrice": "سعر القطعة {price}",
+  "removeItem": "إزالة {name}",
+  "giftWrap": "تغليف هدية مع بطاقة مكتوبة بخط اليد (+{price})",
+  "summary": "ملخص الطلب",
+  "freeShippingAway": "يتبقى <b>{amount}</b> للحصول على شحن مجاني.",
+  "freeShippingReached": "تحصل على شحن مجاني.",
+  "freeShippingProgress": "التقدم نحو الشحن المجاني",
+  "subtotal": "المجموع الفرعي ({count, plural, zero {لا منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}})",
+  "shipping": "الشحن ({method})",
+  "free": "مجاني",
+  "giftWrapLine": "تغليف هدية",
+  "total": "الإجمالي",
+  "vat": "شامل ضريبة القيمة المضافة {rate}% ({amount})",
+  "delivery": "التوصيل خلال {min}–{max} أيام عمل",
+  "checkout": "المتابعة لإتمام الطلب",
+  "phase1Note": "ترسل إلينا طلب شراء، فنؤكد التوفر ونرسل إليك معلومات الدفع (PayPal أو تحويل بنكي) بالبريد الإلكتروني خلال 24 ساعة. لن يُخصم أي مبلغ الآن.",
+  "methods": {
+    "DHL_STANDARD": "DHL قياسي",
+    "DHL_EXPRESS": "DHL سريع"
+  }
+}

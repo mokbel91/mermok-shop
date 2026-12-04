@@ -1,0 +1,433 @@
+{
+  "app": {
+    "title": "لوحة إدارة مرموك",
+    "language": "اللغة",
+    "logout": "تسجيل الخروج",
+    "loading": "جارٍ التحميل …",
+    "noAccess": "ليس لديك صلاحية الوصول إلى هذه الصفحة.",
+    "role": "الدور"
+  },
+  "resources": {
+    "dashboard": "البداية",
+    "products": "المنتجات",
+    "categories": "الفئات",
+    "pages": "الصفحات",
+    "faq": "الأسئلة الشائعة",
+    "media": "الوسائط",
+    "redirects": "إعادة التوجيه",
+    "settings": "الإعدادات",
+    "orders": "طلبات الشراء",
+    "customers": "العملاء",
+    "inquiries": "الاستفسارات",
+    "withdrawals": "طلبات الإلغاء",
+    "newsletter": "النشرة الإخبارية",
+    "staff": "الموظفون",
+    "catalog": "الكتالوج",
+    "content": "المحتوى",
+    "service": "الخدمة",
+    "system": "النظام"
+  },
+  "buttons": {
+    "create": "إنشاء",
+    "save": "حفظ",
+    "logout": "تسجيل الخروج",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "cancel": "إلغاء",
+    "confirm": "هل أنت متأكد؟",
+    "filter": "تصفية",
+    "clear": "مسح",
+    "refresh": "تحديث",
+    "show": "عرض",
+    "undo": "تراجع",
+    "import": "استيراد",
+    "clone": "نسخ",
+    "notAccessTitle": "ليست لديك صلاحية لهذا الإجراء",
+    "list": "القائمة"
+  },
+  "actions": {
+    "list": "القائمة",
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "show": "عرض"
+  },
+  "notifications": {
+    "success": "تم بنجاح",
+    "error": "خطأ (رمز الحالة: {{statusCode}})",
+    "undoable": "لديك {{seconds}} ثانية للتراجع",
+    "createSuccess": "تم إنشاء {{resource}} بنجاح",
+    "createError": "حدث خطأ أثناء إنشاء {{resource}} (رمز الحالة: {{statusCode}})",
+    "deleteSuccess": "تم حذف {{resource}} بنجاح",
+    "deleteError": "حدث خطأ أثناء حذف {{resource}} (رمز الحالة: {{statusCode}})",
+    "editSuccess": "تم حفظ {{resource}} بنجاح",
+    "editError": "حدث خطأ أثناء حفظ {{resource}} (رمز الحالة: {{statusCode}})",
+    "importProgress": "جارٍ الاستيراد: {{processed}}/{{total}}"
+  },
+  "warnWhenUnsavedChanges": "هل تريد المغادرة؟ لديك تغييرات غير محفوظة.",
+  "loading": "جارٍ التحميل",
+  "table": {
+    "actions": "الإجراءات"
+  },
+  "pages": {
+    "login": {
+      "title": "تسجيل الدخول إلى لوحة إدارة مرموك",
+      "signin": "تسجيل الدخول",
+      "fields": {
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور"
+      },
+      "errors": {
+        "requiredEmail": "البريد الإلكتروني مطلوب",
+        "requiredPassword": "كلمة المرور مطلوبة",
+        "validEmail": "بريد إلكتروني غير صالح"
+      },
+      "buttons": {
+        "submit": "تسجيل الدخول",
+        "forgotPassword": "نسيت كلمة المرور؟",
+        "rememberMe": "تذكّرني",
+        "noAccount": "ليس لديك حساب؟"
+      }
+    },
+    "forgotPassword": {
+      "title": "نسيت كلمة المرور؟",
+      "fields": {
+        "email": "البريد الإلكتروني"
+      },
+      "errors": {
+        "requiredEmail": "البريد الإلكتروني مطلوب",
+        "validEmail": "بريد إلكتروني غير صالح"
+      },
+      "buttons": {
+        "submit": "إرسال رابط إعادة التعيين",
+        "haveAccount": "لديك حساب؟"
+      },
+      "signin": "تسجيل الدخول",
+      "sent": "إذا كان هناك حساب بهذا العنوان، فقد أرسلنا رابط إعادة التعيين."
+    },
+    "updatePassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "fields": {
+        "password": "كلمة المرور الجديدة",
+        "confirmPassword": "تأكيد كلمة المرور الجديدة"
+      },
+      "errors": {
+        "confirmPasswordNotMatch": "كلمتا المرور غير متطابقتين",
+        "requiredPassword": "كلمة المرور مطلوبة"
+      },
+      "buttons": {
+        "submit": "حفظ"
+      }
+    },
+    "error": {
+      "info": "قد تكون نسيت إضافة المكوّن {{action}} إلى المورد {{resource}}.",
+      "404": "عذرًا، هذه الصفحة غير موجودة.",
+      "resource404": "المورد {{resource}} غير موجود.",
+      "backHome": "العودة إلى البداية"
+    },
+    "titles": {
+      "list": "الصفحات",
+      "show": "عرض صفحة",
+      "edit": "تعديل صفحة",
+      "create": "إنشاء صفحة"
+    }
+  },
+  "dashboard": {
+    "title": "اليوم في مرموك",
+    "newToday": "طلبات جديدة اليوم",
+    "newOpen": "طلبات شراء جديدة",
+    "awaitingPayment": "بانتظار الدفع أكثر من 3 أيام",
+    "lowStock": "مخزون منخفض (≤ 3)",
+    "untranslated": "منتجات غير مترجمة",
+    "openInquiries": "استفسارات مفتوحة",
+    "openWithdrawals": "طلبات إلغاء مفتوحة",
+    "ordersByStatus": "الطلبات حسب الحالة",
+    "none": "لا يوجد ما يلزم فعله هنا.",
+    "missing": "ناقص: {{locales}}"
+  },
+  "status": {
+    "NEW": "جديد",
+    "CONFIRMED": "مؤكد",
+    "AWAITING_PAYMENT": "بانتظار الدفع",
+    "PAID": "مدفوع",
+    "SHIPPED": "تم الشحن",
+    "COMPLETED": "مكتمل",
+    "CANCELLED": "ملغى",
+    "DRAFT": "مسودة",
+    "PUBLISHED": "منشور",
+    "ARCHIVED": "مؤرشف",
+    "OPEN": "مفتوح",
+    "ANSWERED": "تم الرد",
+    "CLOSED": "مغلق"
+  },
+  "fields": {
+    "sku": "رمز المنتج",
+    "name": "الاسم",
+    "price": "السعر (€، شامل الضريبة)",
+    "compareAt": "السعر قبل الخصم (€)",
+    "stock": "المخزون",
+    "status": "الحالة",
+    "badge": "الشارة",
+    "featured": "مميّز",
+    "sort": "الترتيب",
+    "foodSafe": "آمن للطعام (EU 1935/2004)",
+    "finish": "التشطيب",
+    "height": "الارتفاع (سم)",
+    "width": "العرض (سم)",
+    "depth": "العمق (سم)",
+    "weight": "الوزن (غ)",
+    "videoUrl": "رابط الفيديو",
+    "category": "الفئة",
+    "slug": "رابط الصفحة",
+    "subtitle": "العنوان الفرعي",
+    "description": "الوصف",
+    "material": "المادة",
+    "manufacturing": "التصنيع",
+    "finishLabel": "اسم التشطيب",
+    "care": "تعليمات العناية",
+    "safetyInfo": "سلامة المنتج (GPSR)",
+    "seoTitle": "عنوان SEO",
+    "seoDescription": "وصف SEO",
+    "images": "الصور",
+    "variants": "الخيارات",
+    "option": "الخيار",
+    "priceDelta": "فرق السعر (€)",
+    "label": "التسمية",
+    "key": "المفتاح",
+    "title": "العنوان",
+    "body": "النص (Markdown)",
+    "question": "السؤال",
+    "answer": "الإجابة",
+    "email": "البريد الإلكتروني",
+    "role": "الدور",
+    "active": "نشط",
+    "password": "كلمة المرور",
+    "passwordHint": "اتركه فارغًا للإبقاء على كلمة المرور الحالية (10 أحرف على الأقل)",
+    "locale": "اللغة",
+    "fromPath": "من المسار",
+    "toPath": "إلى المسار",
+    "statusCode": "حالة HTTP",
+    "createdAt": "تاريخ الإنشاء",
+    "total": "الإجمالي",
+    "number": "الرقم",
+    "customer": "العميل",
+    "topic": "الموضوع",
+    "message": "الرسالة",
+    "orderNumber": "رقم الطلب",
+    "receivedAt": "تاريخ الاستلام",
+    "processed": "تمت المعالجة",
+    "items": "المنتجات",
+    "reason": "السبب",
+    "confirmedAt": "تاريخ التأكيد",
+    "alt": "النص البديل",
+    "image": "الصورة",
+    "productCount": "المنتجات",
+    "orderCount": "الطلبات",
+    "phone": "الهاتف",
+    "marketing": "الموافقة التسويقية",
+    "note": "ملاحظة",
+    "customerNote": "ملاحظة العميل",
+    "internalNote": "ملاحظة داخلية",
+    "trackingNo": "رقم التتبع",
+    "delivery": "الشحن",
+    "shippingAddress": "عنوان الشحن",
+    "billingAddress": "عنوان الفاتورة",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "giftWrap": "تغليف هدية",
+    "vat": "الضريبة المشمولة",
+    "announcement": "شريط الإعلان",
+    "heroEyebrow": "السطر العلوي للواجهة",
+    "heroTitle": "عنوان الواجهة",
+    "heroTagline": "شعار الواجهة",
+    "heroText": "نص الواجهة",
+    "matched": "تمت مطابقة الطلب",
+    "updatedAt": "آخر تعديل"
+  },
+  "products": {
+    "translateDraft": "ترجمة مسودة (DeepL)",
+    "translateDone": "تم إنشاء مسودات الإنجليزية والعربية. يرجى مراجعتها قبل النشر.",
+    "missingLocales": "ترجمات ناقصة: {{locales}} – لا يمكن نشر المنتج بعد.",
+    "seoPreview": "معاينة نتائج البحث",
+    "upload": "رفع صورة",
+    "pickExisting": "اختيار من المكتبة",
+    "moveUp": "تحريك لأعلى",
+    "moveDown": "تحريك لأسفل",
+    "remove": "إزالة",
+    "addVariant": "إضافة خيار",
+    "lowStockOnly": "المخزون المنخفض فقط",
+    "search": "ابحث بالاسم أو رمز المنتج",
+    "draft": "مسودة ترجمة",
+    "general": "عام",
+    "texts": "النصوص",
+    "dimensions": "الأبعاد",
+    "saveFirst": "يرجى حفظ المنتج أولًا.",
+    "titles": {
+      "list": "المنتجات",
+      "show": "عرض منتج",
+      "edit": "تعديل منتج",
+      "create": "إنشاء منتج"
+    }
+  },
+  "finish": {
+    "natural": "طبيعي",
+    "lacquered": "مطلي",
+    "antique": "باتينا عتيقة"
+  },
+  "badge": {
+    "NEW": "جديد",
+    "BESTSELLER": "الأكثر مبيعًا",
+    "HANDMADE": "صناعة يدوية",
+    "none": "بدون"
+  },
+  "orders": {
+    "exportCsv": "تصدير CSV",
+    "timeline": "السجل",
+    "changeStatus": "تغيير الحالة",
+    "setStatus": "تعيين إلى: {{status}}",
+    "notifyCustomer": "إبلاغ العميل بالبريد الإلكتروني",
+    "packingSlip": "قسيمة التعبئة",
+    "print": "طباعة",
+    "items": "المنتجات",
+    "totals": "المجاميع",
+    "saveNotes": "حفظ الملاحظات",
+    "allStatuses": "الكل",
+    "qty": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "lineTotal": "المجموع",
+    "statusChanged": "تم تحديث الحالة",
+    "search": "ابحث بالرقم أو البريد الإلكتروني",
+    "noTransitions": "لا توجد تغييرات حالة أخرى ممكنة.",
+    "withdrawals": "طلبات الإلغاء لهذا الطلب",
+    "system": "النظام",
+    "titles": {
+      "list": "طلبات الشراء",
+      "show": "عرض طلب شراء",
+      "edit": "تعديل طلب شراء",
+      "create": "إنشاء طلب شراء"
+    }
+  },
+  "settings": {
+    "title": "إعدادات المتجر",
+    "freeShippingThreshold": "شحن مجاني ابتداءً من (€)",
+    "shippingStandard": "DHL قياسي (€)",
+    "shippingExpress": "DHL سريع (€)",
+    "giftWrap": "تغليف هدية (€)",
+    "vatRate": "نسبة الضريبة",
+    "contactEmail": "بريد التواصل",
+    "contactPhone": "هاتف التواصل",
+    "workshopAddress": "عنوان الورشة",
+    "legalEntity": "الكيان القانوني (Impressum)",
+    "bankDetails": "البيانات البنكية (تُرسل مع التأكيدات)",
+    "announcement": "الإعلان (احتياطي)",
+    "saved": "تم حفظ الإعدادات"
+  },
+  "faqCategory": {
+    "shipping": "الشحن",
+    "returns": "الإرجاع",
+    "care": "العناية",
+    "custom": "الطلبات الخاصة"
+  },
+  "roles": {
+    "ADMIN": "مدير",
+    "EDITOR": "محرر",
+    "ORDER_DESK": "خدمة الطلبات"
+  },
+  "topics": {
+    "GENERAL": "عام",
+    "ORDER": "طلب",
+    "CUSTOM": "طلب خاص",
+    "B2B": "الشركات"
+  },
+  "locales": {
+    "de": "الألمانية",
+    "en": "الإنجليزية",
+    "ar": "العربية"
+  },
+  "common": {
+    "search": "بحث",
+    "yes": "نعم",
+    "no": "لا",
+    "all": "الكل",
+    "details": "التفاصيل",
+    "uploadHint": "JPEG أو PNG أو WebP أو AVIF، بحد أقصى 15 ميغابايت",
+    "copied": "تم النسخ",
+    "open": "فتح",
+    "markProcessed": "تعليم كمعالَج",
+    "markOpen": "تعليم كمفتوح",
+    "saved": "تم الحفظ",
+    "select": "اختيار",
+    "close": "إغلاق"
+  },
+  "categories": {
+    "titles": {
+      "list": "الفئات",
+      "show": "عرض فئة",
+      "edit": "تعديل فئة",
+      "create": "إنشاء فئة"
+    }
+  },
+  "faq": {
+    "titles": {
+      "list": "الأسئلة الشائعة",
+      "show": "عرض سؤال شائع",
+      "edit": "تعديل سؤال شائع",
+      "create": "إنشاء سؤال شائع"
+    }
+  },
+  "media": {
+    "titles": {
+      "list": "الوسائط",
+      "show": "عرض ملف وسائط",
+      "edit": "تعديل ملف وسائط",
+      "create": "إنشاء ملف وسائط"
+    }
+  },
+  "redirects": {
+    "titles": {
+      "list": "إعادة التوجيه",
+      "show": "عرض إعادة توجيه",
+      "edit": "تعديل إعادة توجيه",
+      "create": "إنشاء إعادة توجيه"
+    }
+  },
+  "customers": {
+    "titles": {
+      "list": "العملاء",
+      "show": "عرض عميل",
+      "edit": "تعديل عميل",
+      "create": "إنشاء عميل"
+    }
+  },
+  "inquiries": {
+    "titles": {
+      "list": "الاستفسارات",
+      "show": "عرض استفسار",
+      "edit": "تعديل استفسار",
+      "create": "إنشاء استفسار"
+    }
+  },
+  "withdrawals": {
+    "titles": {
+      "list": "طلبات الإلغاء",
+      "show": "عرض إلغاء",
+      "edit": "تعديل إلغاء",
+      "create": "إنشاء إلغاء"
+    }
+  },
+  "newsletter": {
+    "titles": {
+      "list": "النشرة الإخبارية",
+      "show": "عرض مشترك",
+      "edit": "تعديل مشترك",
+      "create": "إنشاء مشترك"
+    }
+  },
+  "staff": {
+    "titles": {
+      "list": "الموظفون",
+      "show": "عرض موظف",
+      "edit": "تعديل موظف",
+      "create": "إنشاء موظف"
+    }
+  }
+}

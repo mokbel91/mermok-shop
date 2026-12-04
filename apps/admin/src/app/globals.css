@@ -1,0 +1,67 @@
+html,
+body {
+  margin: 0;
+  background: #fbf7f2;
+}
+
+.mk-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #2a211c;
+  text-decoration: none;
+}
+
+.mk-seo-preview {
+  border: 1px solid #e6d6c8;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+}
+.mk-seo-preview .t {
+  color: #1a0dab;
+  font-size: 18px;
+  line-height: 24px;
+}
+.mk-seo-preview .u {
+  color: #006621;
+  font-size: 13px;
+}
+.mk-seo-preview .d {
+  color: #4d5156;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Packing slip print view */
+.mk-print {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #fff;
+  font-family: Jost, system-ui, sans-serif;
+  color: #2a211c;
+}
+.mk-print table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mk-print th,
+.mk-print td {
+  text-align: start;
+  padding: 8px;
+  border-bottom: 1px solid #e6d6c8;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

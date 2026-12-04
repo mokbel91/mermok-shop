@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Alle Stücke",
+    "description": "Orientalische Deko und Handwerk aus Ägypten: Vasen, Kerzenständer, Teesets, Kupfer- und Messingwaren. Preise inkl. MwSt.",
+    "categoryDescription": "{category} – von Hand gefertigt in Ägypten, in kleinen Serien."
+  },
+  "title": "Alle Stücke",
+  "subtitle": "{count, plural, one {# handgefertigtes Stück} other {# handgefertigte Stücke}} · jedes von Hand in Ägypten gefertigt",
+  "all": "Alle",
+  "gifts": "Geschenke unter 50 €",
+  "giftsTitle": "Geschenke unter 50 €",
+  "filters": "Filter",
+  "filtersCount": "Filter ({count})",
+  "closeFilters": "Filter schließen",
+  "clearAll": "Alle löschen",
+  "category": "Kategorie",
+  "price": "Preis",
+  "priceMin": "Mindestpreis in Euro",
+  "priceMax": "Höchstpreis in Euro",
+  "apply": "Anwenden",
+  "finish": "Ausführung",
+  "finishes": {
+    "natural": "Natürliches Finish",
+    "lacquered": "Lackiert (anlaufgeschützt)",
+    "antique": "Antike Patina"
+  },
+  "height": "Höhe",
+  "heights": {
+    "lt20": "Unter 20 cm",
+    "20to35": "20–35 cm",
+    "gt35": "Über 35 cm"
+  },
+  "activeFilters": "Aktive Filter",
+  "removeFilter": "Filter entfernen: {label}",
+  "priceChip": "{min} – {max}",
+  "showing": "{shown} von {total} angezeigt",
+  "sort": "Sortieren:",
+  "sorts": {
+    "featured": "Empfohlen",
+    "newest": "Neueste",
+    "price_asc": "Preis aufsteigend",
+    "price_desc": "Preis absteigend"
+  },
+  "seen": "Sie haben {shown} von {total} Stücken gesehen",
+  "loadMore": "Mehr laden",
+  "loading": "Wird geladen …",
+  "showResults": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis anzeigen} other {# Ergebnisse anzeigen}}",
+  "empty": "Für diese Filter haben wir derzeit keine Stücke.",
+  "customTitle": "Sondergröße oder Gravur?",
+  "customText": "Wir fertigen Stücke auf Bestellung in 3–4 Wochen.",
+  "customLink": "Anfrage senden",
+  "search": {
+    "metaTitle": "Suche",
+    "label": "Suchbegriff",
+    "submit": "Suchen",
+    "clear": "Suche löschen",
+    "popular": "Beliebt:",
+    "popularTerms": ["Kerzenleuchter", "Vase", "Geschenk", "Serviettenhalter"],
+    "title": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}} für „{q}“",
+    "prompt": "Wonach suchen Sie?",
+    "categories": "Kategorien:",
+    "noResultsTitle": "Keine Ergebnisse für „{q}“",
+    "noResultsText": "Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff. Sie suchen etwas, das wir noch nicht herstellen? Wir nehmen gerne Sonderanfragen entgegen.",
+    "browse": "Alle Stücke ansehen",
+    "customRequest": "Sonderanfrage senden"
+  },
+  "wishlist": {
+    "metaTitle": "Merkliste",
+    "title": "Ihre Merkliste",
+    "count": "{count, plural, one {# gespeichertes Stück} other {# gespeicherte Stücke}} · auf diesem Gerät gespeichert.",
+    "countSynced": "{count, plural, one {# gespeichertes Stück} other {# gespeicherte Stücke}} · in Ihrem Konto gespeichert.",
+    "signIn": "Melden Sie sich an,",
+    "signInSuffix": "um sie auf allen Geräten zu sehen.",
+    "share": "Merkliste teilen",
+    "copied": "Link kopiert",
+    "moveToCart": "In den Warenkorb",
+    "remove": "Entfernen",
+    "unavailable": "Nicht verfügbar",
+    "emptyTitle": "Noch nichts gespeichert",
+    "empty": "Tippen Sie auf das Herz bei einem Stück, um es hier zu sammeln.",
+    "discover": "Kollektion entdecken"
+  }
+}
