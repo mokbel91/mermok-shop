@@ -4,7 +4,7 @@ RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /app
 
 FROM base AS build
-ENV NEXT_TELEMETRY_DISABLED=1 NEXT_STANDALONE=true
+ENV NEXT_TELEMETRY_DISABLED=1 NEXT_STANDALONE=true API_INTERNAL_URL=http://api:4000
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 COPY packages ./packages
 COPY apps/admin ./apps/admin
