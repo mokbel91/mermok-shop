@@ -5,7 +5,7 @@ type Role = 'ADMIN' | 'EDITOR' | 'ORDER_DESK';
 
 /** Mirrors the API's role guards (architecture plan → Roles). ADMIN may do everything. */
 const ACCESS: Record<Exclude<Role, 'ADMIN'>, string[]> = {
-  EDITOR: ['dashboard', 'products', 'categories', 'pages', 'faq', 'media', 'redirects'],
+  EDITOR: ['dashboard', 'products', 'categories', 'pages', 'texts', 'faq', 'media', 'redirects'],
   ORDER_DESK: ['dashboard', 'orders', 'inquiries', 'withdrawals', 'customers', 'newsletter'],
 };
 const ADMIN_ONLY = ['settings', 'staff'];

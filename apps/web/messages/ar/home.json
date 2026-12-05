@@ -30,7 +30,10 @@
     "years": "عامًا من الحرفة",
     "artisans": "حرفيًا",
     "copper": "مصنوع يدويًا",
-    "cta": "اقرأ قصتنا"
+    "cta": "اقرأ قصتنا",
+    "yearsValue": "38",
+    "artisansValue": "12",
+    "copperValue": "100%"
   },
   "contact": {
     "title": "تواصل معنا",

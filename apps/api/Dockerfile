@@ -8,10 +8,12 @@ FROM base AS build
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 COPY packages ./packages
 COPY apps/api ./apps/api
+COPY apps/web/messages ./apps/web/messages
 RUN pnpm install --frozen-lockfile --filter @mermok/api...
 RUN pnpm --filter @mermok/shared build && pnpm --filter @mermok/api build
 # Not --prod: the prisma CLI (generate, migrate deploy) and ts-node (seed) are devDependencies
 RUN pnpm deploy --filter @mermok/api /out && cp -r apps/api/dist apps/api/prisma /out/ \
+  && cp -r apps/web/messages /out/messages \
   && cd /out && npx prisma generate
 
 FROM node:22-alpine AS run

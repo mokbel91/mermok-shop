@@ -97,7 +97,10 @@
     "numbers": {
       "years": "Years of craft",
       "artisans": "Artisans",
-      "copper": "Handmade"
+      "copper": "Handmade",
+      "yearsValue": "38",
+      "artisansValue": "12",
+      "copperValue": "100%"
     },
     "workshopEyebrow": "Inside the workshop",
     "workshopTitle": "A day at Mermok",

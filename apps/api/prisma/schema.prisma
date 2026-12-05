@@ -260,6 +260,18 @@ model Redirect {
   createdAt  DateTime @default(now())
 }
 
+/// Editor-made replacements for storefront texts and images, layered over the
+/// apps/web/messages/*.json defaults. key = "<namespace>.<path>", e.g. "home.hero.title".
+model TextOverride {
+  id        String   @id @default(cuid())
+  locale    String
+  key       String
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@unique([locale, key])
+}
+
 // ───────────────────────── Customers & staff ─────────────────────────
 
 model Customer {

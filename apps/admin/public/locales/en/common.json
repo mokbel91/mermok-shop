@@ -25,7 +25,8 @@
     "catalog": "Catalog",
     "content": "Content",
     "service": "Service",
-    "system": "System"
+    "system": "System",
+    "texts": "Texts & images"
   },
   "buttons": {
     "create": "Create",
@@ -429,5 +430,30 @@
       "edit": "Edit Staff member",
       "create": "Create Staff member"
     }
+  },
+  "texts": {
+    "title": "Website texts & images",
+    "tabTexts": "Texts",
+    "tabImages": "Images",
+    "search": "Search (text or key) …",
+    "allSections": "All sections",
+    "modified": "Changed",
+    "save": "Save",
+    "reset": "Restore original",
+    "saved": "Saved – the website updates in a few moments",
+    "resetDone": "Original restored",
+    "hint": "Keep placeholders such as {count} and tags such as <b> unchanged. The original is never lost: “Restore original” brings it back.",
+    "imageHint": "A new image replaces the image on the website in all languages. “Restore original” brings the original image back.",
+    "upload": "Upload image",
+    "slots": {
+      "hero": "Main image (home, about)",
+      "story": "Story & contact (home)",
+      "video": "Workshop / film banner (home, about, manufacturing)",
+      "step1": "Manufacturing: step 1",
+      "step2": "Manufacturing: step 2",
+      "step3": "Manufacturing: step 3",
+      "step4": "Manufacturing: step 4"
+    },
+    "homeMoved": "The home page texts (headline, subtitle, announcement bar) are now edited under “Texts & images” → section “home” / “common”."
   }
 }

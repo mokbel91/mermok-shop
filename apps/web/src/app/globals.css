@@ -1095,6 +1095,10 @@
     font-weight: 600;
     font-size: 15px;
   }
+  .tr > span:not(.ic) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .tr .ic {
     width: 48px;
     height: 48px;
@@ -1426,5 +1430,12 @@
   }
   .st-l {
     width: 28px;
+  }
+}
+
+/* Phones: one trust item per row so long words ("Kunsthandwerk") never run off the card */
+@media (max-width: 560px) {
+  .trust {
+    grid-template-columns: 1fr;
   }
 }

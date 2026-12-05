@@ -97,7 +97,10 @@
     "numbers": {
       "years": "Jahre Handwerk",
       "artisans": "Kunsthandwerker",
-      "copper": "Handgefertigt"
+      "copper": "Handgefertigt",
+      "yearsValue": "38",
+      "artisansValue": "12",
+      "copperValue": "100%"
     },
     "workshopEyebrow": "Einblick in die Werkstatt",
     "workshopTitle": "Ein Tag bei Mermok",

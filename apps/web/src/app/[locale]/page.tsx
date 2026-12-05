@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { formatPrice, type CategoryDto, type Locale, type ProductListItemDto } from '@mermok/shared';
 import { Link } from '@/i18n/navigation';
-import { getCategories, getHomeBlocks, getProducts, getSettings } from '@/lib/api';
+import { getCategories, getProducts, getSettings } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { ProcessStrip } from '@/components/sections/ProcessStrip';
@@ -38,14 +38,14 @@ const emptyPage = { items: [] as ProductListItemDto[], total: 0, page: 1, pageSi
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, blocks, featured, all, categories, settings] = await Promise.all([
+  const [t, featured, all, categories, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'home' }),
-    safe(getHomeBlocks(locale), {}),
     safe(getProducts(locale, { featured: true, pageSize: 8 }), emptyPage),
     safe(getProducts(locale, { pageSize: 48 }), emptyPage),
     safe<CategoryDto[]>(getCategories(locale), []),
     getSettings(locale).catch(() => null),
   ]);
+  const images = await getTranslations({ locale, namespace: 'images' });
   const bestseller = featured.items.find((p) => p.badge === 'BESTSELLER') ?? featured.items[0];
   const threshold = settings?.freeShippingThresholdCents ?? 10000;
 
@@ -55,14 +55,14 @@ export default async function HomePage({ params }: Props) {
       <section className="wrap" style={{ paddingTop: 40, paddingBottom: 56 }}>
         <div className="split" style={{ gap: 56 }}>
           <div>
-            <p className="eyebrow">{blocks.heroEyebrow || t('hero.eyebrow')}</p>
-            <h1 className="hero-h">{blocks.heroTitle || t('hero.title')}</h1>
+            <p className="eyebrow">{t('hero.eyebrow')}</p>
+            <h1 className="hero-h">{t('hero.title')}</h1>
             <i aria-hidden style={{ display: 'block', width: 64, height: 1, background: 'var(--color-copper-500)', margin: '24px 0' }} />
             <p className="serif hero-tagline" style={{ fontSize: 24, fontStyle: 'italic', color: 'var(--color-ink-700)', margin: 0 }}>
-              {blocks.heroTagline || t('hero.tagline')}
+              {t('hero.tagline')}
             </p>
             <p className="body" style={{ marginTop: 16, maxWidth: 460 }}>
-              {blocks.heroText || t('hero.text')}
+              {t('hero.text')}
             </p>
             <div style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
               <Link className="btn btn-p btn-wm" href="/shop">
@@ -75,7 +75,7 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div style={{ position: 'relative' }}>
             <div className={styles.heroImg}>
-              <Image src="/images/hero.jpg" alt={t('hero.imageAlt')} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+              <Image src={images('hero')} alt={t('hero.imageAlt')} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
             </div>
             {bestseller && (
               <Link href={{ pathname: '/p/[slug]', params: { slug: bestseller.slug } }} className={`panel hide-m ${styles.floatPanel}`}>
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: Props) {
       <section className="sec sec-alt">
         <div className="wrap split">
           <div className={styles.storyImg}>
-            <Image src="/images/vase.jpg" alt={t('story.imageAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+            <Image src={images('story')} alt={t('story.imageAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
           </div>
           <div>
             <p className="eyebrow">{t('story.eyebrow')}</p>
@@ -155,9 +155,9 @@ export default async function HomePage({ params }: Props) {
             </p>
             <dl style={{ display: 'flex', gap: 40, margin: '28px 0 32px', flexWrap: 'wrap' }}>
               {[
-                ['38', t('story.years')],
-                ['12', t('story.artisans')],
-                ['100%', t('story.copper')],
+                [t('story.yearsValue'), t('story.years')],
+                [t('story.artisansValue'), t('story.artisans')],
+                [t('story.copperValue'), t('story.copper')],
               ].map(([n, label]) => (
                 <div key={label} style={{ display: 'flex', flexDirection: 'column-reverse' }}>
                   <dt className="cap">{label}</dt>
@@ -179,7 +179,7 @@ export default async function HomePage({ params }: Props) {
         <div className="wrap">
           <div className={`panel ${styles.contact}`}>
             <div className={`hide-m ${styles.contactImg}`}>
-              <Image src="/images/vase.jpg" alt="" fill sizes="240px" style={{ objectFit: 'cover' }} />
+              <Image src={images('story')} alt="" fill sizes="240px" style={{ objectFit: 'cover' }} />
             </div>
             <div className={styles.contactText}>
               <h2 className="h2" style={{ fontSize: 36 }}>

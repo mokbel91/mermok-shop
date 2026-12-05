@@ -16,18 +16,19 @@ export async function ProcessStrip({
   title?: string;
 }) {
   const t = await getTranslations({ locale, namespace: 'common.process' });
+  const images = await getTranslations({ locale, namespace: 'images' });
   const steps = [
-    { img: '/images/p1.jpg', label: t('step1') },
-    { img: '/images/p2.jpg', label: t('step2') },
-    { img: '/images/p3.jpg', label: t('step3') },
-    { img: '/images/p4.jpg', label: t('step4') },
+    { img: images('step1'), label: t('step1') },
+    { img: images('step2'), label: t('step2') },
+    { img: images('step3'), label: t('step3') },
+    { img: images('step4'), label: t('step4') },
   ];
   return (
     <>
       <SectionTitle eyebrow={eyebrow ?? t('eyebrow')} title={title ?? t('title')} />
       <ol className="proc" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {steps.map((s, i) => (
-          <Fragment key={s.img}>
+          <Fragment key={s.label}>
             <li className="ps">
               <Image src={s.img} alt="" width={120} height={120} />
               {s.label}

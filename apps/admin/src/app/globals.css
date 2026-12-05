@@ -65,3 +65,10 @@ body {
     background: #fff;
   }
 }
+
+/* Phones/tablets: the layout's floating menu button sits at top:64px; keep page content below it */
+@media (max-width: 991.98px) {
+  .ant-layout-content > div[style*='min-height'] {
+    padding-top: 60px !important;
+  }
+}

@@ -22,6 +22,7 @@ export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'content.about' });
+  const images = await getTranslations({ locale, namespace: 'images' });
 
   const values = [
     { key: 'hand', icon: Hand },
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: Props) {
             </p>
           </div>
           <div className={styles.roundImg}>
-            <Image src="/images/hero.jpg" alt={t('heroAlt')} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+            <Image src={images('hero')} alt={t('heroAlt')} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -72,7 +73,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="sec sec-alt">
         <div className="wrap split">
           <div className={styles.roundImg}>
-            <Image src="/images/p2.jpg" alt={t('storyAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+            <Image src={images('step2')} alt={t('storyAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
           </div>
           <div>
             <p className="eyebrow">{t('storyEyebrow')}</p>
@@ -85,9 +86,9 @@ export default async function AboutPage({ params }: Props) {
             </p>
             <dl className={styles.numbers}>
               {[
-                ['38', t('numbers.years')],
-                ['12', t('numbers.artisans')],
-                ['100%', t('numbers.copper')],
+                [t('numbers.yearsValue'), t('numbers.years')],
+                [t('numbers.artisansValue'), t('numbers.artisans')],
+                [t('numbers.copperValue'), t('numbers.copper')],
               ].map(([n, label]) => (
                 <div key={label} style={{ display: 'flex', flexDirection: 'column-reverse' }}>
                   <dt className="cap">{label}</dt>
@@ -103,8 +104,8 @@ export default async function AboutPage({ params }: Props) {
         <div className="wrap">
           <SectionTitle eyebrow={t('workshopEyebrow')} title={t('workshopTitle')} />
           <div className={styles.gallery}>
-            {(['/images/p1.jpg', '/images/p3.jpg', '/images/video.jpg'] as const).map((src, i) => (
-              <div key={src} className={styles.galleryImg}>
+            {[images('step1'), images('step3'), images('video')].map((src, i) => (
+              <div key={i} className={styles.galleryImg}>
                 <Image src={src} alt={t(`workshopAlt${i + 1}` as 'workshopAlt1')} fill sizes="(max-width: 900px) 100vw, 400px" style={{ objectFit: 'cover' }} />
               </div>
             ))}

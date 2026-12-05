@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslate } from '@refinedev/core';
-import { Card, Col, Form, Input, InputNumber, Row, Select, Switch, Tabs, type FormInstance } from 'antd';
+import { Alert, Col, Form, Input, InputNumber, Row, Select, Switch, Tabs, type FormInstance } from 'antd';
 import { byLocale, CrudForm, LOCALES, type AdminL } from './CrudForm';
 import { ImageManager, type AdminMedia } from './ImageManager';
 import { SeoPreview } from './SeoPreview';
@@ -96,8 +96,6 @@ function clean<T extends object>(o: T | undefined): Partial<T> {
 
 // ───────────────────────── Pages ─────────────────────────
 
-const HOME_BLOCKS = ['announcement', 'heroEyebrow', 'heroTitle', 'heroTagline', 'heroText'] as const;
-
 interface PageRecord {
   id: string;
   key: string;
@@ -166,15 +164,7 @@ function PageLocale({ l, isHome }: { l: AdminL; isHome: boolean }) {
           </Form.Item>
         </Col>
       </Row>
-      {isHome && (
-        <Card size="small" style={{ marginBottom: 16 }}>
-          {HOME_BLOCKS.map((b) => (
-            <Form.Item key={b} name={['tr', l, 'blocks', b]} label={t(`fields.${b}`)}>
-              {b === 'heroText' ? <Input.TextArea rows={3} /> : <Input />}
-            </Form.Item>
-          ))}
-        </Card>
-      )}
+      {isHome && <Alert type="info" showIcon style={{ marginBottom: 16 }} message={t('texts.homeMoved')} />}
       <Form.Item name={['tr', l, 'body']} label={t('fields.body')}>
         <Input.TextArea rows={16} style={{ fontFamily: 'ui-monospace, monospace' }} />
       </Form.Item>

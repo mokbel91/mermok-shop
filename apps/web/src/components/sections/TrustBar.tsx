@@ -12,7 +12,7 @@ export async function TrustBar({ locale, freeShippingThresholdCents }: { locale:
     { icon: RotateCcw, title: t('returns'), text: t('returnsText') },
   ];
   return (
-    <div className="panel" style={{ padding: '28px 32px' }}>
+    <div className="panel" style={{ padding: 'clamp(18px, 5vw, 28px) clamp(16px, 5vw, 32px)' }}>
       <ul className="trust" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {items.map(({ icon: Icon, title, text }) => (
           <li className="tr" key={title}>

@@ -30,7 +30,10 @@
     "years": "Jahre Handwerk",
     "artisans": "Kunsthandwerker",
     "copper": "Handgefertigt",
-    "cta": "Unsere Geschichte lesen"
+    "cta": "Unsere Geschichte lesen",
+    "yearsValue": "38",
+    "artisansValue": "12",
+    "copperValue": "100%"
   },
   "contact": {
     "title": "Kontakt aufnehmen",

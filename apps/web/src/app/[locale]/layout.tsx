@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { dirOf, type CategoryDto, type Locale, type ProductListItemDto, type SiteSettingsDto } from '@mermok/shared';
 import { routing } from '@/i18n/routing';
-import { getCategories, getHomeBlocks, getProducts, getSettings } from '@/lib/api';
+import { getCategories, getProducts, getSettings } from '@/lib/api';
 import { SITE_URL } from '@/lib/format';
 import { Providers } from '@/components/providers/Providers';
 import { Header } from '@/components/layout/Header';
@@ -68,11 +68,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale = raw as Locale;
   setRequestLocale(locale);
 
-  const [t, categories, settings, blocks, gift] = await Promise.all([
+  const [t, categories, settings, gift] = await Promise.all([
     getTranslations({ locale, namespace: 'common' }),
     safe<CategoryDto[]>(getCategories(locale), []),
     safe(getSettings(locale), FALLBACK_SETTINGS),
-    safe(getHomeBlocks(locale), {}),
     safe(getProducts(locale, { featured: true, maxPrice: 6000, pageSize: 1, sort: 'featured' }), { items: [] as ProductListItemDto[], total: 0, page: 1, pageSize: 1 }),
   ]);
 
@@ -86,7 +85,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             </a>
             <LocaleAutoSwitch />
             <div className="ann">
-              <Truck size={16} strokeWidth={1.5} aria-hidden /> {blocks.announcement || t('announcement')}
+              <Truck size={16} strokeWidth={1.5} aria-hidden /> {t('announcement')}
             </div>
             <Header categories={categories} giftProduct={gift.items[0] ?? null} />
             <main id="main" tabIndex={-1}>

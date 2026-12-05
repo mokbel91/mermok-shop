@@ -30,7 +30,10 @@
     "years": "Years of craft",
     "artisans": "Artisans",
     "copper": "Handmade",
-    "cta": "Read our story"
+    "cta": "Read our story",
+    "yearsValue": "38",
+    "artisansValue": "12",
+    "copperValue": "100%"
   },
   "contact": {
     "title": "Get in touch",

@@ -25,7 +25,8 @@
     "catalog": "Katalog",
     "content": "Inhalte",
     "service": "Service",
-    "system": "System"
+    "system": "System",
+    "texts": "Texte & Bilder"
   },
   "buttons": {
     "create": "Anlegen",
@@ -429,5 +430,30 @@
       "edit": "Mitarbeiter:in bearbeiten",
       "create": "Mitarbeiter:in anlegen"
     }
+  },
+  "texts": {
+    "title": "Texte & Bilder der Website",
+    "tabTexts": "Texte",
+    "tabImages": "Bilder",
+    "search": "Suchen (Text oder Schlüssel) …",
+    "allSections": "Alle Bereiche",
+    "modified": "Geändert",
+    "save": "Speichern",
+    "reset": "Original wiederherstellen",
+    "saved": "Gespeichert – die Website aktualisiert sich in wenigen Augenblicken",
+    "resetDone": "Original wiederhergestellt",
+    "hint": "Platzhalter wie {count} und Tags wie <b> bitte unverändert lassen. Das Original geht nie verloren: „Original wiederherstellen“ bringt es zurück.",
+    "imageHint": "Ein neues Bild ersetzt das Bild auf der Website in allen Sprachen. „Original wiederherstellen“ bringt das ursprüngliche Bild zurück.",
+    "upload": "Bild hochladen",
+    "slots": {
+      "hero": "Hauptbild (Startseite, Über uns)",
+      "story": "Geschichte & Kontakt (Startseite)",
+      "video": "Werkstatt / Film-Banner (Startseite, Über uns, Fertigung)",
+      "step1": "Fertigung: Schritt 1",
+      "step2": "Fertigung: Schritt 2",
+      "step3": "Fertigung: Schritt 3",
+      "step4": "Fertigung: Schritt 4"
+    },
+    "homeMoved": "Die Texte der Startseite (Überschrift, Untertitel, Hinweisleiste) ändern Sie jetzt unter „Texte & Bilder“ → Bereich „home“ bzw. „common“."
   }
 }

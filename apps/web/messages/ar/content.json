@@ -97,7 +97,10 @@
     "numbers": {
       "years": "عامًا من الحرفة",
       "artisans": "حرفيًا",
-      "copper": "مصنوع يدويًا"
+      "copper": "مصنوع يدويًا",
+      "yearsValue": "38",
+      "artisansValue": "12",
+      "copperValue": "100%"
     },
     "workshopEyebrow": "داخل الورشة",
     "workshopTitle": "يوم في مرموك",

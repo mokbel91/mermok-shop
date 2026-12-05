@@ -19,6 +19,7 @@ export function VideoBanner({
   headingLevel?: 'h2' | 'h3';
 }) {
   const t = useTranslations('common.video');
+  const images = useTranslations('images');
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const H = headingLevel;
@@ -32,7 +33,7 @@ export function VideoBanner({
     <>
       <div className="vb" style={height ? { height } : undefined}>
         <Image
-          src="/images/video.jpg"
+          src={images('video')}
           alt={t('imageAlt')}
           fill
           sizes="(max-width: 1240px) 100vw, 1240px"

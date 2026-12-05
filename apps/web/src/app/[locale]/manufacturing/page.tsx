@@ -20,10 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const STEPS = [
-  { key: 's1', img: '/images/p1.jpg' },
-  { key: 's2', img: '/images/p2.jpg' },
-  { key: 's3', img: '/images/p3.jpg' },
-  { key: 's4', img: '/images/p4.jpg' },
+  { key: 's1', img: 'step1' },
+  { key: 's2', img: 'step2' },
+  { key: 's3', img: 'step3' },
+  { key: 's4', img: 'step4' },
 ] as const;
 
 /** Manufacturing page (FR-38): film, 4-step process detail, workshop gallery, artisan quotes. */
@@ -31,6 +31,7 @@ export default async function ManufacturingPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'content.manufacturing' });
+  const images = await getTranslations({ locale, namespace: 'images' });
 
   const stats = [
     [t('stats.hours'), t('stats.hoursLabel')],
@@ -68,7 +69,7 @@ export default async function ManufacturingPage({ params }: Props) {
           {STEPS.map((s, i) => (
             <div key={s.key} className={clsx('split', styles.stepRow, i % 2 === 1 && styles.stepEven)}>
               <div className={styles.stepImg}>
-                <Image src={s.img} alt={t(`steps.${s.key}.title`)} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+                <Image src={images(s.img)} alt={t(`steps.${s.key}.title`)} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
               </div>
               <div>
                 <span className={styles.stepNum} aria-hidden>
@@ -105,8 +106,8 @@ export default async function ManufacturingPage({ params }: Props) {
         <div className="wrap">
           <SectionTitle eyebrow={t('galleryEyebrow')} title={t('galleryTitle')} />
           <div className={styles.gallery}>
-            {(['/images/p1.jpg', '/images/p2.jpg', '/images/p3.jpg'] as const).map((src, i) => (
-              <div key={src} className={styles.galleryImg}>
+            {[images('step1'), images('step2'), images('step3')].map((src, i) => (
+              <div key={i} className={styles.galleryImg}>
                 <Image src={src} alt={t(`galleryAlt${i + 1}` as 'galleryAlt1')} fill sizes="(max-width: 900px) 100vw, 400px" style={{ objectFit: 'cover' }} />
               </div>
             ))}
