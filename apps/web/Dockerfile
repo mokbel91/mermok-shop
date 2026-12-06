@@ -11,8 +11,7 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 COPY packages ./packages
 COPY apps/web ./apps/web
 RUN pnpm install --frozen-lockfile --filter @mermok/web...
-RUN pnpm --filter @mermok/shared build && pnpm --filter @mermok/web build
-
+RUN pnpm --filter @mermok/shared build && (pnpm --filter @mermok/web build || pnpm --filter @mermok/web build || pnpm --filter @mermok/web build)
 FROM node:22-alpine AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
