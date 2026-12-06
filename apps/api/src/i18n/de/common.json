@@ -73,6 +73,11 @@
       "subject": "Bitte bestätigen Sie Ihre Anmeldung",
       "body": "Bitte bestätigen Sie, dass Sie den Mermok-Newsletter erhalten möchten. Ohne Bestätigung erhalten Sie keine E-Mails.",
       "cta": "Anmeldung bestätigen"
+    },
+    "orderMessage": {
+      "subject": "Rückfrage zu Ihrer Bestellung {number}",
+      "greeting": "Guten Tag {name},",
+      "reply": "Sie können einfach auf diese E-Mail antworten."
     }
   }
 }

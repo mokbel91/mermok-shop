@@ -58,6 +58,7 @@ export default function PackingSlip() {
             <b>{t('fields.shippingAddress')}</b>
             <address style={{ fontStyle: 'normal', lineHeight: 1.6 }}>
               {o.shippingAddress.company && <div>{o.shippingAddress.company}</div>}
+              {o.shippingAddress.vatId && <div>USt-IdNr. / VAT ID: {o.shippingAddress.vatId}</div>}
               <div>
                 {o.shippingAddress.firstName} {o.shippingAddress.lastName}
               </div>

@@ -67,6 +67,8 @@ export function ReviewStep({ vatRate }: { vatRate: number }) {
           billingAddress: state.billingSameAsShipping ? undefined : { ...state.billingAddress, country: 'DE' },
           deliveryMethod: cart.deliveryMethod,
           giftWrap: cart.giftWrap,
+          customerType: state.customerType,
+          vatId: state.customerType === 'BUSINESS' && state.vatId.trim() ? state.vatId.trim() : undefined,
           note,
           acceptTerms: true,
           newsletter,

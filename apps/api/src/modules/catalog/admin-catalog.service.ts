@@ -98,6 +98,7 @@ export class AdminCatalogService {
       status: dto.status ?? 'DRAFT',
       badge: dto.badge ?? null,
       featured: dto.featured ?? false,
+      isUnique: dto.isUnique ?? false,
       sort: dto.sort ?? 0,
       foodSafe: dto.foodSafe ?? false,
       finish: dto.finish ?? null,

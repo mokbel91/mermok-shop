@@ -11,6 +11,7 @@ export type TemplateName =
   | 'orderShipped'
   | 'orderCompleted'
   | 'orderCancelled'
+  | 'orderMessage'
   | 'withdrawalReceipt'
   | 'withdrawalNewShop'
   | 'inquiryReceived'
@@ -98,6 +99,9 @@ function stripHtml(html: string) {
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/(p|tr|h1)>/g, '\n')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s+/g, '\n')
@@ -172,6 +176,13 @@ export function renderEmail(
     case 'orderCancelled':
       subject = t('email.orderCancelled.subject', { number: order.number });
       body = p(esc(t('email.orderCancelled.body', { number: order.number })));
+      break;
+    case 'orderMessage':
+      subject = t('email.orderMessage.subject', { number: String(data.number) });
+      body =
+        (data.customerName ? p(esc(t('email.orderMessage.greeting', { name: data.customerName }))) : '') +
+        p(esc(data.message).replace(/\n/g, '<br>')) +
+        p(esc(t('email.orderMessage.reply')));
       break;
     case 'withdrawalReceipt':
       subject = t('email.withdrawalReceipt.subject', { number: data.orderNumber });

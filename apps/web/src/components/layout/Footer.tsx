@@ -62,6 +62,9 @@ export async function Footer({ locale, categories }: { locale: Locale; categorie
                 <Link href="/about">{t('footer.aboutUs')}</Link>
               </li>
               <li>
+                <Link href="/unique">{t('nav.unique')}</Link>
+              </li>
+              <li>
                 <Link href="/manufacturing">{t('nav.manufacturing')}</Link>
               </li>
               <li>

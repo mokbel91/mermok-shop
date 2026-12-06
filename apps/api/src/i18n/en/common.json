@@ -73,6 +73,11 @@
       "subject": "Please confirm your subscription",
       "body": "Please confirm that you would like to receive the Mermok newsletter. Without confirmation you will not receive any emails.",
       "cta": "Confirm subscription"
+    },
+    "orderMessage": {
+      "subject": "A question about your order {number}",
+      "greeting": "Hello {name},",
+      "reply": "You can simply reply to this email."
     }
   }
 }

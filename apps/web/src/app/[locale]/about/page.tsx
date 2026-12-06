@@ -84,18 +84,6 @@ export default async function AboutPage({ params }: Props) {
             <p className="body" style={{ marginTop: 14 }}>
               {t('storyP2')}
             </p>
-            <dl className={styles.numbers}>
-              {[
-                [t('numbers.yearsValue'), t('numbers.years')],
-                [t('numbers.artisansValue'), t('numbers.artisans')],
-                [t('numbers.copperValue'), t('numbers.copper')],
-              ].map(([n, label]) => (
-                <div key={label} style={{ display: 'flex', flexDirection: 'column-reverse' }}>
-                  <dt className="cap">{label}</dt>
-                  <dd>{n}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>

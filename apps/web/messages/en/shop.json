@@ -55,7 +55,12 @@
     "submit": "Search",
     "clear": "Clear search",
     "popular": "Popular:",
-    "popularTerms": ["candlestick", "vase", "gift", "napkin holder"],
+    "popularTerms": [
+      "candlestick",
+      "vase",
+      "gift",
+      "napkin holder"
+    ],
     "title": "{count, plural, =0 {No results} one {# result} other {# results}} for “{q}”",
     "prompt": "What are you looking for?",
     "categories": "Categories:",
@@ -79,5 +84,13 @@
     "emptyTitle": "Nothing saved yet",
     "empty": "Tap the heart on any piece to keep it here.",
     "discover": "Discover the collection"
+  },
+  "unique": {
+    "eyebrow": "One of a kind",
+    "title": "Unique pieces",
+    "intro": "Rare pieces of which we have only one. Once a piece is sold, it is gone.",
+    "empty": "There are no unique pieces right now. Please check back soon.",
+    "metaTitle": "Unique pieces – one-of-a-kind copper | Mermok",
+    "metaDescription": "Rare one-of-a-kind copper pieces – each available only once."
   }
 }

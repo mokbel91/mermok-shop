@@ -78,7 +78,7 @@
     "values": {
       "hand": {
         "title": "Von Hand gefertigt",
-        "text": "Keine Maschine formt unsere Stücke – jedes trägt die Spuren der Hände, die es gefertigt haben."
+        "text": "Jedes Stück trägt die Spuren echter Handarbeit – ergänzt durch moderne Verfahren, wo sie sinnvoll sind."
       },
       "material": {
         "title": "Ehrliches Material",
@@ -92,16 +92,8 @@
     "storyEyebrow": "Unsere Geschichte",
     "storyTitle": "Vom Basarstand an Ihren Tisch",
     "storyP1": "[IHRE GESCHICHTE – Gründungsjahr, Gründer:in, wie die Werkstatt gewachsen ist. Zwei kurze Absätze mit echten Namen und Daten.]",
-    "storyP2": "Heute arbeiten zwölf Kunsthandwerker in unserer Werkstatt in Kairo, und ein kleines Team in Deutschland kümmert sich um Bestellungen, Versand und Service auf Deutsch, Englisch und Arabisch.",
+    "storyP2": "Ein kleines Team in Deutschland kümmert sich um Bestellungen, Versand und Service auf Deutsch, Englisch und Arabisch.",
     "storyAlt": "Hände beim Hämmern von Kupfer",
-    "numbers": {
-      "years": "Jahre Handwerk",
-      "artisans": "Kunsthandwerker",
-      "copper": "Handgefertigt",
-      "yearsValue": "38",
-      "artisansValue": "12",
-      "copperValue": "100%"
-    },
     "workshopEyebrow": "Einblick in die Werkstatt",
     "workshopTitle": "Ein Tag bei Mermok",
     "workshopAlt1": "Rohes Kupferblech",

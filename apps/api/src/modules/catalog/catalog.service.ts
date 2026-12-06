@@ -19,6 +19,7 @@ export interface ProductQuery {
   finish?: string; // comma-separated
   height?: string; // comma-separated: lt20, 20to35, gt35
   featured?: boolean;
+  unique?: boolean;
   q?: string;
   ids?: string; // comma-separated
   sort?: 'featured' | 'newest' | 'price_asc' | 'price_desc';
@@ -62,6 +63,7 @@ export class CatalogService {
       if (or.length) and.push({ OR: or });
     }
     if (query.featured) and.push({ featured: true });
+    if (query.unique) and.push({ isUnique: true });
     const ids = csv(query.ids);
     if (ids.length) and.push({ id: { in: ids } });
     if (query.q) {

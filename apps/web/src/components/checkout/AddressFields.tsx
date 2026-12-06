@@ -22,18 +22,20 @@ export function AddressFields({
   onChange,
   errors,
   section = 'shipping',
+  companyRequired = false,
 }: {
   prefix: string;
   value: Partial<Address>;
   onChange: (patch: Partial<Address>) => void;
   errors: AddressErrors;
   section?: 'shipping' | 'billing';
+  companyRequired?: boolean;
 }) {
   const t = useTranslations('checkout.address');
   const fields: Field[] = [
     { key: 'firstName', span: s.span3, required: true, autoComplete: 'given-name' },
     { key: 'lastName', span: s.span3, required: true, autoComplete: 'family-name' },
-    { key: 'company', span: s.span6, autoComplete: 'organization' },
+    { key: 'company', span: s.span6, required: companyRequired, autoComplete: 'organization' },
     { key: 'street', span: s.span4, required: true, autoComplete: 'address-line1' },
     { key: 'houseNumber', span: s.span2, required: true, autoComplete: 'off' },
     { key: 'addressLine2', span: s.span6, autoComplete: 'address-line2', placeholder: t('addressLine2Placeholder') },

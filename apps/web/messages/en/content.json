@@ -78,7 +78,7 @@
     "values": {
       "hand": {
         "title": "Made by hand",
-        "text": "No machine shapes our pieces — each one carries the marks of the hands that made it."
+        "text": "Each piece carries the marks of real handwork — complemented by modern methods where they make sense."
       },
       "material": {
         "title": "Honest material",
@@ -92,16 +92,8 @@
     "storyEyebrow": "Our story",
     "storyTitle": "From a bazaar stall to your table",
     "storyP1": "[YOUR STORY — founding year, the founder, how the workshop grew. Two short paragraphs, real names and dates.]",
-    "storyP2": "Today 12 artisans work in our Cairo workshop, and a small team in Germany handles orders, shipping and service in German, English and Arabic.",
+    "storyP2": "A small team in Germany handles orders, shipping and service in German, English and Arabic.",
     "storyAlt": "Hands hammering copper",
-    "numbers": {
-      "years": "Years of craft",
-      "artisans": "Artisans",
-      "copper": "Handmade",
-      "yearsValue": "38",
-      "artisansValue": "12",
-      "copperValue": "100%"
-    },
     "workshopEyebrow": "Inside the workshop",
     "workshopTitle": "A day at Mermok",
     "workshopAlt1": "Raw copper sheet",

@@ -50,7 +50,13 @@
     "billingTitle": "Rechnungsadresse",
     "createAccount": "Konto anlegen, um meine Bestellungen zu verfolgen (Passwort nach dem Absenden festlegen)",
     "back": "Zurück zum Warenkorb",
-    "continue": "Weiter zur Lieferung"
+    "continue": "Weiter zur Lieferung",
+    "customerType": "Ich bestelle als",
+    "private": "Privatkunde",
+    "business": "Geschäftskunde (Firma)",
+    "vatId": "USt-IdNr.",
+    "vatIdHint": "Optional, z. B. DE123456789",
+    "companyRequired": "Bitte geben Sie den Firmennamen an."
   },
   "delivery": {
     "loading": "Versandarten werden geladen …",

@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statics: Array<[AppPathname, number]> = [
     ['/', 1],
     ['/shop', 0.9],
+    ['/unique', 0.8],
     ['/manufacturing', 0.7],
     ['/about', 0.6],
     ['/contact', 0.5],

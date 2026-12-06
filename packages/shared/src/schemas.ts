@@ -37,6 +37,8 @@ export const checkoutRequestSchema = z.object({
   deliveryMethod: z.enum(DELIVERY_METHODS),
   giftWrap: z.boolean().default(false),
   note: optionalText(1000),
+  customerType: z.enum(['PRIVATE', 'BUSINESS']).optional(),
+  vatId: optionalText(30),
   acceptTerms: z.literal(true),
   newsletter: z.boolean().optional(),
 });

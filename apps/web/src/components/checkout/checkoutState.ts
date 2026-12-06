@@ -12,6 +12,8 @@ export interface CheckoutState {
   wantsAccount: boolean;
   cardMessage: string;
   note: string;
+  customerType: 'PRIVATE' | 'BUSINESS';
+  vatId: string;
 }
 
 const KEY = 'mk_checkout_v1';
@@ -37,6 +39,8 @@ const EMPTY: CheckoutState = {
   wantsAccount: false,
   cardMessage: '',
   note: '',
+  customerType: 'PRIVATE',
+  vatId: '',
 };
 
 export function readCheckout(): CheckoutState {

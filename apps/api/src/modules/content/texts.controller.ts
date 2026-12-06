@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Put, Query } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayMinSize, IsArray, IsIn, IsOptional, IsString, MaxLength, MinLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, MaxLength, MinLength, ValidateNested } from 'class-validator';
 import { LOCALES, type Locale } from '@mermok/shared';
 import { Staff } from '../../common/decorators/auth.decorators';
 import { TextsService } from './texts.service';
@@ -19,6 +19,11 @@ class SaveTextsDto {
   @ValidateNested({ each: true })
   @Type(() => TextItemDto)
   items: TextItemDto[];
+}
+
+class VisibilityDto {
+  @IsString() @MinLength(3) @MaxLength(200) key: string;
+  @IsBoolean() hidden: boolean;
 }
 
 /** Public: the storefront merges these over its built-in texts. */
@@ -50,6 +55,12 @@ export class AdminTextsController {
   @Staff('EDITOR')
   save(@Body() dto: SaveTextsDto) {
     return this.texts.save(dto.items);
+  }
+
+  @Put('visibility')
+  @Staff('EDITOR')
+  visibility(@Body() dto: VisibilityDto) {
+    return this.texts.setHidden(dto.key, dto.hidden);
   }
 
   @Delete()

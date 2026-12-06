@@ -24,6 +24,7 @@ interface ProductRecord {
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   badge: string | null;
   featured: boolean;
+  isUnique: boolean;
   sort: number;
   foodSafe: boolean;
   finish: string | null;
@@ -48,6 +49,7 @@ function toForm(r: ProductRecord) {
     status: r.status,
     badge: r.badge ?? 'none',
     featured: r.featured,
+    isUnique: !!r.isUnique,
     sort: r.sort,
     foodSafe: r.foodSafe,
     finish: r.finish ?? undefined,
@@ -74,6 +76,7 @@ function fromForm(v: FormValues, images: AdminMedia[]) {
     status: v.status,
     badge: v.badge === 'none' ? null : v.badge,
     featured: !!v.featured,
+    isUnique: !!v.isUnique,
     sort: v.sort ?? 0,
     foodSafe: !!v.foodSafe,
     finish: v.finish ?? null,
@@ -140,6 +143,24 @@ export function ProductForm({ id }: { id?: string }) {
     }
   };
 
+  const copyFromGerman = () => {
+    const de = (form.getFieldValue(['tr', 'de']) ?? {}) as Record<string, unknown>;
+    if (!de.name) {
+      message.warning(t('products.needGerman'));
+      return;
+    }
+    for (const l of LOCALES) {
+      if (l === 'de') continue;
+      for (const f of TR_FIELDS) {
+        if (f === 'slug' || f === 'isDraft' || f.startsWith('seo')) continue;
+        const cur = form.getFieldValue(['tr', l, f]);
+        if ((cur === undefined || cur === null || cur === '') && de[f]) form.setFieldValue(['tr', l, f], de[f]);
+      }
+      form.setFieldValue(['tr', l, 'isDraft'], false);
+    }
+    message.success(t('products.copiedFromGerman'));
+  };
+
   const translate = () => {
     if (!id) return;
     custom(
@@ -155,7 +176,7 @@ export function ProductForm({ id }: { id?: string }) {
 
   const Wrapper = id ? Edit : Create;
   const body = (
-    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, foodSafe: false, variants: [] }}>
+    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, isUnique: false, foodSafe: false, variants: [] }}>
       {missing.length > 0 && (
         <Alert type="warning" showIcon style={{ marginBottom: 16 }} message={t('products.missingLocales', { locales: missing.join(', ').toUpperCase() })} />
       )}
@@ -164,9 +185,12 @@ export function ProductForm({ id }: { id?: string }) {
           <Card
             title={t('products.texts')}
             extra={
-              <Button icon={<TranslationOutlined />} onClick={translate} loading={translating} disabled={!id} title={id ? undefined : t('products.saveFirst')}>
-                {t('products.translateDraft')}
-              </Button>
+              <Space wrap>
+                <Button onClick={copyFromGerman}>{t('products.copyGerman')}</Button>
+                <Button icon={<TranslationOutlined />} onClick={translate} loading={translating} disabled={!id} title={id ? undefined : t('products.saveFirst')}>
+                  {t('products.translateDraft')}
+                </Button>
+              </Space>
             }
             style={{ marginBottom: 24 }}
           >
@@ -278,6 +302,9 @@ export function ProductForm({ id }: { id?: string }) {
             </Form.Item>
             <Space size="large">
               <Form.Item name="featured" label={t('fields.featured')} valuePropName="checked">
+                <Switch />
+              </Form.Item>
+              <Form.Item name="isUnique" label={t('fields.isUnique')} valuePropName="checked">
                 <Switch />
               </Form.Item>
               <Form.Item name="foodSafe" label={t('fields.foodSafe')} valuePropName="checked">

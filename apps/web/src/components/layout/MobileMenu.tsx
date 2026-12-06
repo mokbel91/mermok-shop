@@ -37,6 +37,7 @@ export function MobileMenu({ contactEmail, freeShippingThresholdCents }: { conta
   const links = [
     { href: '/' as const, label: t('nav.home') },
     { href: '/shop' as const, label: t('nav.products') },
+    { href: '/unique' as const, label: t('nav.unique') },
     { href: '/manufacturing' as const, label: t('nav.manufacturing') },
     { href: '/about' as const, label: t('nav.about') },
     { href: '/contact' as const, label: t('nav.contact') },

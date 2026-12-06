@@ -242,7 +242,8 @@
     "heroTagline": "Hero tagline",
     "heroText": "Hero text",
     "matched": "Order matched",
-    "updatedAt": "Updated"
+    "updatedAt": "Updated",
+    "isUnique": "Unique piece (listed on the “Unique pieces” page)"
   },
   "products": {
     "translateDraft": "Translate draft (DeepL)",
@@ -267,7 +268,10 @@
       "show": "Show Product",
       "edit": "Edit Product",
       "create": "Create Product"
-    }
+    },
+    "copyGerman": "Copy German into empty EN/AR fields",
+    "needGerman": "Please enter the German name first.",
+    "copiedFromGerman": "Copied – you can translate EN/AR later."
   },
   "finish": {
     "natural": "Natural",
@@ -305,6 +309,18 @@
       "show": "Show Order request",
       "edit": "Edit Order request",
       "create": "Create Order request"
+    },
+    "messages": {
+      "title": "Messages with the customer",
+      "hint": "Ask the customer anything before you send payment details. “Send email” goes out from the shop address; replies arrive in your mailbox – use “Save reply” to keep them here.",
+      "empty": "No messages yet.",
+      "placeholder": "Message to the customer, or their reply …",
+      "send": "Send email to customer",
+      "saveReply": "Save customer’s reply",
+      "sent": "Email sent",
+      "saved": "Saved",
+      "fromShop": "Us",
+      "fromCustomer": "Customer"
     }
   },
   "settings": {
@@ -454,6 +470,10 @@
       "step3": "Manufacturing: step 3",
       "step4": "Manufacturing: step 4"
     },
-    "homeMoved": "The home page texts (headline, subtitle, announcement bar) are now edited under “Texts & images” → section “home” / “common”."
+    "homeMoved": "The home page texts (headline, subtitle, announcement bar) are now edited under “Texts & images” → section “home” / “common”.",
+    "visible": "Show on website",
+    "hidden": "Hidden",
+    "shown": "Visible again",
+    "hiddenDone": "Hidden – the text stays saved here"
   }
 }

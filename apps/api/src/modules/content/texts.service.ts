@@ -14,6 +14,8 @@ export interface TextItem {
 }
 
 const IMAGE_PREFIX = 'images.';
+/** Invisible marker: the storefront hides every element whose only content is this character. */
+export const HIDDEN_MARK = '\u2063';
 
 function messagesDir(): string | null {
   const candidates = [
@@ -78,7 +80,7 @@ export class TextsService {
 
   async publicOverrides(locale: Locale): Promise<Flat> {
     const rows = await this.prisma.textOverride.findMany({ where: { locale } });
-    return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+    return Object.fromEntries(rows.map((r) => [r.key, r.hidden ? HIDDEN_MARK : r.value]));
   }
 
   async adminAll() {
@@ -87,7 +89,8 @@ export class TextsService {
     for (const r of rows) {
       if ((LOCALES as readonly string[]).includes(r.locale)) overrides[r.locale as Locale][r.key] = r.value;
     }
-    return { defaults: this.catalog(), overrides };
+    const hidden = [...new Set(rows.filter((r) => r.hidden).map((r) => r.key))];
+    return { defaults: this.catalog(), overrides, hidden };
   }
 
   private validate(item: TextItem) {
@@ -112,12 +115,16 @@ export class TextsService {
 
   async save(items: TextItem[]) {
     for (const i of items) this.validate(i);
+    // a text that is currently hidden stays hidden (in every language) while it is being edited
+    const hiddenKeys = new Set(
+      (await this.prisma.textOverride.findMany({ where: { key: { in: items.map((i) => i.key) }, hidden: true }, select: { key: true } })).map((r) => r.key),
+    );
     await this.prisma.$transaction(
       items.map((i) =>
         this.prisma.textOverride.upsert({
           where: { locale_key: { locale: i.locale, key: i.key } },
           update: { value: i.value },
-          create: { locale: i.locale, key: i.key, value: i.value },
+          create: { locale: i.locale, key: i.key, value: i.value, hidden: hiddenKeys.has(i.key) },
         }),
       ),
     );
@@ -130,5 +137,34 @@ export class TextsService {
     const { count: removed } = await this.prisma.textOverride.deleteMany({ where: { key, ...(locale ? { locale } : {}) } });
     this.revalidate.trigger(['texts']);
     return { ok: true, removed };
+  }
+
+  /**
+   * Show or hide a text on the website (all languages at once). The text itself is kept, so showing it
+   * again brings back exactly what was written before.
+   */
+  async setHidden(key: string, hidden: boolean) {
+    const cat = this.catalog();
+    if (cat.en[key] === undefined && cat.de[key] === undefined && cat.ar[key] === undefined) throw new BadRequestException(`Unknown text: ${key}`);
+    if (key.startsWith(IMAGE_PREFIX)) throw new BadRequestException('Images cannot be hidden');
+    if (hidden) {
+      await this.prisma.$transaction(
+        LOCALES.map((locale) =>
+          this.prisma.textOverride.upsert({
+            where: { locale_key: { locale, key } },
+            update: { hidden: true },
+            create: { locale, key, value: cat[locale][key] ?? cat.en[key] ?? '', hidden: true },
+          }),
+        ),
+      );
+    } else {
+      await this.prisma.textOverride.updateMany({ where: { key }, data: { hidden: false } });
+      // rows that only existed to hide the original text are no longer needed
+      for (const locale of LOCALES) {
+        await this.prisma.textOverride.deleteMany({ where: { key, locale, value: cat[locale][key] ?? cat.en[key] ?? '' } });
+      }
+    }
+    this.revalidate.trigger(['texts']);
+    return { ok: true };
   }
 }

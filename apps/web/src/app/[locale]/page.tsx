@@ -153,21 +153,7 @@ export default async function HomePage({ params }: Props) {
             <p className="body" style={{ marginTop: 18 }}>
               {t('story.text')}
             </p>
-            <dl style={{ display: 'flex', gap: 40, margin: '28px 0 32px', flexWrap: 'wrap' }}>
-              {[
-                [t('story.yearsValue'), t('story.years')],
-                [t('story.artisansValue'), t('story.artisans')],
-                [t('story.copperValue'), t('story.copper')],
-              ].map(([n, label]) => (
-                <div key={label} style={{ display: 'flex', flexDirection: 'column-reverse' }}>
-                  <dt className="cap">{label}</dt>
-                  <dd className="serif" style={{ margin: 0, fontSize: 40, fontWeight: 600, color: 'var(--color-copper-700)' }}>
-                    {n}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Link className="btn btn-s" href="/about">
+            <Link className="btn btn-s" href="/about" style={{ marginTop: 28 }}>
               {t('story.cta')}
             </Link>
           </div>

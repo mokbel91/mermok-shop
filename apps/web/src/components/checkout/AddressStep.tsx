@@ -80,8 +80,11 @@ export function AddressStep({ vatRate }: { vatRate: number }) {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const emailOk = isEmail(state.email.trim());
+    const business = state.customerType === 'BUSINESS';
     const shipping = validateAddress(state.shippingAddress, te);
     const billing = state.billingSameAsShipping ? {} : validateAddress(state.billingAddress, te);
+    if (business && !state.shippingAddress.company?.trim()) shipping.company = t('companyRequired');
+    if (business && !state.billingSameAsShipping && !state.billingAddress.company?.trim()) billing.company = t('companyRequired');
     const next = { email: emailOk ? undefined : te('email'), shipping, billing };
     setErrors(next);
     if (!emailOk || Object.keys(shipping).length || Object.keys(billing).length) {
@@ -143,7 +146,29 @@ export function AddressStep({ vatRate }: { vatRate: number }) {
               </p>
             )}
           </div>
-          <AddressFields prefix="ship" value={state.shippingAddress} errors={errors.shipping} onChange={(p) => update({ shippingAddress: { ...state.shippingAddress, ...p } })} />
+          <fieldset className={`fld ${s.span6}`} style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="lbl">{t('customerType')}</legend>
+            <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+              {(['PRIVATE', 'BUSINESS'] as const).map((type) => (
+                <label key={type} className="chk">
+                  <input type="radio" name="co-customer-type" checked={state.customerType === type} onChange={() => update({ customerType: type })} />
+                  {type === 'PRIVATE' ? t('private') : t('business')}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {state.customerType === 'BUSINESS' && (
+            <div className={`fld ${s.span6}`}>
+              <label className="lbl" htmlFor="co-vat">
+                {t('vatId')} {t('optional')}
+              </label>
+              <input id="co-vat" className="inp" autoComplete="off" value={state.vatId} onChange={(e) => update({ vatId: e.target.value })} aria-describedby="co-vat-hint" />
+              <span className="cap" id="co-vat-hint">
+                {t('vatIdHint')}
+              </span>
+            </div>
+          )}
+          <AddressFields prefix="ship" companyRequired={state.customerType === 'BUSINESS'} value={state.shippingAddress} errors={errors.shipping} onChange={(p) => update({ shippingAddress: { ...state.shippingAddress, ...p } })} />
           <label className={`chk ${s.span6}`}>
             <input type="checkbox" checked={state.billingSameAsShipping} onChange={(e) => update({ billingSameAsShipping: e.target.checked })} />
             {t('billingSame')}
@@ -153,7 +178,7 @@ export function AddressStep({ vatRate }: { vatRate: number }) {
               <legend className="h3" style={{ marginBottom: 12 }}>
                 {t('billingTitle')}
               </legend>
-              <AddressFields prefix="bill" section="billing" value={state.billingAddress} errors={errors.billing} onChange={(p) => update({ billingAddress: { ...state.billingAddress, ...p } })} />
+              <AddressFields prefix="bill" section="billing" companyRequired={state.customerType === 'BUSINESS'} value={state.billingAddress} errors={errors.billing} onChange={(p) => update({ billingAddress: { ...state.billingAddress, ...p } })} />
             </fieldset>
           )}
           {!customer && (

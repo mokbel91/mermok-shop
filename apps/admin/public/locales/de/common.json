@@ -242,7 +242,8 @@
     "heroTagline": "Hero-Tagline",
     "heroText": "Hero-Text",
     "matched": "Bestellung zugeordnet",
-    "updatedAt": "Geändert"
+    "updatedAt": "Geändert",
+    "isUnique": "Unikat (Einzelstück, erscheint auf der Seite „Unikate“)"
   },
   "products": {
     "translateDraft": "Entwurf übersetzen (DeepL)",
@@ -267,7 +268,10 @@
       "show": "Produkt anzeigen",
       "edit": "Produkt bearbeiten",
       "create": "Produkt anlegen"
-    }
+    },
+    "copyGerman": "Deutsch in leere EN/AR-Felder kopieren",
+    "needGerman": "Bitte zuerst den deutschen Namen eintragen.",
+    "copiedFromGerman": "Kopiert – Sie können EN/AR später übersetzen."
   },
   "finish": {
     "natural": "Natur",
@@ -305,6 +309,18 @@
       "show": "Bestellanfrage anzeigen",
       "edit": "Bestellanfrage bearbeiten",
       "create": "Bestellanfrage anlegen"
+    },
+    "messages": {
+      "title": "Nachrichten mit dem Kunden",
+      "hint": "Stellen Sie dem Kunden Rückfragen, bevor Sie die Zahlungsdaten senden. „Per E-Mail senden“ verschickt die Nachricht von der Shop-Adresse; Antworten landen in Ihrem Postfach – mit „Antwort speichern“ halten Sie sie hier fest.",
+      "empty": "Noch keine Nachrichten.",
+      "placeholder": "Nachricht an den Kunden oder seine Antwort …",
+      "send": "Per E-Mail an Kunden senden",
+      "saveReply": "Antwort des Kunden speichern",
+      "sent": "E-Mail gesendet",
+      "saved": "Gespeichert",
+      "fromShop": "Wir",
+      "fromCustomer": "Kunde"
     }
   },
   "settings": {
@@ -454,6 +470,10 @@
       "step3": "Fertigung: Schritt 3",
       "step4": "Fertigung: Schritt 4"
     },
-    "homeMoved": "Die Texte der Startseite (Überschrift, Untertitel, Hinweisleiste) ändern Sie jetzt unter „Texte & Bilder“ → Bereich „home“ bzw. „common“."
+    "homeMoved": "Die Texte der Startseite (Überschrift, Untertitel, Hinweisleiste) ändern Sie jetzt unter „Texte & Bilder“ → Bereich „home“ bzw. „common“.",
+    "visible": "Auf der Website anzeigen",
+    "hidden": "Ausgeblendet",
+    "shown": "Wieder sichtbar",
+    "hiddenDone": "Ausgeblendet – der Text bleibt hier gespeichert"
   }
 }

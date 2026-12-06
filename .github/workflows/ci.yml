@@ -107,8 +107,8 @@ jobs:
           file: apps/${{ matrix.app }}/Dockerfile
           platforms: linux/arm64
           build-args: |
-            NEXT_PUBLIC_SITE_URL=https://mermok-shop.duckdns.org
-            MEDIA_PUBLIC_URL=https://api.mermok-shop.duckdns.org/media
+            NEXT_PUBLIC_SITE_URL=https://mermok.de
+            MEDIA_PUBLIC_URL=https://api.mermok.de/media
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/mermok-${{ matrix.app }}:${{ github.sha }}

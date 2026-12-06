@@ -70,6 +70,9 @@ export function Header({ categories, giftProduct }: { categories: CategoryDto[];
               <ChevronDown size={14} strokeWidth={1.5} aria-hidden />
             </button>
           </div>
+          <Link href="/unique" className={clsx(is('/unique') && 'on')}>
+            {t('nav.unique')}
+          </Link>
           <Link href="/manufacturing" className={clsx(is('/manufacturing') && 'on')}>
             {t('nav.manufacturing')}
           </Link>

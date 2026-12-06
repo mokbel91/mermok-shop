@@ -55,6 +55,7 @@ export class ProductInputDto {
   @IsIn(['NEW', 'BESTSELLER', 'HANDMADE', null])
   badge?: 'NEW' | 'BESTSELLER' | 'HANDMADE' | null;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() featured?: boolean;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() isUnique?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsInt() sort?: number;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() foodSafe?: boolean;
   @ApiPropertyOptional({ enum: ['natural', 'lacquered', 'antique'] })

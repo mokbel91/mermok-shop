@@ -4,7 +4,7 @@
     "description": "Vases, golden accents, copper and brass ware, candle holders and tea sets — straight from Egypt to your home. Free shipping in Germany from €100."
   },
   "hero": {
-    "eyebrow": "Handmade in Egypt · Since 1987",
+    "eyebrow": "Handmade in Egypt",
     "title": "Egyptian craft meets modern living",
     "tagline": "Heritage. Design. Elegance.",
     "text": "Oriental décor & handcrafts from Egypt: vases, golden accents, copper and brass ware, candle holders and tea sets — straight from Egypt to your home.",
@@ -24,16 +24,10 @@
   },
   "story": {
     "eyebrow": "Our story",
-    "title": "Three generations of Egyptian craft",
-    "text": "Mermok began in a small workshop in Old Cairo. To this day every piece is made by hand — we have only added modern forms and a shop that brings them to your table in Germany.",
+    "title": "Egyptian craft for your table",
+    "text": "Mermok brings copperware from Egypt to Germany: traditional craftsmanship, complemented by modern manufacturing.",
     "imageAlt": "Copper vase with olive branches",
-    "years": "Years of craft",
-    "artisans": "Artisans",
-    "copper": "Handmade",
-    "cta": "Read our story",
-    "yearsValue": "38",
-    "artisansValue": "12",
-    "copperValue": "100%"
+    "cta": "Read our story"
   },
   "contact": {
     "title": "Get in touch",

@@ -55,7 +55,12 @@
     "submit": "Suchen",
     "clear": "Suche löschen",
     "popular": "Beliebt:",
-    "popularTerms": ["Kerzenleuchter", "Vase", "Geschenk", "Serviettenhalter"],
+    "popularTerms": [
+      "Kerzenleuchter",
+      "Vase",
+      "Geschenk",
+      "Serviettenhalter"
+    ],
     "title": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}} für „{q}“",
     "prompt": "Wonach suchen Sie?",
     "categories": "Kategorien:",
@@ -79,5 +84,13 @@
     "emptyTitle": "Noch nichts gespeichert",
     "empty": "Tippen Sie auf das Herz bei einem Stück, um es hier zu sammeln.",
     "discover": "Kollektion entdecken"
+  },
+  "unique": {
+    "eyebrow": "Einzelstücke",
+    "title": "Unikate",
+    "intro": "Seltene Stücke, von denen wir nur ein einziges haben. Ist ein Stück vergeben, ist es weg.",
+    "empty": "Im Moment gibt es keine Unikate. Schauen Sie bald wieder vorbei.",
+    "metaTitle": "Unikate – Einzelstücke aus Kupfer | Mermok",
+    "metaDescription": "Seltene Einzelstücke aus Kupfer – jedes Stück nur einmal verfügbar."
   }
 }

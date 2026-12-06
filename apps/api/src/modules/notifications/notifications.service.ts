@@ -84,6 +84,7 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     const { subject, html, text } = renderEmail(this.i18n, job.template, job.locale, job.data);
     await this.transporter.sendMail({
       from: this.config.get('MAIL_FROM', { infer: true }),
+      replyTo: this.shopInbox, // customers answer to the shop mailbox
       to: job.to,
       subject,
       html,

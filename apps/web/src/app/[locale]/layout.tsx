@@ -15,6 +15,7 @@ import { MiniCart } from '@/components/layout/MiniCart';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 import { SearchOverlay } from '@/components/layout/SearchOverlay';
 import { CookieConsent } from '@/components/layout/CookieConsent';
+import { HiddenTexts } from '@/components/HiddenTexts';
 import { LocaleAutoSwitch } from '@/components/layout/LocaleAutoSwitch';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Truck } from 'lucide-react';
@@ -96,6 +97,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <MobileMenu contactEmail={settings.contactEmail} freeShippingThresholdCents={settings.freeShippingThresholdCents} />
             <SearchOverlay />
             <CookieConsent />
+            <HiddenTexts />
           </Providers>
         </NextIntlClientProvider>
         <JsonLd

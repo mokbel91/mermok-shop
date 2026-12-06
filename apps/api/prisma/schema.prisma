@@ -99,6 +99,7 @@ model Product {
   status         ProductStatus        @default(DRAFT)
   badge          ProductBadge?
   featured       Boolean              @default(false)
+  isUnique       Boolean              @default(false) // one-of-a-kind piece, listed on the "Unikate" page
   sort           Int                  @default(0)
   foodSafe       Boolean              @default(false)
   finish         String? // natural | lacquered | antique
@@ -267,6 +268,7 @@ model TextOverride {
   locale    String
   key       String
   value     String
+  hidden    Boolean  @default(false) // text stays stored but is not shown on the site
   updatedAt DateTime @updatedAt
 
   @@unique([locale, key])
@@ -332,6 +334,7 @@ model StaffUser {
   events       OrderEvent[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
+  orderMessages OrderMessage[]
 }
 
 model PasswordResetToken {
@@ -398,6 +401,7 @@ model OrderRequest {
   trackingNo       String?
   locale           String         @default("de")
   events           OrderEvent[]
+  messages         OrderMessage[]
   withdrawals      Withdrawal[]
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
@@ -419,6 +423,21 @@ model OrderEvent {
 }
 
 // ───────────────────────── Inquiries, withdrawals, newsletter ─────────────────────────
+
+/// Conversation with the customer about an order request (questions before payment details are sent).
+/// OUT = e-mailed to the customer by staff, IN = the customer's reply, noted by staff.
+model OrderMessage {
+  id        String       @id @default(cuid())
+  orderId   String
+  order     OrderRequest @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  direction String
+  body      String
+  userId    String?
+  user      StaffUser?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime     @default(now())
+
+  @@index([orderId, createdAt])
+}
 
 model Inquiry {
   id          String        @id @default(cuid())

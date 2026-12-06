@@ -19,6 +19,7 @@ export const routing = defineRouting({
     '/shop': '/shop',
     '/shop/[category]': '/shop/[category]',
     '/p/[slug]': '/p/[slug]',
+    '/unique': { de: '/unikate', en: '/unique-pieces', ar: '/unique-pieces' },
     '/search': { de: '/suche', en: '/search', ar: '/search' },
     '/wishlist': { de: '/merkliste', en: '/wishlist', ar: '/wishlist' },
     '/cart': { de: '/warenkorb', en: '/cart', ar: '/cart' },

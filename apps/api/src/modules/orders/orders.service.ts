@@ -99,6 +99,12 @@ export class OrdersService {
       (await this.prisma.customer.findUnique({ where: { email } }))?.id ??
       undefined;
 
+    // business customers: company name is mandatory, the VAT ID is kept with the order
+    const isBusiness = dto.customerType === 'BUSINESS';
+    if (isBusiness && !dto.shippingAddress.company?.trim()) throw new BadRequestException('Company name is required for business customers');
+    if (isBusiness && !dto.billingSameAsShipping && !dto.billingAddress?.company?.trim()) throw new BadRequestException('Company name is required for business customers');
+    const business = isBusiness ? { customerType: 'BUSINESS', ...(dto.vatId?.trim() ? { vatId: dto.vatId.trim() } : {}) } : {};
+
     const order = await this.prisma.$transaction(async (tx) => {
       // reserve stock (released again on cancellation)
       for (const r of resolved) {
@@ -120,10 +126,10 @@ export class OrdersService {
           number,
           customerId: customer,
           email,
-          shippingAddress: dto.shippingAddress as unknown as Prisma.InputJsonValue,
+          shippingAddress: { ...dto.shippingAddress, ...business } as unknown as Prisma.InputJsonValue,
           billingAddress: dto.billingSameAsShipping
             ? undefined
-            : (dto.billingAddress as unknown as Prisma.InputJsonValue),
+            : ({ ...dto.billingAddress, ...business } as unknown as Prisma.InputJsonValue),
           items: items as unknown as Prisma.InputJsonValue,
           subtotalCents: totals.subtotalCents,
           shippingCents: totals.shippingCents,

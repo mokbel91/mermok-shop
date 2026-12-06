@@ -2,7 +2,7 @@
 
 import { useTranslate } from '@refinedev/core';
 import { SaveOutlined, UndoOutlined, UploadOutlined } from '@ant-design/icons';
-import { App, Button, Card, Empty, Image, Input, Pagination, Select, Skeleton, Space, Tabs, Tag, Typography, Upload } from 'antd';
+import { App, Button, Card, Empty, Image, Input, Pagination, Select, Skeleton, Space, Switch, Tabs, Tag, Typography, Upload } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import type { AdminMedia } from '@/components/ImageManager';
 import { http } from '@/providers/http';
@@ -13,6 +13,7 @@ type Bundle = Record<Loc, Record<string, string>>;
 interface Payload {
   defaults: Bundle;
   overrides: Bundle;
+  hidden: string[];
 }
 type Drafts = Record<string, Partial<Record<Loc, string>>>;
 
@@ -51,7 +52,9 @@ export default function TextsPage() {
   const defOf = (l: Loc, key: string) => data?.defaults[l][key] ?? data?.defaults.en[key] ?? '';
   const curOf = (l: Loc, key: string) => data?.overrides[l][key] ?? defOf(l, key);
   const valueOf = (l: Loc, key: string) => drafts[key]?.[l] ?? curOf(l, key);
-  const isModified = (key: string) => LOCALES.some((l) => data?.overrides[l][key] !== undefined);
+  const hiddenSet = useMemo(() => new Set(data?.hidden ?? []), [data]);
+  const isEdited = (key: string) => LOCALES.some((l) => data?.overrides[l][key] !== undefined && data?.overrides[l][key] !== defOf(l, key));
+  const isModified = (key: string) => isEdited(key) || hiddenSet.has(key);
 
   const allKeys = useMemo(
     () => (data ? [...new Set([...Object.keys(data.defaults.en), ...Object.keys(data.defaults.de), ...Object.keys(data.defaults.ar)])] : []),
@@ -82,7 +85,7 @@ export default function TextsPage() {
     for (const l of LOCALES) {
       const v = d[l];
       if (v === undefined || v === curOf(l, key)) continue;
-      if (v === defOf(l, key)) resets.push(l);
+      if (v === defOf(l, key) && !hiddenSet.has(key)) resets.push(l);
       else items.push({ locale: l, key, value: v });
     }
     setBusy(key);
@@ -114,6 +117,19 @@ export default function TextsPage() {
       });
       await load();
       message.success(t('texts.resetDone'));
+    } catch (e) {
+      message.error((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const setVisible = async (key: string, visible: boolean) => {
+    setBusy(key);
+    try {
+      await http('/admin/texts/visibility', { method: 'PUT', body: { key, hidden: !visible } });
+      await load();
+      message.success(t(visible ? 'texts.shown' : 'texts.hiddenDone'));
     } catch (e) {
       message.error((e as Error).message);
     } finally {
@@ -179,11 +195,16 @@ export default function TextsPage() {
               title={
                 <Space>
                   <Typography.Text code>{key}</Typography.Text>
-                  {isModified(key) && <Tag color="gold">{t('texts.modified')}</Tag>}
+                  {isEdited(key) && <Tag color="gold">{t('texts.modified')}</Tag>}
+                  {hiddenSet.has(key) && <Tag>{t('texts.hidden')}</Tag>}
                 </Space>
               }
               extra={
                 <Space>
+                  <Space size={6}>
+                    <Switch size="small" checked={!hiddenSet.has(key)} loading={busy === key} onChange={(v) => void setVisible(key, v)} />
+                    <Typography.Text type="secondary">{t('texts.visible')}</Typography.Text>
+                  </Space>
                   {isModified(key) && (
                     <Button size="small" icon={<UndoOutlined />} loading={busy === key} onClick={() => void reset(key)}>
                       {t('texts.reset')}

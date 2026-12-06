@@ -7,6 +7,7 @@ import { PrinterOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import type { OrderItemSnapshot } from '@mermok/shared';
 import { dateTime, euro } from '@/lib/format';
+import { OrderMessages } from '@/components/OrderMessages';
 import { StatusTag } from '@/components/StatusTag';
 
 interface OrderDetail {
@@ -41,6 +42,12 @@ function Address({ a }: { a: Record<string, string> | null }) {
       {a.company && (
         <>
           {a.company}
+          <br />
+        </>
+      )}
+      {a.vatId && (
+        <>
+          USt-IdNr. / VAT ID: {a.vatId}
           <br />
         </>
       )}
@@ -127,6 +134,7 @@ export default function OrderShow() {
               )}
             </Card>
 
+            <OrderMessages orderId={o.id} />
             <Card title={t('orders.items')} style={{ marginBottom: 24 }}>
               <Table dataSource={o.items} rowKey={(r) => `${r.sku}-${r.variantLabel ?? ''}`} pagination={false} size="small">
                 <Table.Column<OrderItemSnapshot> dataIndex="sku" title={t('fields.sku')} />

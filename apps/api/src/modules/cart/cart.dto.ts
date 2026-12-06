@@ -69,6 +69,8 @@ export class CheckoutRequestDto {
   billingAddress?: AddressDto;
   @ApiProperty({ enum: DELIVERY_METHODS }) @IsIn(DELIVERY_METHODS) deliveryMethod: DeliveryMethod;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() giftWrap?: boolean;
+  @ApiPropertyOptional({ enum: ['PRIVATE', 'BUSINESS'] }) @IsOptional() @IsIn(['PRIVATE', 'BUSINESS']) customerType?: 'PRIVATE' | 'BUSINESS';
+  @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(30) vatId?: string;
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(1000) note?: string;
   @ApiProperty({ description: 'AGB + Widerrufsbelehrung accepted' }) @Equals(true) acceptTerms: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() newsletter?: boolean;

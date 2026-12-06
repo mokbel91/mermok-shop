@@ -736,6 +736,13 @@
             "schema": {}
           },
           {
+            "name": "unique",
+            "required": false,
+            "in": "query",
+            "description": "true = one-of-a-kind pieces only",
+            "schema": {}
+          },
+          {
             "name": "sort",
             "required": false,
             "in": "query",
@@ -2810,6 +2817,9 @@
           "featured": {
             "type": "boolean"
           },
+          "isUnique": {
+            "type": "boolean"
+          },
           "sort": {
             "type": "number"
           },
@@ -3138,6 +3148,16 @@
           },
           "giftWrap": {
             "type": "boolean"
+          },
+          "customerType": {
+            "type": "string",
+            "enum": [
+              "PRIVATE",
+              "BUSINESS"
+            ]
+          },
+          "vatId": {
+            "type": "string"
           },
           "note": {
             "type": "string"

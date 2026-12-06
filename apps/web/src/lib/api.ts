@@ -39,6 +39,7 @@ export interface ProductListQuery {
   finish?: string;
   height?: string;
   featured?: boolean;
+  unique?: boolean;
   q?: string;
   ids?: string;
   sort?: 'featured' | 'newest' | 'price_asc' | 'price_desc';

@@ -14,6 +14,7 @@ function toQuery(raw: Record<string, string | undefined>): ProductQuery {
     finish: raw.finish,
     height: raw.height,
     featured: raw.featured === 'true',
+    unique: raw.unique === 'true',
     q: raw.q?.trim() || undefined,
     ids: raw.ids,
     sort: (raw.sort as ProductQuery['sort']) ?? 'featured',
@@ -35,6 +36,7 @@ export class CatalogController {
   @ApiQuery({ name: 'finish', required: false, description: 'natural,lacquered,antique' })
   @ApiQuery({ name: 'height', required: false, description: 'lt20,20to35,gt35' })
   @ApiQuery({ name: 'sort', required: false, enum: ['featured', 'newest', 'price_asc', 'price_desc'] })
+  @ApiQuery({ name: 'unique', required: false, description: 'true = one-of-a-kind pieces only' })
   @ApiQuery({ name: 'q', required: false })
   @ApiQuery({ name: 'page', required: false })
   @ApiQuery({ name: 'pageSize', required: false })

@@ -50,7 +50,13 @@
     "billingTitle": "Billing address",
     "createAccount": "Create an account to track my orders (you set a password after sending)",
     "back": "Back to cart",
-    "continue": "Continue to delivery"
+    "continue": "Continue to delivery",
+    "customerType": "I am ordering as",
+    "private": "Private customer",
+    "business": "Business customer (company)",
+    "vatId": "VAT ID",
+    "vatIdHint": "Optional, e.g. DE123456789",
+    "companyRequired": "Please enter the company name."
   },
   "delivery": {
     "loading": "Loading delivery options …",
