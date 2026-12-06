@@ -51,7 +51,7 @@ export class OrderMessagesController {
         number: order.number,
         customerName: firstName,
         message: body,
-      });
+      }, { replyTo: this.notifications.shopInbox });
     }
     return msg;
   }

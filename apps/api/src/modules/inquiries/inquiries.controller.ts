@@ -37,13 +37,24 @@ export class InquiriesController {
         locale,
       },
     });
-    await this.notifications.send('inquiryReceived', inquiry.email, locale, { name: inquiry.name });
-    await this.notifications.send('inquiryNewShop', this.notifications.shopInbox, 'de', {
+
+    await this.notifications.send('inquiryReceived', inquiry.email, locale, {
       name: inquiry.name,
-      email: inquiry.email,
-      topic: inquiry.topic,
-      message: `${inquiry.message}${inquiry.orderNumber ? `\n\nBestellung: ${inquiry.orderNumber}` : ''}`,
     });
+
+    await this.notifications.send(
+      'inquiryNewShop',
+      this.notifications.shopInbox,
+      'de',
+      {
+        name: inquiry.name,
+        email: inquiry.email,
+        topic: inquiry.topic,
+        message: `${inquiry.message}${inquiry.orderNumber ? `\n\nBestellung: ${inquiry.orderNumber}` : ''}`,
+      },
+      { replyTo: inquiry.email },
+    );
+
     return { id: inquiry.id, ok: true };
   }
 
@@ -58,7 +69,10 @@ export class InquiriesController {
     const locale = toLocale(dto.locale);
     const email = dto.email.toLowerCase();
     const orderNumber = dto.orderNumber.trim().toUpperCase();
-    const order = await this.prisma.orderRequest.findFirst({ where: { number: orderNumber, email } });
+    const order = await this.prisma.orderRequest.findFirst({
+      where: { number: orderNumber, email },
+    });
+
     const w = await this.prisma.withdrawal.create({
       data: {
         orderId: order?.id,
@@ -70,10 +84,24 @@ export class InquiriesController {
         locale,
       },
     });
-    const data = { orderNumber, receivedAt: w.receivedAt.toISOString(), items: w.items, name: w.name, email, reason: w.reason };
+
+    const data = {
+      orderNumber,
+      receivedAt: w.receivedAt.toISOString(),
+      items: w.items,
+      name: w.name,
+      email,
+      reason: w.reason,
+    };
+
     await this.notifications.send('withdrawalReceipt', email, locale, data);
     await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data);
-    await this.prisma.withdrawal.update({ where: { id: w.id }, data: { receiptSentAt: new Date() } });
+
+    await this.prisma.withdrawal.update({
+      where: { id: w.id },
+      data: { receiptSentAt: new Date() },
+    });
+
     return { id: w.id, receivedAt: w.receivedAt, orderMatched: !!order };
   }
 
@@ -97,6 +125,8 @@ export class InquiriesController {
   unsubscribe(@Body('token') token: string) {
     return this.newsletter.unsubscribe(token ?? '');
   }
+
+ 
 }
 
 @ApiTags('admin/inquiries')
@@ -111,11 +141,23 @@ export class AdminInquiriesController {
     const where: Prisma.InquiryWhereInput = {};
     if (q.raw.status) where.status = q.raw.status as InquiryStatus;
     if (q.raw.topic) where.topic = q.raw.topic as InquiryTopic;
-    if (q.q) where.OR = [{ email: { contains: q.q, mode: 'insensitive' } }, { name: { contains: q.q, mode: 'insensitive' } }];
+    if (q.q) {
+      where.OR = [
+        { email: { contains: q.q, mode: 'insensitive' } },
+        { name: { contains: q.q, mode: 'insensitive' } },
+      ];
+    }
+
     const [items, total] = await Promise.all([
-      this.prisma.inquiry.findMany({ where, skip: q.skip, take: q.take, orderBy: q.orderBy }),
+      this.prisma.inquiry.findMany({
+        where,
+        skip: q.skip,
+        take: q.take,
+        orderBy: q.orderBy,
+      }),
       this.prisma.inquiry.count({ where }),
     ]);
+
     return sendList(res, items, total);
   }
 
@@ -133,33 +175,65 @@ export class AdminInquiriesController {
   async withdrawals(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {
     const q = parseListQuery(query, ['receivedAt'], { receivedAt: 'desc' });
     const where: Prisma.WithdrawalWhereInput = q.q
-      ? { OR: [{ orderNumber: { contains: q.q, mode: 'insensitive' } }, { email: { contains: q.q, mode: 'insensitive' } }] }
+      ? {
+          OR: [
+            { orderNumber: { contains: q.q, mode: 'insensitive' } },
+            { email: { contains: q.q, mode: 'insensitive' } },
+          ],
+        }
       : {};
+
     if (q.raw.open === 'true') where.processedAt = null;
+
     const [items, total] = await Promise.all([
-      this.prisma.withdrawal.findMany({ where, skip: q.skip, take: q.take, orderBy: q.orderBy, include: { order: { select: { id: true, status: true } } } }),
+      this.prisma.withdrawal.findMany({
+        where,
+        skip: q.skip,
+        take: q.take,
+        orderBy: q.orderBy,
+        include: { order: { select: { id: true, status: true } } },
+      }),
       this.prisma.withdrawal.count({ where }),
     ]);
+
     return sendList(res, items, total);
   }
 
   @Get('withdrawals/:id')
   withdrawal(@Param('id') id: string) {
-    return this.prisma.withdrawal.findUniqueOrThrow({ where: { id }, include: { order: true } });
+    return this.prisma.withdrawal.findUniqueOrThrow({
+      where: { id },
+      include: { order: true },
+    });
   }
 
   @Patch('withdrawals/:id')
   processWithdrawal(@Param('id') id: string, @Body() body: { processed: boolean }) {
-    return this.prisma.withdrawal.update({ where: { id }, data: { processedAt: body.processed ? new Date() : null } });
+    return this.prisma.withdrawal.update({
+      where: { id },
+      data: { processedAt: body.processed ? new Date() : null },
+    });
   }
 
   @Get('newsletter')
   async subscribers(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {
     const q = parseListQuery(query, ['createdAt']);
     const [items, total] = await Promise.all([
-      this.prisma.newsletterSubscriber.findMany({ skip: q.skip, take: q.take, orderBy: q.orderBy, select: { id: true, email: true, locale: true, confirmedAt: true, createdAt: true } }),
+      this.prisma.newsletterSubscriber.findMany({
+        skip: q.skip,
+        take: q.take,
+        orderBy: q.orderBy,
+        select: {
+          id: true,
+          email: true,
+          locale: true,
+          confirmedAt: true,
+          createdAt: true,
+        },
+      }),
       this.prisma.newsletterSubscriber.count(),
     ]);
+
     return sendList(res, items, total);
   }
 }
