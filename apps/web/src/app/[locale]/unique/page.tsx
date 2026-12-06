@@ -7,6 +7,8 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ProductGrid } from '@/components/catalog/ProductGrid';
 import { PAGE_SIZE } from '@/components/catalog/shop-params';
 
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ locale: Locale }> };
 
 /** One-of-a-kind pieces: every product marked "Unikat" in the admin appears here. */
