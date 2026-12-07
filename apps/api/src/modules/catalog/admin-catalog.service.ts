@@ -18,7 +18,7 @@ const adminInclude = {
 
 type AdminProduct = Prisma.ProductGetPayload<{ include: typeof adminInclude }>;
 
-const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug', 'description'];
+const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug'];
 
 @Injectable()
 export class AdminCatalogService {
@@ -79,7 +79,8 @@ export class AdminCatalogService {
 
   private assertPublishable(dto: ProductInputDto, translations: ProductTranslationDto[]) {
     if (dto.status !== 'PUBLISHED') return;
-    const missing = this.missingLocales(translations);
+    // German is the fallback for every field, so only DE blocks publishing.
+    const missing = this.missingLocales(translations).filter((l) => l === 'de');
     if (missing.length) {
       throw new BadRequestException({
         message: 'errors.missingTranslations',
@@ -107,6 +108,7 @@ export class AdminCatalogService {
       widthCm: dto.widthCm ?? null,
       depthCm: dto.depthCm ?? null,
       videoUrl: dto.videoUrl || null,
+      showProcess: dto.showProcess ?? true,
       categoryId: dto.categoryId || null,
     };
   }

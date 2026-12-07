@@ -22,7 +22,8 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER:-mermok}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mermok}
-      WEB_URL: http://web:3000
+      # WEB_URL / ADMIN_URL (public https links used in emails) come from .env.production
+      WEB_INTERNAL_URL: http://web:3000
     volumes: [uploads:/app/apps/api/uploads]
     depends_on:
       postgres: { condition: service_healthy }

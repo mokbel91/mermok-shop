@@ -190,15 +190,17 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Craftsmanship (FR-21) */}
-      <section className="sec" style={{ paddingTop: 24 }}>
-        <div className="wrap">
-          <VideoBanner videoUrl={p.videoUrl} height={380} headingLevel="h3" />
-          <div style={{ marginTop: 64 }}>
-            <ProcessStrip locale={locale} eyebrow={t('making.eyebrow')} title={t('making.title')} />
+      {/* Craftsmanship (FR-21), can be hidden per product */}
+      {p.showProcess !== false && (
+        <section className="sec" style={{ paddingTop: 24 }}>
+          <div className="wrap">
+            <VideoBanner videoUrl={p.videoUrl} height={380} headingLevel="h3" />
+            <div style={{ marginTop: 64 }}>
+              <ProcessStrip locale={locale} eyebrow={t('making.eyebrow')} title={t('making.title')} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Related (FR-22) */}
       {p.related.length > 0 && (

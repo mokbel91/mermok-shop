@@ -45,14 +45,16 @@ export class OrderMessagesController {
       data: { orderId: id, direction: dto.direction, body, userId: user.id },
       select: { id: true, direction: true, body: true, createdAt: true, user: { select: { name: true } } },
     });
+    let emailError: string | undefined;
     if (dto.direction === 'OUT') {
       const firstName = (order.shippingAddress as { firstName?: string } | null)?.firstName;
-      await this.notifications.send('orderMessage', order.email, toLocale(order.locale), {
+      const sent = await this.notifications.sendNow('orderMessage', order.email, toLocale(order.locale), {
         number: order.number,
         customerName: firstName,
         message: body,
       }, { replyTo: this.notifications.shopInbox });
+      if (!sent.ok) emailError = sent.error;
     }
-    return msg;
+    return { ...msg, emailError };
   }
 }

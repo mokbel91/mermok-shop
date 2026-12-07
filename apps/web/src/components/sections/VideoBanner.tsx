@@ -64,7 +64,12 @@ export function VideoBanner({
       >
         <div style={{ position: 'relative', aspectRatio: '16 / 9', display: 'grid', placeItems: 'center' }}>
           {open && videoUrl ? (
-            <video src={videoUrl} controls autoPlay style={{ width: '100%', height: '100%' }} />
+            /\.(webp|gif|png|jpe?g|avif)(\?|$)/i.test(videoUrl) ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={videoUrl} alt={t('title')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            ) : (
+              <video src={videoUrl} controls autoPlay playsInline style={{ width: '100%', height: '100%' }} />
+            )
           ) : (
             <p style={{ color: 'var(--color-cream-50)' }}>{t('unavailable')}</p>
           )}

@@ -243,12 +243,13 @@
     "heroText": "Hero-Text",
     "matched": "Bestellung zugeordnet",
     "updatedAt": "Geändert",
-    "isUnique": "Unikat (Einzelstück, erscheint auf der Seite „Unikate“)"
+    "isUnique": "Unikat (Einzelstück, erscheint auf der Seite „Unikate“)",
+    "showProcess": "Herstellung auf der Produktseite zeigen"
   },
   "products": {
     "translateDraft": "Entwurf übersetzen (DeepL)",
     "translateDone": "EN- und AR-Entwürfe wurden erstellt. Bitte vor dem Veröffentlichen prüfen lassen.",
-    "missingLocales": "Fehlende Übersetzungen: {{locales}} – das Produkt kann noch nicht veröffentlicht werden.",
+    "missingLocales": "Fehlende Übersetzungen: {{locales}} – bis zur Übersetzung wird Deutsch angezeigt. Veröffentlichen ist trotzdem möglich.",
     "seoPreview": "Suchvorschau",
     "upload": "Bild hochladen",
     "pickExisting": "Aus Mediathek wählen",
@@ -271,7 +272,11 @@
     },
     "copyGerman": "Deutsch in leere EN/AR-Felder kopieren",
     "needGerman": "Bitte zuerst den deutschen Namen eintragen.",
-    "copiedFromGerman": "Kopiert – Sie können EN/AR später übersetzen."
+    "copiedFromGerman": "Kopiert – Sie können EN/AR später übersetzen.",
+    "videoUpload": "Video oder GIF hochladen",
+    "videoRemove": "Entfernen",
+    "videoHint": "MP4, MOV, WebM oder GIF, bis 100 MB. Alternativ einen Link einfügen.",
+    "videoUploaded": "Hochgeladen"
   },
   "finish": {
     "natural": "Natur",
@@ -320,7 +325,8 @@
       "sent": "E-Mail gesendet",
       "saved": "Gespeichert",
       "fromShop": "Wir",
-      "fromCustomer": "Kunde"
+      "fromCustomer": "Kunde",
+      "sendFailed": "E-Mail konnte NICHT gesendet werden: {{error}}. Die Nachricht ist hier gespeichert, der Kunde hat sie aber nicht erhalten."
     }
   },
   "settings": {
@@ -429,7 +435,15 @@
       "show": "Widerruf anzeigen",
       "edit": "Widerruf bearbeiten",
       "create": "Widerruf anlegen"
-    }
+    },
+    "contact": "Kunden antworten",
+    "openOrder": "Bestellung öffnen",
+    "cancel": "Bestellung stornieren",
+    "cancelConfirm": "Bestellung {{number}} stornieren? Der reservierte Bestand wird freigegeben und der Kunde per E-Mail informiert.",
+    "cancelled": "Bestellung storniert",
+    "returnInstructions": "Rücksendung anleiten",
+    "returnSent": "Rücksendeanleitung gesendet",
+    "returnFailed": "E-Mail konnte NICHT gesendet werden: {{error}}"
   },
   "newsletter": {
     "titles": {

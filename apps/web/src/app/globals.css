@@ -1439,3 +1439,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Cookie banner: stack on phones so text and buttons never overflow */
+@media (max-width: 900px) {
+  .cookie-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    padding: 20px !important;
+    bottom: 12px !important;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+  .cookie-actions {
+    width: 100% !important;
+  }
+}

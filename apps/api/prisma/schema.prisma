@@ -108,6 +108,7 @@ model Product {
   widthCm        Float?
   depthCm        Float?
   videoUrl       String?
+  showProcess    Boolean              @default(true) // show the manufacturing section on the product page
   categoryId     String?
   category       Category?            @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   translations   ProductTranslation[]
