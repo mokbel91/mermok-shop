@@ -243,12 +243,13 @@
     "heroText": "Hero text",
     "matched": "Order matched",
     "updatedAt": "Updated",
-    "isUnique": "Unique piece (listed on the “Unique pieces” page)"
+    "isUnique": "Unique piece (listed on the “Unique pieces” page)",
+    "showProcess": "Show manufacturing section on the product page"
   },
   "products": {
     "translateDraft": "Translate draft (DeepL)",
     "translateDone": "EN and AR drafts were created. Please have them reviewed before publishing.",
-    "missingLocales": "Missing translations: {{locales}} – the product cannot be published yet.",
+    "missingLocales": "Missing translations: {{locales}} – German is shown until they are translated. You can still publish.",
     "seoPreview": "Search preview",
     "upload": "Upload image",
     "pickExisting": "Choose from library",
@@ -271,7 +272,11 @@
     },
     "copyGerman": "Copy German into empty EN/AR fields",
     "needGerman": "Please enter the German name first.",
-    "copiedFromGerman": "Copied – you can translate EN/AR later."
+    "copiedFromGerman": "Copied – you can translate EN/AR later.",
+    "videoUpload": "Upload video or GIF",
+    "videoRemove": "Remove",
+    "videoHint": "MP4, MOV, WebM or GIF, up to 100 MB. Or paste a link.",
+    "videoUploaded": "Uploaded"
   },
   "finish": {
     "natural": "Natural",
@@ -320,7 +325,8 @@
       "sent": "Email sent",
       "saved": "Saved",
       "fromShop": "Us",
-      "fromCustomer": "Customer"
+      "fromCustomer": "Customer",
+      "sendFailed": "Email could NOT be sent: {{error}}. The message is saved here, but the customer did not receive it."
     }
   },
   "settings": {
@@ -429,7 +435,15 @@
       "show": "Show Withdrawal",
       "edit": "Edit Withdrawal",
       "create": "Create Withdrawal"
-    }
+    },
+    "contact": "Reply to customer",
+    "openOrder": "Open order",
+    "cancel": "Cancel order",
+    "cancelConfirm": "Cancel order {{number}}? Reserved stock is released and the customer is notified by email.",
+    "cancelled": "Order cancelled",
+    "returnInstructions": "Send return instructions",
+    "returnSent": "Return instructions sent",
+    "returnFailed": "Email could NOT be sent: {{error}}"
   },
   "newsletter": {
     "titles": {

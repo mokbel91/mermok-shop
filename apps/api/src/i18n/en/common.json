@@ -78,6 +78,9 @@
       "subject": "A question about your order {number}",
       "greeting": "Hello {name},",
       "reply": "You can simply reply to this email."
+    },
+    "withdrawalReturn": {
+      "body": "we have received your withdrawal for order {number}. What happens next: please pack the items carefully and reply to this email so that we can send you the return address and, if needed, a return label. Once we have received and checked the goods, we will refund the purchase price."
     }
   }
 }

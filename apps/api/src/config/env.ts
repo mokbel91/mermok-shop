@@ -28,6 +28,8 @@ const envSchema = z.object({
   MAIL_FROM: z.string().default('Mermok <hello@mermok.de>'),
   MAIL_SHOP_INBOX: z.string().default('orders@mermok.de'),
   WEB_URL: z.string().default('http://localhost:3000'),
+  // server-to-server address of the storefront (revalidation only); falls back to WEB_URL
+  WEB_INTERNAL_URL: z.string().optional(),
   ADMIN_URL: z.string().default('http://localhost:3001'),
   REVALIDATE_SECRET: z.string().default('change-me-revalidate'),
   DEEPL_API_KEY: z.string().optional(),

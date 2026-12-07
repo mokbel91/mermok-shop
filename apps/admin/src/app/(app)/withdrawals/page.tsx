@@ -2,9 +2,11 @@
 
 import { List, useTable } from '@refinedev/antd';
 import { useTranslate, useUpdate } from '@refinedev/core';
-import { Button, Input, Space, Switch, Table, Tag } from 'antd';
+import { App, Button, Input, Popconfirm, Space, Switch, Table, Tag } from 'antd';
+import { canTransition, type OrderStatus } from '@mermok/shared';
 import Link from 'next/link';
 import { dateTime } from '@/lib/format';
+import { http } from '@/providers/http';
 
 interface Row {
   id: string;
@@ -22,8 +24,30 @@ interface Row {
 /** Withdrawals (§356a BGB) with their timestamped receipt. */
 export default function WithdrawalList() {
   const t = useTranslate();
-  const { tableProps, setFilters } = useTable<Row>({ resource: 'withdrawals', syncWithLocation: true });
+  const { tableProps, setFilters, tableQuery } = useTable<Row>({ resource: 'withdrawals', syncWithLocation: true });
   const { mutate } = useUpdate();
+  const { message } = App.useApp();
+
+  const cancelOrder = async (r: Row) => {
+    if (!r.order) return;
+    try {
+      await http(`/admin/orders/${r.order.id}/status`, { method: 'PATCH', body: { status: 'CANCELLED', note: `Widerruf ${r.orderNumber}`, notify: true } });
+      message.success(t('withdrawals.cancelled'));
+      void tableQuery.refetch();
+    } catch (e) {
+      message.error((e as Error).message);
+    }
+  };
+
+  const sendReturn = async (r: Row) => {
+    try {
+      const { data } = await http<{ ok: boolean; error?: string }>(`/admin/withdrawals/${r.id}/return-instructions`, { method: 'POST', body: {} });
+      if (data.ok) message.success(t('withdrawals.returnSent'));
+      else message.error(t('withdrawals.returnFailed', { error: data.error ?? '' }));
+    } catch (e) {
+      message.error((e as Error).message);
+    }
+  };
   return (
     <List canCreate={false}>
       <Space wrap style={{ marginBottom: 16 }}>
@@ -66,9 +90,29 @@ export default function WithdrawalList() {
         <Table.Column<Row>
           title={t('table.actions')}
           render={(_, r) => (
-            <Button size="small" onClick={() => mutate({ resource: 'withdrawals', id: r.id, values: { processed: !r.processedAt } })}>
-              {r.processedAt ? t('common.markOpen') : t('common.markProcessed')}
-            </Button>
+            <Space wrap>
+              <Button size="small" href={`mailto:${r.email}?subject=${encodeURIComponent(r.orderNumber)}`}>
+                {t('withdrawals.contact')}
+              </Button>
+              {r.order && (
+                <Link href={`/orders/show/${r.order.id}`}>
+                  <Button size="small">{t('withdrawals.openOrder')}</Button>
+                </Link>
+              )}
+              {r.order && canTransition(r.order.status as OrderStatus, 'CANCELLED') && (
+                <Popconfirm title={t('withdrawals.cancelConfirm', { number: r.orderNumber })} onConfirm={() => void cancelOrder(r)}>
+                  <Button size="small" danger>
+                    {t('withdrawals.cancel')}
+                  </Button>
+                </Popconfirm>
+              )}
+              <Button size="small" onClick={() => void sendReturn(r)}>
+                {t('withdrawals.returnInstructions')}
+              </Button>
+              <Button size="small" onClick={() => mutate({ resource: 'withdrawals', id: r.id, values: { processed: !r.processedAt } })}>
+                {r.processedAt ? t('common.markOpen') : t('common.markProcessed')}
+              </Button>
+            </Space>
           )}
         />
       </Table>

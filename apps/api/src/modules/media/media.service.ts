@@ -8,7 +8,15 @@ import { pickTranslation } from '../../common/i18n/translate';
 import { StorageService } from './storage.service';
 
 const WIDTHS = [480, 960, 1600];
-const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+const IMAGES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+// Phones deliver .mov (iPhone) or .mp4; kept as uploaded (no transcoding).
+const VIDEO_EXT: Record<string, string> = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' };
+const EXT_MIME: Record<string, string> = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', gif: 'image/gif' };
+
+function mimeOf(file: Express.Multer.File) {
+  if (file.mimetype && file.mimetype !== 'application/octet-stream') return file.mimetype;
+  return EXT_MIME[file.originalname.split('.').pop()?.toLowerCase() ?? ''] ?? file.mimetype;
+}
 
 export type MediaWithTr = Media & { translations?: MediaTranslation[] };
 
@@ -47,16 +55,21 @@ export class MediaService {
   }
 
   async upload(file: Express.Multer.File, alt: Partial<Record<Locale, string>>) {
-    if (!file || !ALLOWED.includes(file.mimetype)) throw new BadRequestException('Unsupported image type');
+    if (!file) throw new BadRequestException('No file');
+    const mime = mimeOf(file);
+    if (VIDEO_EXT[mime]) return this.uploadVideo(file, mime, alt);
+    const animated = mime === 'image/gif';
+    if (!animated && !IMAGES.includes(mime)) throw new BadRequestException('Unsupported file type (JPG, PNG, WebP, AVIF, GIF, MP4, MOV, WebM)');
     const id = randomUUID();
-    const img = sharp(file.buffer).rotate();
+    // GIFs become animated WebP (smaller, plays everywhere); no auto-rotate on animated input
+    const img = animated ? sharp(file.buffer, { animated: true }) : sharp(file.buffer).rotate();
     const meta = await img.metadata();
     const mainBuf = await img.clone().resize({ width: 2000, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
-    const mainMeta = await sharp(mainBuf).metadata();
+    const mainMeta = await sharp(mainBuf, { animated }).metadata();
     const key = `products/${id}.webp`;
     await this.storage.put(key, mainBuf, 'image/webp');
     const sizes: Record<string, string> = {};
-    for (const w of WIDTHS) {
+    for (const w of animated ? [] : WIDTHS) {
       if ((meta.width ?? 0) <= w) continue;
       const buf = await img.clone().resize({ width: w }).webp({ quality: 80 }).toBuffer();
       const k = `products/${id}-${w}.webp`;
@@ -68,8 +81,29 @@ export class MediaService {
         key,
         mime: 'image/webp',
         width: mainMeta.width ?? meta.width ?? 0,
-        height: mainMeta.height ?? meta.height ?? 0,
+        height: mainMeta.pageHeight ?? mainMeta.height ?? meta.height ?? 0,
         sizes,
+        translations: {
+          create: Object.entries(alt)
+            .filter(([, v]) => v)
+            .map(([locale, v]) => ({ locale, alt: v as string })),
+        },
+      },
+      include: { translations: true },
+    });
+    return this.toAdmin(media);
+  }
+
+  private async uploadVideo(file: Express.Multer.File, mime: string, alt: Partial<Record<Locale, string>>) {
+    const key = `videos/${randomUUID()}.${VIDEO_EXT[mime]}`;
+    await this.storage.put(key, file.buffer, mime);
+    const media = await this.prisma.media.create({
+      data: {
+        key,
+        mime,
+        width: 0,
+        height: 0,
+        sizes: {},
         translations: {
           create: Object.entries(alt)
             .filter(([, v]) => v)
