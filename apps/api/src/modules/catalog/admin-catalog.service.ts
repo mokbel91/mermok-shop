@@ -77,19 +77,6 @@ export class AdminCatalogService {
     }));
   }
 
-  private assertPublishable(dto: ProductInputDto, translations: ProductTranslationDto[]) {
-    if (dto.status !== 'PUBLISHED') return;
-    // German is the fallback for every field, so only DE blocks publishing.
-    const missing = this.missingLocales(translations).filter((l) => l === 'de');
-    if (missing.length) {
-      throw new BadRequestException({
-        message: 'errors.missingTranslations',
-        args: { locales: missing.join(', ').toUpperCase() },
-        missingLocales: missing,
-      });
-    }
-  }
-
   private scalarData(dto: ProductInputDto) {
     return {
       sku: dto.sku,
@@ -115,7 +102,6 @@ export class AdminCatalogService {
 
   async save(id: string | null, dto: ProductInputDto) {
     const translations = this.normalizeTranslations(dto);
-    this.assertPublishable(dto, translations);
     const existing = id ? await this.prisma.product.findUniqueOrThrow({ where: { id } }) : null;
     const data = {
       ...this.scalarData(dto),
