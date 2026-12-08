@@ -25,7 +25,7 @@ export class NewsletterService {
       update: { token, locale },
       create: { email: normalized, token, locale },
     });
-    const url = `${this.config.get('WEB_URL', { infer: true })}/${locale}/newsletter?token=${token}`;
+ const url = `${this.config.get('WEB_URL', { infer: true }) || 'https://mermok.de'}/${locale}/newsletter?token=${token}`;
     await this.notifications.send('newsletterConfirm', normalized, locale, { url });
   }
 
