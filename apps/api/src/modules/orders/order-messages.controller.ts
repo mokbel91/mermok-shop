@@ -45,6 +45,11 @@ export class OrderMessagesController {
     let externalId: string | undefined;
     if (dto.direction === 'OUT') {
       externalId = this.notifications.newMessageId();
+      const lastIn = await this.prisma.orderMessage.findFirst({
+        where: { orderId: id, direction: 'IN', externalId: { not: null } },
+        orderBy: { createdAt: 'desc' },
+        select: { externalId: true },
+      });
       const firstName = (order.shippingAddress as { firstName?: string } | null)?.firstName;
       try {
         await this.notifications.send(
@@ -53,7 +58,7 @@ export class OrderMessagesController {
           toLocale(order.locale),
           { number: order.number, customerName: firstName, message: body },
           // always the order's own customer address (never a header from an incoming mail)
-          { replyTo: this.notifications.shopInbox, immediate: true, messageId: externalId },
+          { replyTo: this.notifications.shopInbox, immediate: true, messageId: externalId, inReplyTo: lastIn?.externalId ?? undefined },
         );
       } catch (e) {
         // nothing is stored: the staff member sees the real reason and can try again

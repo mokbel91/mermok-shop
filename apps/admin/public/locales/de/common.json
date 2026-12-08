@@ -511,5 +511,22 @@
       "EMAIL": "E-Mail",
       "WEBSITE": "Website"
     }
+  },
+  "process": {
+    "title": "Herstellungsprozess",
+    "showOnProductPage": "Auf der Produktseite zeigen",
+    "hint": "Eigene Abschnitte für dieses Produkt – Text, Bild und/oder Video. Jeder Abschnitt kann einzeln ein- oder ausgeblendet werden. Erscheint nur auf der Produktseite, nicht auf der Startseite.",
+    "allHidden": "Der ganze Herstellungsprozess ist auf der Website ausgeblendet.",
+    "add": "Abschnitt hinzufügen",
+    "untitled": "Neuer Abschnitt",
+    "hidden": "Ausgeblendet",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "stepTitle": "Überschrift",
+    "stepText": "Text",
+    "image": "Bild (URL)",
+    "uploadImage": "Bild hochladen",
+    "video": "Video (URL)",
+    "videoHint": "Mit Video wird das Bild als Vorschaubild genutzt."
   }
 }

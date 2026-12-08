@@ -511,5 +511,22 @@
       "EMAIL": "Email",
       "WEBSITE": "Website"
     }
+  },
+  "process": {
+    "title": "Manufacturing process",
+    "showOnProductPage": "Show on product page",
+    "hint": "Sections for this product only – text, image and/or video. Each section can be shown or hidden on its own. Appears on the product page only, not on the homepage.",
+    "allHidden": "The whole manufacturing process is hidden on the website.",
+    "add": "Add section",
+    "untitled": "New section",
+    "hidden": "Hidden",
+    "up": "Move up",
+    "down": "Move down",
+    "stepTitle": "Heading",
+    "stepText": "Text",
+    "image": "Image (URL)",
+    "uploadImage": "Upload image",
+    "video": "Video (URL)",
+    "videoHint": "With a video, the image is used as its poster."
   }
 }

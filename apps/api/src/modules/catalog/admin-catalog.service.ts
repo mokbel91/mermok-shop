@@ -14,6 +14,7 @@ const adminInclude = {
   variants: { orderBy: { sort: 'asc' }, include: { translations: true } },
   images: { orderBy: { sort: 'asc' }, include: { media: { include: { translations: true } } } },
   category: { include: { translations: true } },
+  processSteps: { orderBy: { sort: 'asc' }, include: { translations: true } },
 } satisfies Prisma.ProductInclude;
 
 type AdminProduct = Prisma.ProductGetPayload<{ include: typeof adminInclude }>;
@@ -44,6 +45,14 @@ export class AdminCatalogService {
         priceDeltaCents: v.priceDeltaCents,
         stock: v.stock,
         labels: Object.fromEntries(v.translations.map((t) => [t.locale, t.label])),
+      })),
+      processSteps: p.processSteps.map((st) => ({
+        id: st.id,
+        visible: st.visible,
+        imageUrl: st.imageUrl,
+        videoUrl: st.videoUrl,
+        titles: Object.fromEntries(st.translations.map((t) => [t.locale, t.title])),
+        texts: Object.fromEntries(st.translations.map((t) => [t.locale, t.text])),
       })),
       missingLocales: this.missingLocales(p.translations),
     };
@@ -107,6 +116,7 @@ export class AdminCatalogService {
       widthCm: dto.widthCm ?? null,
       depthCm: dto.depthCm ?? null,
       videoUrl: dto.videoUrl || null,
+      ...(dto.showProcess !== undefined ? { showProcess: dto.showProcess } : {}),
       categoryId: dto.categoryId || null,
     };
   }
@@ -149,6 +159,27 @@ export class AdminCatalogService {
               where: { variantId_locale: { variantId: variant.id, locale } },
               update: { label },
               create: { variantId: variant.id, locale, label },
+            });
+          }
+        }
+      }
+
+      if (dto.processSteps) {
+        // sections not sent anymore were removed in the form
+        const keep = dto.processSteps.filter((st) => st.id).map((st) => st.id as string);
+        await tx.productProcessStep.deleteMany({ where: { productId: product.id, id: { notIn: keep } } });
+        for (const [sort, st] of dto.processSteps.entries()) {
+          const stData = { sort, visible: st.visible ?? true, imageUrl: st.imageUrl || null, videoUrl: st.videoUrl || null };
+          const step = st.id
+            ? await tx.productProcessStep.update({ where: { id: st.id, productId: product.id }, data: stData })
+            : await tx.productProcessStep.create({ data: { ...stData, productId: product.id } });
+          for (const locale of LOCALES) {
+            const title = st.titles?.[locale]?.trim() ?? '';
+            const text = st.texts?.[locale]?.trim() ?? '';
+            await tx.productProcessStepTranslation.upsert({
+              where: { stepId_locale: { stepId: step.id, locale } },
+              update: { title, text },
+              create: { stepId: step.id, locale, title, text },
             });
           }
         }

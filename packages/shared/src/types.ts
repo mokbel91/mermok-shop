@@ -52,6 +52,14 @@ export interface ProductListItemDto {
   images: MediaDto[];
 }
 
+export interface ProcessStepDto {
+  id: string;
+  title: string;
+  text: string;
+  imageUrl?: string | null;
+  videoUrl?: string | null;
+}
+
 export interface ProductDetailDto extends ProductListItemDto {
   description: string;
   care?: string | null;
@@ -65,6 +73,8 @@ export interface ProductDetailDto extends ProductListItemDto {
   manufacturing?: string | null;
   foodSafe: boolean;
   videoUrl?: string | null;
+  /** Product-specific manufacturing process; empty when hidden (showProcess off / all sections hidden). */
+  processSteps: ProcessStepDto[];
   variants: VariantDto[];
   availableLocales: Locale[];
   related: ProductListItemDto[];

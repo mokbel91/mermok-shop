@@ -108,6 +108,8 @@ model Product {
   widthCm        Float?
   depthCm        Float?
   videoUrl       String?
+  showProcess    Boolean              @default(true) // master switch for the manufacturing process on the product page
+  processSteps   ProductProcessStep[]
   categoryId     String?
   category       Category?            @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   translations   ProductTranslation[]
@@ -190,6 +192,32 @@ model MediaTranslation {
   alt     String
 
   @@unique([mediaId, locale])
+}
+
+/// One manufacturing-process section of a product (text + optional image / video), shown on its product page.
+model ProductProcessStep {
+  id           String                          @id @default(cuid())
+  productId    String
+  product      Product                         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sort         Int                             @default(0)
+  visible      Boolean                         @default(true)
+  imageUrl     String?
+  videoUrl     String?
+  translations ProductProcessStepTranslation[]
+  createdAt    DateTime                        @default(now())
+
+  @@index([productId, sort])
+}
+
+model ProductProcessStepTranslation {
+  id     String             @id @default(cuid())
+  stepId String
+  step   ProductProcessStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  locale String
+  title  String             @default("")
+  text   String             @default("")
+
+  @@unique([stepId, locale])
 }
 
 model ProductImage {

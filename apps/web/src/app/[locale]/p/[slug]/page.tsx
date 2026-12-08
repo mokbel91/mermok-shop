@@ -14,10 +14,10 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ProductBadge } from '@/components/ui/ProductBadge';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { ProcessStrip } from '@/components/sections/ProcessStrip';
 import { ProductCarousel } from '@/components/sections/ProductCarousel';
 import { VideoBanner } from '@/components/sections/VideoBanner';
 import { ProductGallery } from '@/components/catalog/ProductGallery';
+import { ProductProcess } from '@/components/catalog/ProductProcess';
 import { ProductPurchase } from '@/components/catalog/ProductPurchase';
 import styles from '@/components/catalog/catalog.module.css';
 
@@ -194,9 +194,11 @@ export default async function ProductPage({ params }: Props) {
       <section className="sec" style={{ paddingTop: 24 }}>
         <div className="wrap">
           <VideoBanner videoUrl={p.videoUrl} height={380} headingLevel="h3" />
-          <div style={{ marginTop: 64 }}>
-            <ProcessStrip locale={locale} eyebrow={t('making.eyebrow')} title={t('making.title')} />
-          </div>
+          {p.processSteps?.length > 0 && (
+            <div style={{ marginTop: 64 }}>
+              <ProductProcess steps={p.processSteps} eyebrow={t('making.eyebrow')} title={t('making.title')} />
+            </div>
+          )}
         </div>
       </section>
 

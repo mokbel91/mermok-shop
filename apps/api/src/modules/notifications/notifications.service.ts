@@ -15,6 +15,7 @@ interface EmailJob {
   replyTo?: string;
   from?: string;
   messageId?: string;
+  inReplyTo?: string;
 }
 
 const QUEUE = 'email';
@@ -132,7 +133,7 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     to: string,
     locale: Locale,
     data: Record<string, unknown>,
-    options?: { replyTo?: string; immediate?: boolean; messageId?: string },
+    options?: { replyTo?: string; immediate?: boolean; messageId?: string; inReplyTo?: string },
   ) {
     const isShop = SHOP_TEMPLATES.has(template);
     if (!isShop && this.isOwnAddress(to)) {
@@ -154,6 +155,7 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
       replyTo: isShop ? (options?.replyTo ?? customerEmail) : (options?.replyTo ?? this.shopInbox),
       from: isShop ? this.notifyFrom : undefined,
       messageId: options?.messageId,
+      inReplyTo: options?.inReplyTo,
     };
 
     try {
@@ -189,6 +191,8 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
         from: job.from ?? this.config.get('MAIL_FROM', { infer: true }),
         replyTo: job.replyTo ?? this.shopInbox,
         messageId: job.messageId,
+        inReplyTo: job.inReplyTo,
+        references: job.inReplyTo,
         to: job.to,
         subject,
         html,

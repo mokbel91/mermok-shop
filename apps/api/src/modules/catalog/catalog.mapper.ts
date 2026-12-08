@@ -20,6 +20,8 @@ export const productListInclude = {
 export const productDetailInclude = {
   ...productListInclude,
   variants: { orderBy: { sort: 'asc' }, include: { translations: true } },
+  // hidden sections never leave the API
+  processSteps: { where: { visible: true }, orderBy: { sort: 'asc' }, include: { translations: true } },
 } satisfies Prisma.ProductInclude;
 
 export type ProductList = Prisma.ProductGetPayload<{ include: typeof productListInclude }>;
@@ -99,6 +101,21 @@ export class CatalogMapper {
       depthCm: p.depthCm,
       foodSafe: p.foodSafe,
       videoUrl: p.videoUrl,
+      processSteps: p.showProcess
+        ? p.processSteps
+            .map((st) => {
+              const own = st.translations.find((t) => t.locale === locale);
+              const de = st.translations.find((t) => t.locale === 'de');
+              return {
+                id: st.id,
+                title: own?.title || de?.title || '',
+                text: own?.text || de?.text || '',
+                imageUrl: st.imageUrl,
+                videoUrl: st.videoUrl,
+              };
+            })
+            .filter((st) => st.title || st.text || st.imageUrl || st.videoUrl)
+        : [],
       variants,
       availableLocales: availableLocalesOf(p.translations),
       related: related.map((r) => this.listItem(r, locale)),

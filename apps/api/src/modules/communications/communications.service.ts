@@ -257,13 +257,19 @@ export class CommunicationsService {
     const subject = dto.subject?.trim() || undefined;
     if (dto.direction === 'OUT') {
       externalId = this.notifications.newMessageId();
+      // answer the customer's last mail in this thread → one conversation in their mail app
+      const lastIn = await this.prisma.orderMessage.findFirst({
+        where: { email, inquiryId: inquiry?.id ?? null, orderId: null, direction: 'IN', externalId: { not: null } },
+        orderBy: { createdAt: 'desc' },
+        select: { externalId: true },
+      });
       try {
         await this.notifications.send(
           'customerMessage',
           email,
           locale,
           { customerName: firstName, message: body, subject },
-          { immediate: true, messageId: externalId },
+          { immediate: true, messageId: externalId, inReplyTo: lastIn?.externalId ?? undefined },
         );
       } catch (e) {
         throw new BadGatewayException(`Email could not be sent: ${(e as Error).message}`);

@@ -86,6 +86,11 @@ export default function CommunicationShow() {
 
   useEffect(() => {
     void load();
+    // replies imported from the mailbox show up without a manual refresh
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') void load();
+    }, 60_000);
+    return () => clearInterval(timer);
   }, [load]);
 
   const changeStatus = async (orderId: string, status: string) => {

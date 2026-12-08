@@ -157,6 +157,7 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
     } finally {
       await client.logout().catch(() => undefined);
     }
+    await this.rethreadGeneral();
     this.logger.log(`Mail import: ${imported} new of ${scanned} scanned`);
     return { imported, scanned };
   }
@@ -178,6 +179,81 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
       else this.logger.warn(`IMAP folder "${w}" not found`);
     }
     return [...result];
+  }
+
+  /** Replies imported before threading existed ("Re: …" in general messages) move to the thread they answer. */
+  private async rethreadGeneral() {
+    const loose = await this.prisma.orderMessage.findMany({
+      where: { source: 'EMAIL', direction: 'IN', orderId: null, inquiryId: null },
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+      select: { id: true, email: true, subject: true, createdAt: true },
+    });
+    for (const m of loose) {
+      if (!m.subject || !/^\s*(re|aw|antw|sv|رد)\s*:/i.test(m.subject)) continue;
+      const lastOut = await this.prisma.orderMessage.findFirst({
+        where: {
+          email: m.email,
+          direction: 'OUT',
+          createdAt: { lte: m.createdAt, gte: new Date(m.createdAt.getTime() - 60 * 24 * 3600 * 1000) },
+          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }],
+        },
+        orderBy: { createdAt: 'desc' },
+        select: { orderId: true, inquiryId: true },
+      });
+      if (lastOut) await this.prisma.orderMessage.update({ where: { id: m.id }, data: lastOut });
+    }
+  }
+
+  /**
+   * Which conversation a mail belongs to, so a reply shows up under the message it answers:
+   * 1. In-Reply-To / References header → the thread of the message we sent (we store our Message-IDs)
+   * 2. order number (MRK-…) in subject or body, if that order belongs to this customer
+   * 3. the thread of our most recent message to this customer (last 60 days)
+   * otherwise: general messages.
+   */
+  private async findThread(
+    customerEmail: string,
+    subject: string | null,
+    body: string,
+    inReplyTo?: string,
+    references?: string | string[],
+  ): Promise<{ orderId: string | null; inquiryId: string | null }> {
+    const refs = [inReplyTo, ...(Array.isArray(references) ? references : references ? references.split(/\s+/) : [])]
+      .map((r) => r?.trim())
+      .filter((r): r is string => !!r);
+    if (refs.length > 0) {
+      const parent = await this.prisma.orderMessage.findFirst({
+        where: { externalId: { in: refs }, email: customerEmail },
+        orderBy: { createdAt: 'desc' },
+        select: { orderId: true, inquiryId: true },
+      });
+      if (parent && (parent.orderId || parent.inquiryId)) return parent;
+    }
+
+    const number = (subject && ORDER_NO.exec(subject)?.[0]) || ORDER_NO.exec(body)?.[0];
+    if (number) {
+      const order = await this.prisma.orderRequest.findFirst({
+        where: { number: number.toUpperCase(), email: customerEmail },
+        select: { id: true },
+      });
+      if (order) return { orderId: order.id, inquiryId: null };
+    }
+
+    if (subject && /^\s*(re|aw|antw|sv|رد)\s*:/i.test(subject)) {
+      const lastOut = await this.prisma.orderMessage.findFirst({
+        where: {
+          email: customerEmail,
+          direction: 'OUT',
+          createdAt: { gte: new Date(Date.now() - 60 * 24 * 3600 * 1000) },
+          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }],
+        },
+        orderBy: { createdAt: 'desc' },
+        select: { orderId: true, inquiryId: true },
+      });
+      if (lastOut) return lastOut;
+    }
+    return { orderId: null, inquiryId: null };
   }
 
   private async store(source: Buffer, messageId: string): Promise<boolean> {
@@ -208,21 +284,16 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
     const body = (stripQuoted(text) || text).slice(0, MAX_BODY).trim();
     if (!body) return false;
 
-    // order reference in subject or body → that order's thread (only if it belongs to this customer)
-    const number = (subject && ORDER_NO.exec(subject)?.[0]) || ORDER_NO.exec(body)?.[0];
-    const linked = number
-      ? await this.prisma.orderRequest.findFirst({
-          where: { number: number.toUpperCase(), email: customerEmail },
-          select: { id: true },
-        })
-      : null;
+    const thread = await this.findThread(customerEmail, subject, body, mail.inReplyTo, mail.references);
+    const direction = outgoing ? 'OUT' : 'IN';
 
     try {
       await this.prisma.orderMessage.create({
         data: {
           email: customerEmail,
-          orderId: linked?.id,
-          direction: outgoing ? 'OUT' : 'IN',
+          orderId: thread.orderId,
+          inquiryId: thread.inquiryId,
+          direction,
           subject,
           body,
           source: 'EMAIL',
@@ -230,6 +301,10 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
           createdAt: mail.date ?? new Date(),
         },
       });
+      // the customer answered: the inquiry needs attention again
+      if (thread.inquiryId && direction === 'IN') {
+        await this.prisma.inquiry.updateMany({ where: { id: thread.inquiryId, status: { not: 'OPEN' } }, data: { status: 'OPEN' } });
+      }
       return true;
     } catch {
       return false; // unique externalId: imported concurrently

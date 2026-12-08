@@ -7,7 +7,6 @@ import { Link } from '@/i18n/navigation';
 import { getCategories, getProducts, getSettings } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
 import { ContactForm } from '@/components/sections/ContactForm';
-import { ProcessStrip } from '@/components/sections/ProcessStrip';
 import { ProductCarousel } from '@/components/sections/ProductCarousel';
 import { TrustBar } from '@/components/sections/TrustBar';
 import { VideoBanner } from '@/components/sections/VideoBanner';
@@ -131,13 +130,10 @@ export default async function HomePage({ params }: Props) {
         </section>
       )}
 
-      {/* ───── Craft film + process (FR-09) ───── */}
+      {/* ───── Craft film (FR-09) – the manufacturing process lives on each product page ───── */}
       <section className="sec">
         <div className="wrap">
           <VideoBanner />
-          <div style={{ marginTop: 72 }}>
-            <ProcessStrip locale={locale} />
-          </div>
         </div>
       </section>
 

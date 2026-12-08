@@ -9,6 +9,7 @@ import { toCents, toEur } from '@/lib/format';
 import { uploadSiteFile } from '@/lib/siteUpload';
 import type { ApiHttpError } from '@/providers/http';
 import { ImageManager, type AdminMedia } from './ImageManager';
+import { ProcessStepsEditor, type ProcessStepForm } from './ProcessStepsEditor';
 import { SeoPreview } from './SeoPreview';
 
 const LOCALES = ['de', 'en', 'ar'] as const;
@@ -34,6 +35,8 @@ interface ProductRecord {
   widthCm: number | null;
   depthCm: number | null;
   videoUrl: string | null;
+  showProcess?: boolean;
+  processSteps?: ProcessStepForm[];
   categoryId: string | null;
   translations: Array<Record<string, unknown> & { locale: L }>;
   variants: Array<{ id: string; sku: string; option: string; priceDeltaCents: number; stock: number; labels: Record<string, string> }>;
@@ -59,6 +62,8 @@ function toForm(r: ProductRecord) {
     widthCm: r.widthCm,
     depthCm: r.depthCm,
     videoUrl: r.videoUrl,
+    showProcess: r.showProcess ?? true,
+    processSteps: (r.processSteps ?? []) as ProcessStepForm[],
     categoryId: r.categoryId ?? undefined,
     tr: Object.fromEntries(r.translations.map((t) => [t.locale, Object.fromEntries(TR_FIELDS.map((f) => [f, t[f] ?? undefined]))])),
     variants: r.variants.map((v) => ({ id: v.id, sku: v.sku, option: v.option, priceDeltaEur: toEur(v.priceDeltaCents), stock: v.stock, labels: v.labels })),
@@ -86,6 +91,15 @@ function fromForm(v: FormValues, images: AdminMedia[]) {
     widthCm: v.widthCm ?? null,
     depthCm: v.depthCm ?? null,
     videoUrl: v.videoUrl || null,
+    showProcess: v.showProcess !== false,
+    processSteps: (v.processSteps ?? []).map((st) => ({
+      id: st.id,
+      visible: st.visible !== false,
+      imageUrl: st.imageUrl || null,
+      videoUrl: st.videoUrl || null,
+      titles: st.titles ?? {},
+      texts: st.texts ?? {},
+    })),
     categoryId: v.categoryId ?? null,
     translations: LOCALES.filter((l) => tr[l]?.name).map((l) => {
       const out: Record<string, unknown> = { locale: l };
@@ -190,7 +204,7 @@ export function ProductForm({ id }: { id?: string }) {
 
   const Wrapper = id ? Edit : Create;
   const body = (
-    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, isUnique: false, foodSafe: false, variants: [] }}>
+    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, isUnique: false, foodSafe: false, variants: [], showProcess: true, processSteps: [] }}>
       {missing.length > 0 && (
         <Alert type="warning" showIcon style={{ marginBottom: 16 }} message={t('products.missingLocales', { locales: missing.join(', ').toUpperCase() })} />
       )}
@@ -274,6 +288,7 @@ export function ProductForm({ id }: { id?: string }) {
           <Card title={t('fields.images')} style={{ marginBottom: 24 }}>
             <ImageManager value={images} onChange={setImages} />
           </Card>
+          <ProcessStepsEditor />
         </Col>
         <Col xs={24} xl={8}>
           <Card title={t('products.general')} style={{ marginBottom: 24 }}>

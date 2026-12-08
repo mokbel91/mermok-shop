@@ -2783,6 +2783,43 @@
           "labels"
         ]
       },
+      "ProcessStepInputDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "imageUrl": {
+            "type": "object"
+          },
+          "videoUrl": {
+            "type": "object"
+          },
+          "titles": {
+            "type": "object",
+            "example": {
+              "de": "Hämmern",
+              "en": "Hammering",
+              "ar": "الطرق"
+            }
+          },
+          "texts": {
+            "type": "object",
+            "example": {
+              "de": "…",
+              "en": "…",
+              "ar": "…"
+            }
+          }
+        },
+        "required": [
+          "titles",
+          "texts"
+        ]
+      },
       "ProductInputDto": {
         "type": "object",
         "properties": {
@@ -2849,6 +2886,10 @@
           "videoUrl": {
             "type": "object"
           },
+          "showProcess": {
+            "type": "boolean",
+            "description": "Show the manufacturing process on the product page"
+          },
           "categoryId": {
             "type": "object"
           },
@@ -2862,6 +2903,13 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/VariantInputDto"
+            }
+          },
+          "processSteps": {
+            "description": "Manufacturing process sections in display order",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProcessStepInputDto"
             }
           },
           "imageIds": {

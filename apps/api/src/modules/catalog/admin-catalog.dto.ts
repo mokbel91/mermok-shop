@@ -41,6 +41,15 @@ export class VariantInputDto {
   @ApiProperty({ example: { de: 'Natur', en: 'Natural', ar: 'طبيعي' } }) @IsObject() labels: Record<string, string>;
 }
 
+export class ProcessStepInputDto {
+  @ApiPropertyOptional() @IsOptional() @IsString() id?: string;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() visible?: boolean;
+  @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(500) imageUrl?: string | null;
+  @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(500) videoUrl?: string | null;
+  @ApiProperty({ example: { de: 'Hämmern', en: 'Hammering', ar: 'الطرق' } }) @IsObject() titles: Record<string, string>;
+  @ApiProperty({ example: { de: '…', en: '…', ar: '…' } }) @IsObject() texts: Record<string, string>;
+}
+
 export class ProductInputDto {
   @ApiProperty() @IsString() @MinLength(2) sku: string;
   @ApiProperty() @IsInt() @Min(0) priceCents: number;
@@ -67,6 +76,7 @@ export class ProductInputDto {
   @ApiPropertyOptional() @IsOptional() @IsNumber() widthCm?: number | null;
   @ApiPropertyOptional() @IsOptional() @IsNumber() depthCm?: number | null;
   @ApiPropertyOptional() @IsOptional() @IsString() videoUrl?: string | null;
+  @ApiPropertyOptional({ description: 'Show the manufacturing process on the product page' }) @IsOptional() @IsBoolean() showProcess?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsString() categoryId?: string | null;
 
   @ApiProperty({ type: [ProductTranslationDto] })
@@ -81,6 +91,13 @@ export class ProductInputDto {
   @ValidateNested({ each: true })
   @Type(() => VariantInputDto)
   variants?: VariantInputDto[];
+
+  @ApiPropertyOptional({ type: [ProcessStepInputDto], description: 'Manufacturing process sections in display order' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ProcessStepInputDto)
+  processSteps?: ProcessStepInputDto[];
 
   @ApiPropertyOptional({ type: [String], description: 'Media ids in display order' })
   @IsOptional()
