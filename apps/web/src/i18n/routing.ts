@@ -36,6 +36,7 @@ export const routing = defineRouting({
     '/contact': { de: '/kontakt', en: '/contact', ar: '/contact' },
     '/faq': '/faq',
     '/withdrawal': { de: '/widerruf', en: '/withdrawal', ar: '/withdrawal' },
+    '/order-status': { de: '/bestellstatus', en: '/order-status', ar: '/order-status' },
     '/newsletter': '/newsletter',
     // CMS pages (legal texts etc.) by their per-locale slug, e.g. /de/impressum, /en/imprint
     '/[page]': '/[page]',

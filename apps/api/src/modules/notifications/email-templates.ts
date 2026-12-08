@@ -12,6 +12,7 @@ export type TemplateName =
   | 'orderCompleted'
   | 'orderCancelled'
   | 'orderMessage'
+  | 'orderStatus'
   | 'withdrawalReceipt'
   | 'withdrawalNewShop'
   | 'inquiryReceived'
@@ -183,6 +184,14 @@ export function renderEmail(
         (data.customerName ? p(esc(t('email.orderMessage.greeting', { name: data.customerName }))) : '') +
         p(esc(data.message).replace(/\n/g, '<br>')) +
         p(esc(t('email.orderMessage.reply')));
+      break;
+    case 'orderStatus':
+      subject = t('email.orderStatus.subject', { number: String(data.number) });
+      body =
+        p(esc(t('email.orderStatus.intro', { number: String(data.number) }))) +
+        p(`<strong>${esc(t(`email.orderStatus.labels.${String(data.status)}`))}</strong>`) +
+        (data.trackingNo ? p(esc(t('email.orderStatus.tracking', { trackingNo: String(data.trackingNo) }))) : '') +
+        p(esc(t('email.orderStatus.reply')));
       break;
     case 'withdrawalReceipt':
       subject = t('email.withdrawalReceipt.subject', { number: data.orderNumber });

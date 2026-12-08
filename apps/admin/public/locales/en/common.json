@@ -474,6 +474,17 @@
     "visible": "Show on website",
     "hidden": "Hidden",
     "shown": "Visible again",
-    "hiddenDone": "Hidden – the text stays saved here"
+    "hiddenDone": "Hidden – the text stays saved here",
+    "uploadVideo": "Upload video file",
+    "videoUploaded": "Video uploaded – now save the page",
+    "videoHint": "Paste a link or upload a video file directly (MP4, WebM, MOV; max 300 MB)."
+  },
+  "wdMsg": {
+    "button": "Write to customer",
+    "title": "Message to",
+    "send": "Send email",
+    "template": "Insert return instructions",
+    "hint": "The email goes out from the shop address; replies arrive in your mailbox. Replace the [return address] and check the text.",
+    "sent": "Email sent"
   }
 }

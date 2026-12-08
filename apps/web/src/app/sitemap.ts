@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/contact', 0.5],
     ['/faq', 0.5],
     ['/withdrawal', 0.3],
+    ['/order-status', 0.3],
   ];
   const out: MetadataRoute.Sitemap = statics.flatMap(([p, prio]) => entry(p, null, undefined, prio));
   try {

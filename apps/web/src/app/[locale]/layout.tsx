@@ -48,7 +48,7 @@ const FALLBACK_SETTINGS: SiteSettingsDto = {
   shippingExpressCents: 1290,
   giftWrapCents: 490,
   vatRate: 0.19,
-  contactEmail: 'hello@mermok.de',
+  contactEmail: 'vertrieb@mermok.de',
   contactPhone: '',
   workshopAddress: 'Cairo, Egypt',
   announcement: '',

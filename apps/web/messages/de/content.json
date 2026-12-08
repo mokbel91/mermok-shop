@@ -204,8 +204,30 @@
   },
   "error": {
     "title": "Hier ist etwas schiefgelaufen",
-    "text": "Bitte versuchen Sie es in einem Moment erneut. Wenn das Problem bleibt, schreiben Sie uns an hello@mermok.de.",
+    "text": "Bitte versuchen Sie es in einem Moment erneut. Wenn das Problem bleibt, schreiben Sie uns an vertrieb@mermok.de.",
     "retry": "Erneut versuchen",
     "home": "Zur Startseite"
+  },
+  "orderStatus": {
+    "metaTitle": "Bestellstatus",
+    "metaDescription": "Status Ihrer Bestellung abfragen.",
+    "title": "Bestellstatus",
+    "lead": "Geben Sie Ihre Bestellnummer und die E-Mail-Adresse Ihrer Bestellung ein. Den Status sehen Sie hier und wir senden ihn Ihnen zusätzlich per E-Mail.",
+    "orderNumber": "Bestellnummer",
+    "email": "E-Mail-Adresse der Bestellung",
+    "submit": "Status abfragen",
+    "notFound": "Zu dieser Kombination haben wir keine Bestellung gefunden. Bitte prüfen Sie die Angaben.",
+    "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später erneut.",
+    "tracking": "Sendungsnummer: {trackingNo}",
+    "sent": "Wir haben den Status auch an Ihre E-Mail-Adresse gesendet.",
+    "status": {
+      "NEW": "Eingegangen – wir prüfen Ihre Anfrage",
+      "CONFIRMED": "Bestätigt",
+      "AWAITING_PAYMENT": "Bestätigt – wir warten auf Ihre Zahlung (Bestellnummer als Verwendungszweck)",
+      "PAID": "Bezahlt – vielen Dank",
+      "SHIPPED": "Versendet",
+      "COMPLETED": "Abgeschlossen",
+      "CANCELLED": "Storniert"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
+import { BadGatewayException, Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { IsIn, IsString, MaxLength, MinLength } from 'class-validator';
 import { toLocale } from '@mermok/shared';
@@ -41,18 +41,25 @@ export class OrderMessagesController {
     });
     if (!order) throw new NotFoundException();
     const body = dto.body.trim();
+    if (dto.direction === 'OUT') {
+      const firstName = (order.shippingAddress as { firstName?: string } | null)?.firstName;
+      try {
+        await this.notifications.send(
+          'orderMessage',
+          order.email,
+          toLocale(order.locale),
+          { number: order.number, customerName: firstName, message: body },
+          { replyTo: this.notifications.shopInbox, immediate: true },
+        );
+      } catch (e) {
+        // nothing is stored: the staff member sees the real reason and can try again
+        throw new BadGatewayException(`Email could not be sent: ${(e as Error).message}`);
+      }
+    }
     const msg = await this.prisma.orderMessage.create({
       data: { orderId: id, direction: dto.direction, body, userId: user.id },
       select: { id: true, direction: true, body: true, createdAt: true, user: { select: { name: true } } },
     });
-    if (dto.direction === 'OUT') {
-      const firstName = (order.shippingAddress as { firstName?: string } | null)?.firstName;
-      await this.notifications.send('orderMessage', order.email, toLocale(order.locale), {
-        number: order.number,
-        customerName: firstName,
-        message: body,
-      }, { replyTo: this.notifications.shopInbox });
-    }
     return msg;
   }
 }

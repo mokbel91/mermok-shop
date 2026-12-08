@@ -23,6 +23,10 @@ export function VideoBanner({
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const H = headingLevel;
+  // the site owner can upload a video file instead of a picture for this banner (admin: Texts & images)
+  const banner = images('video');
+  const bannerIsVideo = /\.(mp4|webm|mov)(\?|$)/i.test(banner);
+  const filmUrl = videoUrl || (bannerIsVideo ? banner : null);
 
   useEffect(() => {
     if (open) dialog.current?.showModal();
@@ -32,13 +36,17 @@ export function VideoBanner({
   return (
     <>
       <div className="vb" style={height ? { height } : undefined}>
-        <Image
-          src={images('video')}
-          alt={t('imageAlt')}
-          fill
-          sizes="(max-width: 1240px) 100vw, 1240px"
-          style={{ objectFit: 'cover', objectPosition: '70% 40%' }}
-        />
+        {bannerIsVideo ? (
+          <video src={banner} autoPlay muted loop playsInline aria-label={t('imageAlt')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 40%' }} />
+        ) : (
+          <Image
+            src={banner}
+            alt={t('imageAlt')}
+            fill
+            sizes="(max-width: 1240px) 100vw, 1240px"
+            style={{ objectFit: 'cover', objectPosition: '70% 40%' }}
+          />
+        )}
         <div className="vb-shade" />
         <div className="vb-t">
           <p className="eyebrow" style={{ color: 'var(--color-copper-300)' }}>
@@ -63,8 +71,8 @@ export function VideoBanner({
         style={{ border: 0, padding: 0, borderRadius: 24, background: 'var(--color-ink-900)', width: 'min(960px, 92vw)' }}
       >
         <div style={{ position: 'relative', aspectRatio: '16 / 9', display: 'grid', placeItems: 'center' }}>
-          {open && videoUrl ? (
-            <video src={videoUrl} controls autoPlay style={{ width: '100%', height: '100%' }} />
+          {open && filmUrl ? (
+            <video src={filmUrl} controls autoPlay playsInline style={{ width: '100%', height: '100%' }} />
           ) : (
             <p style={{ color: 'var(--color-cream-50)' }}>{t('unavailable')}</p>
           )}

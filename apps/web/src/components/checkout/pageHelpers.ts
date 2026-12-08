@@ -7,7 +7,7 @@ const FALLBACK: Pick<SiteSettingsDto, 'vatRate' | 'giftWrapCents' | 'shippingSta
   giftWrapCents: 490,
   shippingStandardCents: 490,
   freeShippingThresholdCents: 10000,
-  contactEmail: 'hello@mermok.de',
+  contactEmail: 'vertrieb@mermok.de',
 };
 
 /** Shop settings for cart/checkout pages, with safe defaults if the API is unreachable. */

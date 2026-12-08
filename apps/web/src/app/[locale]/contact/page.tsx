@@ -47,7 +47,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
     ? (String(sp.topic).toUpperCase() as InquiryTopic)
     : 'GENERAL';
   const product = sp.product ? products.items.find((p) => p.id === sp.product || Object.values(p.slugs).includes(sp.product as string)) : undefined;
-  const email = settings?.contactEmail ?? 'hello@mermok.de';
+  const email = settings?.contactEmail ?? 'vertrieb@mermok.de';
 
   const cards = [
     { icon: Mail, title: t('email'), value: <a href={`mailto:${email}`}>{email}</a>, note: t('emailNote') },

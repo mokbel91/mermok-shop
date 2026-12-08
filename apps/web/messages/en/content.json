@@ -204,8 +204,30 @@
   },
   "error": {
     "title": "Something went wrong here",
-    "text": "Please try again in a moment. If the problem persists, write to us at hello@mermok.de.",
+    "text": "Please try again in a moment. If the problem persists, write to us at vertrieb@mermok.de.",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "orderStatus": {
+    "metaTitle": "Order status",
+    "metaDescription": "Check the status of your order.",
+    "title": "Order status",
+    "lead": "Enter your order number and the email address of your order. You will see the status here and we also send it to you by email.",
+    "orderNumber": "Order number",
+    "email": "Email address of the order",
+    "submit": "Check status",
+    "notFound": "We could not find an order for this combination. Please check your details.",
+    "error": "Sorry, that did not work. Please try again later.",
+    "tracking": "Tracking number: {trackingNo}",
+    "sent": "We have also sent the status to your email address.",
+    "status": {
+      "NEW": "Received – we are reviewing your request",
+      "CONFIRMED": "Confirmed",
+      "AWAITING_PAYMENT": "Confirmed – waiting for your payment (order number as payment reference)",
+      "PAID": "Paid – thank you",
+      "SHIPPED": "Shipped",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    }
   }
 }

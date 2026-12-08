@@ -177,8 +177,8 @@ export default async function HomePage({ params }: Props) {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 15 }}>
                 <li style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                   <Mail size={20} strokeWidth={1.5} aria-hidden />
-                  <a href={`mailto:${settings?.contactEmail ?? 'hello@mermok.de'}`} style={{ color: 'inherit' }}>
-                    {settings?.contactEmail ?? 'hello@mermok.de'}
+                  <a href={`mailto:${settings?.contactEmail ?? 'vertrieb@mermok.de'}`} style={{ color: 'inherit' }}>
+                    {settings?.contactEmail ?? 'vertrieb@mermok.de'}
                   </a>
                 </li>
                 {settings?.contactPhone && (

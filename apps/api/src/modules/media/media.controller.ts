@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -12,12 +13,24 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiConsumes, ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
+import { randomUUID } from 'node:crypto';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { diskStorage } from 'multer';
+import { StorageService } from './storage.service';
 import type { Response } from 'express';
 import { Staff } from '../../common/decorators/auth.decorators';
 import { parseListQuery, sendList } from '../../common/list-query';
 import { PrismaService } from '../../prisma/prisma.service';
 import { MediaService } from './media.service';
+
+const SITE_FILE_TYPES: Record<string, string> = {
+  'video/mp4': '.mp4',
+  'video/webm': '.webm',
+  'video/quicktime': '.mov',
+  'image/gif': '.gif',
+};
 
 @ApiTags('admin/media')
 @Controller('admin/media')
@@ -26,7 +39,34 @@ export class MediaController {
   constructor(
     private readonly media: MediaService,
     private readonly prisma: PrismaService,
+    private readonly storage: StorageService,
   ) {}
+
+  /**
+   * Videos and animated GIFs for the site (workshop film, product films): written straight to disk,
+   * not through the image pipeline. Only with local storage; max 300 MB.
+   */
+  @ApiExcludeEndpoint()
+  @Post('file')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: (_req, _file, cb) => {
+          const dir = join(process.cwd(), 'uploads', 'site');
+          mkdirSync(dir, { recursive: true });
+          cb(null, dir);
+        },
+        filename: (_req, file, cb) => cb(null, `${randomUUID()}${SITE_FILE_TYPES[file.mimetype] ?? ''}`),
+      }),
+      limits: { fileSize: 300 * 1024 * 1024 },
+      fileFilter: (_req, file, cb) => cb(null, file.mimetype in SITE_FILE_TYPES),
+    }),
+  )
+  siteFile(@UploadedFile() file?: Express.Multer.File) {
+    if (!this.storage.isLocal) throw new BadRequestException('Direct video upload needs local storage');
+    if (!file) throw new BadRequestException('Unsupported file. Use MP4, WebM, MOV or GIF (max 300 MB).');
+    return { url: this.storage.publicUrl(`site/${file.filename}`), mime: file.mimetype, size: file.size };
+  }
 
   @Get()
   async list(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {

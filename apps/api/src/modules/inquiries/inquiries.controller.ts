@@ -1,15 +1,20 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { BadGatewayException, BadRequestException, Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
+import { ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
+import { IsString, MaxLength, MinLength } from 'class-validator';
 import { Throttle } from '@nestjs/throttler';
 import type { InquiryStatus, InquiryTopic, Prisma } from '@prisma/client';
 import type { Response } from 'express';
 import { toLocale } from '@mermok/shared';
-import { Staff } from '../../common/decorators/auth.decorators';
+import { CurrentStaff, Staff, type StaffPrincipal } from '../../common/decorators/auth.decorators';
 import { parseListQuery, sendList } from '../../common/list-query';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { InquiryDto, NewsletterDto, WithdrawalDto } from './inquiries.dto';
 import { NewsletterService } from './newsletter.service';
+
+class WithdrawalMessageDto {
+  @IsString() @MinLength(1) @MaxLength(5000) message: string;
+}
 
 @ApiTags('inquiries')
 @Controller()
@@ -95,7 +100,7 @@ export class InquiriesController {
     };
 
     await this.notifications.send('withdrawalReceipt', email, locale, data);
-    await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data);
+    await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data, { replyTo: email });
 
     await this.prisma.withdrawal.update({
       where: { id: w.id },
@@ -133,7 +138,31 @@ export class InquiriesController {
 @Controller('admin')
 @Staff('ORDER_DESK')
 export class AdminInquiriesController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+  ) {}
+
+  /** Write to the customer who withdrew (return instructions, questions). Reply-To is the shop mailbox. */
+  @ApiExcludeEndpoint()
+  @Post('withdrawals/:id/message')
+  async messageWithdrawal(@Param('id') id: string, @Body() dto: WithdrawalMessageDto, @CurrentStaff() user: StaffPrincipal) {
+    const w = await this.prisma.withdrawal.findUniqueOrThrow({ where: { id } });
+    const message = dto.message.trim();
+    try {
+      await this.notifications.send(
+        'orderMessage',
+        w.email,
+        toLocale(w.locale),
+        { number: w.orderNumber, customerName: w.name.trim().split(/\s+/)[0], message },
+        { replyTo: this.notifications.shopInbox, immediate: true },
+      );
+    } catch (e) {
+      throw new BadGatewayException(`Email could not be sent: ${(e as Error).message}`);
+    }
+    if (w.orderId) await this.prisma.orderMessage.create({ data: { orderId: w.orderId, direction: 'OUT', body: message, userId: user.id } });
+    return { ok: true };
+  }
 
   @Get('inquiries')
   async inquiries(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {

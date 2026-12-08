@@ -2,10 +2,11 @@
 
 import { Create, Edit, useSelect } from '@refinedev/antd';
 import { useCreate, useCustomMutation, useNavigation, useOne, useTranslate, useUpdate } from '@refinedev/core';
-import { Alert, App, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Switch, Tabs, Tag } from 'antd';
+import { Alert, App, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Switch, Tabs, Tag, Upload } from 'antd';
 import { DeleteOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import { toCents, toEur } from '@/lib/format';
+import { uploadSiteFile } from '@/lib/siteUpload';
 import type { ApiHttpError } from '@/providers/http';
 import { ImageManager, type AdminMedia } from './ImageManager';
 import { SeoPreview } from './SeoPreview';
@@ -140,6 +141,19 @@ export function ProductForm({ id }: { id?: string }) {
       update({ resource: 'products', id, values: payload }, { onError, onSuccess: () => setMissing([]) });
     } else {
       create({ resource: 'products', values: payload }, { onError, onSuccess: (res) => edit('products', res.data.id) });
+    }
+  };
+
+  const [videoBusy, setVideoBusy] = useState(false);
+  const uploadVideo = async (file: Blob) => {
+    setVideoBusy(true);
+    try {
+      form.setFieldValue('videoUrl', await uploadSiteFile(file));
+      message.success(t('texts.videoUploaded'));
+    } catch (e) {
+      message.error((e as Error).message);
+    } finally {
+      setVideoBusy(false);
     }
   };
 
@@ -325,9 +339,12 @@ export function ProductForm({ id }: { id?: string }) {
             <Form.Item name="weightG" label={t('fields.weight')}>
               <InputNumber min={0} style={{ width: '100%' }} />
             </Form.Item>
-            <Form.Item name="videoUrl" label={t('fields.videoUrl')}>
+            <Form.Item name="videoUrl" label={t('fields.videoUrl')} extra={t('texts.videoHint')}>
               <Input type="url" />
             </Form.Item>
+            <Upload accept="video/mp4,video/webm,video/quicktime" showUploadList={false} customRequest={({ file }) => void uploadVideo(file as Blob)}>
+              <Button loading={videoBusy}>{t('texts.uploadVideo')}</Button>
+            </Upload>
           </Card>
         </Col>
       </Row>

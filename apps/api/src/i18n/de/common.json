@@ -18,7 +18,7 @@
     "DHL_EXPRESS": "DHL Express"
   },
   "email": {
-    "footer": "Mermok · Orientalische Deko & Handwerk aus Ägypten · hello@mermok.de · Alle Preise inkl. MwSt.",
+    "footer": "Mermok · Orientalische Deko & Handwerk aus Ägypten · vertrieb@mermok.de · Alle Preise inkl. MwSt.",
     "subtotal": "Zwischensumme",
     "shipping": "Versand",
     "giftWrap": "Geschenkverpackung",
@@ -78,6 +78,21 @@
       "subject": "Rückfrage zu Ihrer Bestellung {number}",
       "greeting": "Guten Tag {name},",
       "reply": "Sie können einfach auf diese E-Mail antworten."
+    },
+    "orderStatus": {
+      "subject": "Status Ihrer Bestellung {number}",
+      "intro": "Der aktuelle Status Ihrer Bestellung {number}:",
+      "tracking": "Sendungsnummer: {trackingNo}",
+      "reply": "Bei Fragen antworten Sie einfach auf diese E-Mail.",
+      "labels": {
+        "NEW": "Eingegangen – wir prüfen Ihre Anfrage",
+        "CONFIRMED": "Bestätigt",
+        "AWAITING_PAYMENT": "Bestätigt – wir warten auf Ihre Zahlung (bitte mit der Bestellnummer als Verwendungszweck)",
+        "PAID": "Bezahlt – vielen Dank",
+        "SHIPPED": "Versendet",
+        "COMPLETED": "Abgeschlossen",
+        "CANCELLED": "Storniert"
+      }
     }
   }
 }

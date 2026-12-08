@@ -18,7 +18,7 @@
     "DHL_EXPRESS": "DHL Express"
   },
   "email": {
-    "footer": "Mermok · Oriental décor & handcrafts from Egypt · hello@mermok.de · All prices incl. VAT.",
+    "footer": "Mermok · Oriental décor & handcrafts from Egypt · vertrieb@mermok.de · All prices incl. VAT.",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
     "giftWrap": "Gift wrap",
@@ -78,6 +78,21 @@
       "subject": "A question about your order {number}",
       "greeting": "Hello {name},",
       "reply": "You can simply reply to this email."
+    },
+    "orderStatus": {
+      "subject": "Status of your order {number}",
+      "intro": "The current status of your order {number}:",
+      "tracking": "Tracking number: {trackingNo}",
+      "reply": "If you have questions, simply reply to this email.",
+      "labels": {
+        "NEW": "Received – we are reviewing your request",
+        "CONFIRMED": "Confirmed",
+        "AWAITING_PAYMENT": "Confirmed – waiting for your payment (please use the order number as payment reference)",
+        "PAID": "Paid – thank you",
+        "SHIPPED": "Shipped",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+      }
     }
   }
 }

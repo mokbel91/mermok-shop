@@ -5,6 +5,7 @@ import { SaveOutlined, UndoOutlined, UploadOutlined } from '@ant-design/icons';
 import { App, Button, Card, Empty, Image, Input, Pagination, Select, Skeleton, Space, Switch, Tabs, Tag, Typography, Upload } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import type { AdminMedia } from '@/components/ImageManager';
+import { uploadSiteFile } from '@/lib/siteUpload';
 import { http } from '@/providers/http';
 
 const LOCALES = ['de', 'en', 'ar'] as const;
@@ -140,10 +141,15 @@ export default function TextsPage() {
   const upload = async (key: string, file: Blob) => {
     setBusy(key);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const { data: media } = await http<AdminMedia>('/admin/media', { method: 'POST', formData: fd });
-      await http('/admin/texts', { method: 'PUT', body: { items: LOCALES.map((locale) => ({ locale, key, value: media.url })) } });
+      let url: string;
+      if (file.type === 'image/gif' || file.type.startsWith('video/')) {
+        url = await uploadSiteFile(file); // animated GIF and video go to disk untouched
+      } else {
+        const fd = new FormData();
+        fd.append('file', file);
+        url = (await http<AdminMedia>('/admin/media', { method: 'POST', formData: fd })).data.url;
+      }
+      await http('/admin/texts', { method: 'PUT', body: { items: LOCALES.map((locale) => ({ locale, key, value: url })) } });
       await load();
       message.success(t('texts.saved'));
     } catch (e) {
@@ -248,10 +254,14 @@ export default function TextsPage() {
           const current = curOf('en', key);
           return (
             <Card key={key} size="small" style={{ width: 260 }} title={t(`texts.slots.${slot}`, slot)} extra={isModified(key) ? <Tag color="gold">{t('texts.modified')}</Tag> : null}>
-              <Image src={imgSrc(current)} alt="" width="100%" height={160} style={{ objectFit: 'cover' }} />
+              {/\.(mp4|webm|mov)(\?|$)/i.test(current) ? (
+                <video src={imgSrc(current)} muted controls playsInline style={{ width: '100%', height: 160, objectFit: 'cover' }} />
+              ) : (
+                <Image src={imgSrc(current)} alt="" width="100%" height={160} style={{ objectFit: 'cover' }} />
+              )}
               <Space style={{ marginTop: 12 }} wrap>
                 <Upload
-                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  accept={slot === 'video' ? 'image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm,video/quicktime' : 'image/jpeg,image/png,image/webp,image/avif,image/gif'}
                   showUploadList={false}
                   customRequest={({ file }) => void upload(key, file as Blob)}
                 >

@@ -18,7 +18,7 @@ const adminInclude = {
 
 type AdminProduct = Prisma.ProductGetPayload<{ include: typeof adminInclude }>;
 
-const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug', 'description'];
+const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug'];
 
 @Injectable()
 export class AdminCatalogService {

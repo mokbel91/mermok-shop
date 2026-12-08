@@ -29,6 +29,10 @@ export class StorageService {
     }
   }
 
+  get isLocal(): boolean {
+    return this.driver === 'local';
+  }
+
   publicUrl(key: string): string {
     return `${this.config.get('MEDIA_PUBLIC_URL', { infer: true }).replace(/\/$/, '')}/${key}`;
   }

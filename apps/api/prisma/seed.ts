@@ -94,9 +94,9 @@ const CARE: T3 = {
   ar: 'امسحها بقطعة قماش ناعمة وجافة. يكتسب النحاس الطبيعي طبقة باتينا مع الوقت؛ لاستعادة اللمعان، ألمّعه بقليل من عصير الليمون والملح ثم اشطفه وجففه فورًا. لا يوضع في غسالة الصحون.',
 };
 const SAFETY: T3 = {
-  de: 'Hersteller: Mermok Werkstatt, [ADRESSE], Kairo, Ägypten, hello@mermok.de. EU-Verantwortlicher: [NAME, ADRESSE IN DER EU]. Brennende Kerzen nie unbeaufsichtigt lassen. Von Kindern fernhalten. Kerzenhalter auf eine hitzebeständige, ebene Fläche stellen.',
-  en: 'Manufacturer: Mermok workshop, [ADDRESS], Cairo, Egypt, hello@mermok.de. EU responsible person: [NAME, ADDRESS IN THE EU]. Never leave burning candles unattended. Keep away from children. Place on a heat-resistant, level surface.',
-  ar: 'المُصنّع: ورشة مرموك، [العنوان]، القاهرة، مصر، hello@mermok.de. الشخص المسؤول في الاتحاد الأوروبي: [الاسم والعنوان في الاتحاد الأوروبي]. لا تترك الشموع المشتعلة دون رقابة. يُحفظ بعيدًا عن متناول الأطفال. يوضع على سطح مستوٍ مقاوم للحرارة.',
+  de: 'Hersteller: Mermok Werkstatt, [ADRESSE], Kairo, Ägypten, vertrieb@mermok.de. EU-Verantwortlicher: [NAME, ADRESSE IN DER EU]. Brennende Kerzen nie unbeaufsichtigt lassen. Von Kindern fernhalten. Kerzenhalter auf eine hitzebeständige, ebene Fläche stellen.',
+  en: 'Manufacturer: Mermok workshop, [ADDRESS], Cairo, Egypt, vertrieb@mermok.de. EU responsible person: [NAME, ADDRESS IN THE EU]. Never leave burning candles unattended. Keep away from children. Place on a heat-resistant, level surface.',
+  ar: 'المُصنّع: ورشة مرموك، [العنوان]، القاهرة، مصر، vertrieb@mermok.de. الشخص المسؤول في الاتحاد الأوروبي: [الاسم والعنوان في الاتحاد الأوروبي]. لا تترك الشموع المشتعلة دون رقابة. يُحفظ بعيدًا عن متناول الأطفال. يوضع على سطح مستوٍ مقاوم للحرارة.',
 };
 const NOT_FOOD: T3 = {
   de: ' Nur zur Dekoration – nicht für den direkten Kontakt mit Lebensmitteln geeignet.',
@@ -535,9 +535,9 @@ const PAGES: Array<{ key: string; title: T3; slug: T3; body: T3; blocks?: Record
     title: { de: 'Impressum', en: 'Imprint', ar: 'بيانات الناشر' },
     slug: { de: 'impressum', en: 'imprint', ar: 'imprint' },
     body: {
-      de: `${LEGAL_NOTE.de}\n\n## Angaben gemäß § 5 DDG\n\n[FIRMENNAME, RECHTSFORM]\n[STRASSE HAUSNUMMER]\n[PLZ ORT]\nDeutschland\n\n**Vertreten durch:** [GESCHÄFTSFÜHRER:IN]\n\n## Kontakt\n\nTelefon: +49 30 [NUMMER]\nE-Mail: hello@mermok.de\n\n## Registereintrag\n\nRegistergericht: [AMTSGERICHT]\nRegisternummer: [HRB …]\n\n## Umsatzsteuer-ID\n\nUmsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE …]\n\n## Verbraucherstreitbeilegung\n\nWir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.`,
-      en: `${LEGAL_NOTE.en}\n\n## Information according to § 5 DDG\n\n[COMPANY NAME, LEGAL FORM]\n[STREET NUMBER]\n[POSTCODE CITY]\nGermany\n\n**Represented by:** [MANAGING DIRECTOR]\n\n## Contact\n\nPhone: +49 30 [NUMBER]\nEmail: hello@mermok.de\n\n## Register entry\n\nRegister court: [LOCAL COURT]\nRegister number: [HRB …]\n\n## VAT ID\n\nVAT identification number according to § 27a UStG: [DE …]`,
-      ar: `${LEGAL_NOTE.ar}\n\n## البيانات وفقًا للمادة 5 من DDG\n\n[اسم الشركة، الشكل القانوني]\n[الشارع ورقم المبنى]\n[الرمز البريدي والمدينة]\nألمانيا\n\n**الممثل القانوني:** [المدير التنفيذي]\n\n## التواصل\n\nالهاتف: +49 30 [الرقم]\nالبريد الإلكتروني: hello@mermok.de`,
+      de: `${LEGAL_NOTE.de}\n\n## Angaben gemäß § 5 DDG\n\n[FIRMENNAME, RECHTSFORM]\n[STRASSE HAUSNUMMER]\n[PLZ ORT]\nDeutschland\n\n**Vertreten durch:** [GESCHÄFTSFÜHRER:IN]\n\n## Kontakt\n\nTelefon: +49 30 [NUMMER]\nE-Mail: vertrieb@mermok.de\n\n## Registereintrag\n\nRegistergericht: [AMTSGERICHT]\nRegisternummer: [HRB …]\n\n## Umsatzsteuer-ID\n\nUmsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE …]\n\n## Verbraucherstreitbeilegung\n\nWir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.`,
+      en: `${LEGAL_NOTE.en}\n\n## Information according to § 5 DDG\n\n[COMPANY NAME, LEGAL FORM]\n[STREET NUMBER]\n[POSTCODE CITY]\nGermany\n\n**Represented by:** [MANAGING DIRECTOR]\n\n## Contact\n\nPhone: +49 30 [NUMBER]\nEmail: vertrieb@mermok.de\n\n## Register entry\n\nRegister court: [LOCAL COURT]\nRegister number: [HRB …]\n\n## VAT ID\n\nVAT identification number according to § 27a UStG: [DE …]`,
+      ar: `${LEGAL_NOTE.ar}\n\n## البيانات وفقًا للمادة 5 من DDG\n\n[اسم الشركة، الشكل القانوني]\n[الشارع ورقم المبنى]\n[الرمز البريدي والمدينة]\nألمانيا\n\n**الممثل القانوني:** [المدير التنفيذي]\n\n## التواصل\n\nالهاتف: +49 30 [الرقم]\nالبريد الإلكتروني: vertrieb@mermok.de`,
     },
   },
   {
@@ -545,9 +545,9 @@ const PAGES: Array<{ key: string; title: T3; slug: T3; body: T3; blocks?: Record
     title: { de: 'Datenschutzerklärung', en: 'Privacy policy', ar: 'سياسة الخصوصية' },
     slug: { de: 'datenschutz', en: 'privacy', ar: 'privacy' },
     body: {
-      de: `${LEGAL_NOTE.de}\n\n## 1. Verantwortlicher\n\n[FIRMENNAME], [ADRESSE], hello@mermok.de\n\n## 2. Hosting\n\nDiese Website wird in der EU (Region Frankfurt) gehostet. Schriften werden lokal ausgeliefert; es werden keine Daten an Google Fonts übertragen.\n\n## 3. Bestellanfragen und Kundenkonto\n\nWir verarbeiten Ihre Angaben zur Abwicklung Ihrer Bestellanfrage (Art. 6 Abs. 1 lit. b DSGVO).\n\n## 4. Cookies und Einwilligung\n\nNicht notwendige Cookies setzen wir nur mit Ihrer Einwilligung (§ 25 TDDDG). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ widerrufen.\n\n## 5. Ihre Rechte\n\nAuskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Ihr Kundenkonto können Sie jederzeit selbst löschen.`,
-      en: `${LEGAL_NOTE.en}\n\n## 1. Controller\n\n[COMPANY NAME], [ADDRESS], hello@mermok.de\n\n## 2. Hosting\n\nThis website is hosted in the EU (Frankfurt region). Fonts are served locally; no data is sent to Google Fonts.\n\n## 3. Order requests and customer account\n\nWe process your details to handle your order request (Art. 6(1)(b) GDPR).\n\n## 4. Cookies and consent\n\nWe only set non-essential cookies with your consent (§ 25 TDDDG). You can withdraw consent at any time via “Cookie settings”.\n\n## 5. Your rights\n\nAccess, rectification, erasure, restriction, portability and objection. You can delete your customer account yourself at any time.`,
-      ar: `${LEGAL_NOTE.ar}\n\n## 1. الجهة المسؤولة\n\n[اسم الشركة]، [العنوان]، hello@mermok.de\n\n## 2. الاستضافة\n\nيُستضاف هذا الموقع داخل الاتحاد الأوروبي (منطقة فرانكفورت). تُقدَّم الخطوط محليًا ولا تُرسل أي بيانات إلى Google Fonts.\n\n## 3. ملفات تعريف الارتباط والموافقة\n\nلا نستخدم ملفات تعريف الارتباط غير الضرورية إلا بموافقتك، ويمكنك سحب موافقتك في أي وقت عبر «إعدادات ملفات تعريف الارتباط».\n\n## 4. حقوقك\n\nالاطلاع والتصحيح والحذف والتقييد ونقل البيانات والاعتراض. يمكنك حذف حسابك بنفسك في أي وقت.`,
+      de: `${LEGAL_NOTE.de}\n\n## 1. Verantwortlicher\n\n[FIRMENNAME], [ADRESSE], vertrieb@mermok.de\n\n## 2. Hosting\n\nDiese Website wird in der EU (Region Frankfurt) gehostet. Schriften werden lokal ausgeliefert; es werden keine Daten an Google Fonts übertragen.\n\n## 3. Bestellanfragen und Kundenkonto\n\nWir verarbeiten Ihre Angaben zur Abwicklung Ihrer Bestellanfrage (Art. 6 Abs. 1 lit. b DSGVO).\n\n## 4. Cookies und Einwilligung\n\nNicht notwendige Cookies setzen wir nur mit Ihrer Einwilligung (§ 25 TDDDG). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ widerrufen.\n\n## 5. Ihre Rechte\n\nAuskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Ihr Kundenkonto können Sie jederzeit selbst löschen.`,
+      en: `${LEGAL_NOTE.en}\n\n## 1. Controller\n\n[COMPANY NAME], [ADDRESS], vertrieb@mermok.de\n\n## 2. Hosting\n\nThis website is hosted in the EU (Frankfurt region). Fonts are served locally; no data is sent to Google Fonts.\n\n## 3. Order requests and customer account\n\nWe process your details to handle your order request (Art. 6(1)(b) GDPR).\n\n## 4. Cookies and consent\n\nWe only set non-essential cookies with your consent (§ 25 TDDDG). You can withdraw consent at any time via “Cookie settings”.\n\n## 5. Your rights\n\nAccess, rectification, erasure, restriction, portability and objection. You can delete your customer account yourself at any time.`,
+      ar: `${LEGAL_NOTE.ar}\n\n## 1. الجهة المسؤولة\n\n[اسم الشركة]، [العنوان]، vertrieb@mermok.de\n\n## 2. الاستضافة\n\nيُستضاف هذا الموقع داخل الاتحاد الأوروبي (منطقة فرانكفورت). تُقدَّم الخطوط محليًا ولا تُرسل أي بيانات إلى Google Fonts.\n\n## 3. ملفات تعريف الارتباط والموافقة\n\nلا نستخدم ملفات تعريف الارتباط غير الضرورية إلا بموافقتك، ويمكنك سحب موافقتك في أي وقت عبر «إعدادات ملفات تعريف الارتباط».\n\n## 4. حقوقك\n\nالاطلاع والتصحيح والحذف والتقييد ونقل البيانات والاعتراض. يمكنك حذف حسابك بنفسك في أي وقت.`,
     },
   },
   {
@@ -565,9 +565,9 @@ const PAGES: Array<{ key: string; title: T3; slug: T3; body: T3; blocks?: Record
     title: { de: 'Widerrufsbelehrung', en: 'Cancellation policy', ar: 'سياسة الإلغاء' },
     slug: { de: 'widerrufsbelehrung', en: 'cancellation-policy', ar: 'cancellation-policy' },
     body: {
-      de: `${LEGAL_NOTE.de}\n\n## Widerrufsrecht\n\nSie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie die Waren in Besitz genommen haben.\n\nUm Ihr Widerrufsrecht auszuüben, nutzen Sie die Schaltfläche **„Vertrag widerrufen“** auf unserer Website oder informieren Sie uns mittels einer eindeutigen Erklärung (z. B. E-Mail an hello@mermok.de).\n\n## Folgen des Widerrufs\n\nWenn Sie diesen Vertrag widerrufen, zahlen wir Ihnen alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen zurück.\n\n## Muster-Widerrufsformular\n\nAn [FIRMENNAME, ADRESSE, E-MAIL]: Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über den Kauf der folgenden Waren: … Bestellt am … / erhalten am … Name, Anschrift, Datum.`,
-      en: `${LEGAL_NOTE.en}\n\n## Right of withdrawal\n\nYou have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day you take possession of the goods.\n\nTo exercise your right of withdrawal, use the **“Withdraw from contract”** button on our website or inform us by a clear statement (e.g. email to hello@mermok.de).\n\n## Effects of withdrawal\n\nIf you withdraw from this contract, we will reimburse all payments without undue delay and no later than fourteen days.`,
-      ar: `${LEGAL_NOTE.ar}\n\n## حق الإلغاء\n\nيحق لك إلغاء هذا العقد خلال أربعة عشر يومًا دون إبداء أسباب، تبدأ من يوم استلامك للبضاعة.\n\nلممارسة حق الإلغاء استخدم زر **«إلغاء العقد»** على موقعنا أو أبلغنا ببيان واضح (مثل بريد إلكتروني إلى hello@mermok.de).\n\n## آثار الإلغاء\n\nفي حال الإلغاء نرد إليك جميع المدفوعات دون تأخير وفي موعد أقصاه أربعة عشر يومًا.`,
+      de: `${LEGAL_NOTE.de}\n\n## Widerrufsrecht\n\nSie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie die Waren in Besitz genommen haben.\n\nUm Ihr Widerrufsrecht auszuüben, nutzen Sie die Schaltfläche **„Vertrag widerrufen“** auf unserer Website oder informieren Sie uns mittels einer eindeutigen Erklärung (z. B. E-Mail an vertrieb@mermok.de).\n\n## Folgen des Widerrufs\n\nWenn Sie diesen Vertrag widerrufen, zahlen wir Ihnen alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen zurück.\n\n## Muster-Widerrufsformular\n\nAn [FIRMENNAME, ADRESSE, E-MAIL]: Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über den Kauf der folgenden Waren: … Bestellt am … / erhalten am … Name, Anschrift, Datum.`,
+      en: `${LEGAL_NOTE.en}\n\n## Right of withdrawal\n\nYou have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day you take possession of the goods.\n\nTo exercise your right of withdrawal, use the **“Withdraw from contract”** button on our website or inform us by a clear statement (e.g. email to vertrieb@mermok.de).\n\n## Effects of withdrawal\n\nIf you withdraw from this contract, we will reimburse all payments without undue delay and no later than fourteen days.`,
+      ar: `${LEGAL_NOTE.ar}\n\n## حق الإلغاء\n\nيحق لك إلغاء هذا العقد خلال أربعة عشر يومًا دون إبداء أسباب، تبدأ من يوم استلامك للبضاعة.\n\nلممارسة حق الإلغاء استخدم زر **«إلغاء العقد»** على موقعنا أو أبلغنا ببيان واضح (مثل بريد إلكتروني إلى vertrieb@mermok.de).\n\n## آثار الإلغاء\n\nفي حال الإلغاء نرد إليك جميع المدفوعات دون تأخير وفي موعد أقصاه أربعة عشر يومًا.`,
     },
   },
   {
@@ -585,9 +585,9 @@ const PAGES: Array<{ key: string; title: T3; slug: T3; body: T3; blocks?: Record
     title: { de: 'Erklärung zur Barrierefreiheit', en: 'Accessibility statement', ar: 'بيان إمكانية الوصول' },
     slug: { de: 'barrierefreiheit', en: 'accessibility', ar: 'accessibility' },
     body: {
-      de: 'Wir gestalten mermok.de nach WCAG 2.2 AA (BFSG). Wenn Sie auf Barrieren stoßen, schreiben Sie uns an hello@mermok.de – wir antworten innerhalb eines Werktags.',
-      en: 'We build mermok.de to WCAG 2.2 AA (BFSG). If you encounter a barrier, write to hello@mermok.de – we reply within one business day.',
-      ar: 'نبني موقع mermok.de وفق معيار WCAG 2.2 AA. إذا واجهت أي عائق، راسلنا على hello@mermok.de وسنرد خلال يوم عمل واحد.',
+      de: 'Wir gestalten mermok.de nach WCAG 2.2 AA (BFSG). Wenn Sie auf Barrieren stoßen, schreiben Sie uns an vertrieb@mermok.de – wir antworten innerhalb eines Werktags.',
+      en: 'We build mermok.de to WCAG 2.2 AA (BFSG). If you encounter a barrier, write to vertrieb@mermok.de – we reply within one business day.',
+      ar: 'نبني موقع mermok.de وفق معيار WCAG 2.2 AA. إذا واجهت أي عائق، راسلنا على vertrieb@mermok.de وسنرد خلال يوم عمل واحد.',
     },
   },
   {
@@ -703,7 +703,7 @@ async function seedContent() {
     shippingExpressCents: 1290,
     giftWrapCents: 490,
     vatRate: 0.19,
-    contactEmail: 'hello@mermok.de',
+    contactEmail: 'vertrieb@mermok.de',
     contactPhone: '+49 30 [YOUR NUMBER]',
     workshopAddress: 'Cairo, Egypt',
     legalEntity: '[COMPANY NAME, LEGAL FORM]',

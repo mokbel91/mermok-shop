@@ -85,7 +85,7 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     to: string,
     locale: Locale,
     data: Record<string, unknown>,
-    options?: { replyTo?: string },
+    options?: { replyTo?: string; immediate?: boolean },
   ) {
     const job: EmailJob = {
       template,
@@ -96,7 +96,7 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     };
 
     try {
-      if (this.boss) {
+      if (this.boss && !options?.immediate) {
         await this.boss.send(QUEUE, job, {
           retryLimit: 5,
           retryBackoff: true,
@@ -108,6 +108,8 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
       this.logger.error(
         `Email ${template} to ${to} failed: ${(e as Error).message}`,
       );
+      // immediate = the caller (admin) must know the mail did not go out
+      if (options?.immediate) throw e;
     }
   }
 

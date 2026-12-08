@@ -474,6 +474,17 @@
     "visible": "Auf der Website anzeigen",
     "hidden": "Ausgeblendet",
     "shown": "Wieder sichtbar",
-    "hiddenDone": "Ausgeblendet – der Text bleibt hier gespeichert"
+    "hiddenDone": "Ausgeblendet – der Text bleibt hier gespeichert",
+    "uploadVideo": "Videodatei hochladen",
+    "videoUploaded": "Video hochgeladen – Seite speichern",
+    "videoHint": "Link einfügen oder direkt eine Videodatei hochladen (MP4, WebM, MOV; max. 300 MB)."
+  },
+  "wdMsg": {
+    "button": "Kunden schreiben",
+    "title": "Nachricht an",
+    "send": "Per E-Mail senden",
+    "template": "Rücksendeanweisung einfügen",
+    "hint": "Die E-Mail geht von der Shop-Adresse; Antworten kommen in Ihr Postfach. Ersetzen Sie die [Rücksendeadresse] und prüfen Sie den Text.",
+    "sent": "E-Mail gesendet"
   }
 }

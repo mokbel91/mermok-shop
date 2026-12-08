@@ -25,7 +25,7 @@ const envSchema = z.object({
   SMTP_PORT: z.coerce.number().default(1025),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  MAIL_FROM: z.string().default('Mermok <hello@mermok.de>'),
+  MAIL_FROM: z.string().default('Mermok <vertrieb@mermok.de>'),
   MAIL_SHOP_INBOX: z.string().default('orders@mermok.de'),
   WEB_URL: z.string().default('http://localhost:3000'),
   ADMIN_URL: z.string().default('http://localhost:3001'),
