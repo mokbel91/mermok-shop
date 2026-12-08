@@ -115,7 +115,8 @@
       "paid": "Paid",
       "paidWhen": "PayPal or bank transfer",
       "shipped": "Shipped",
-      "shippedWhen": "Tracking by email"
+      "shippedWhen": "Tracking by email",
+      "cancelled": "This order request has been cancelled. If you have any questions, please get in touch."
     },
     "deliveryAddress": "Delivery address",
     "questions": "Questions?",

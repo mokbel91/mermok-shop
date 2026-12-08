@@ -5,6 +5,7 @@ import { toLocale } from '@mermok/shared';
 import { CurrentStaff, Staff, type StaffPrincipal } from '../../common/decorators/auth.decorators';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { MESSAGE_SELECT } from '../communications/message-select';
 
 class AddMessageDto {
   @IsIn(['OUT', 'IN']) direction: 'OUT' | 'IN';
@@ -29,7 +30,7 @@ export class OrderMessagesController {
     return this.prisma.orderMessage.findMany({
       where: { orderId: id },
       orderBy: { createdAt: 'asc' },
-      select: { id: true, direction: true, body: true, createdAt: true, user: { select: { name: true } } },
+      select: MESSAGE_SELECT,
     });
   }
 
@@ -41,7 +42,9 @@ export class OrderMessagesController {
     });
     if (!order) throw new NotFoundException();
     const body = dto.body.trim();
+    let externalId: string | undefined;
     if (dto.direction === 'OUT') {
+      externalId = this.notifications.newMessageId();
       const firstName = (order.shippingAddress as { firstName?: string } | null)?.firstName;
       try {
         await this.notifications.send(
@@ -49,7 +52,8 @@ export class OrderMessagesController {
           order.email,
           toLocale(order.locale),
           { number: order.number, customerName: firstName, message: body },
-          { replyTo: this.notifications.shopInbox, immediate: true },
+          // always the order's own customer address (never a header from an incoming mail)
+          { replyTo: this.notifications.shopInbox, immediate: true, messageId: externalId },
         );
       } catch (e) {
         // nothing is stored: the staff member sees the real reason and can try again
@@ -57,8 +61,8 @@ export class OrderMessagesController {
       }
     }
     const msg = await this.prisma.orderMessage.create({
-      data: { orderId: id, direction: dto.direction, body, userId: user.id },
-      select: { id: true, direction: true, body: true, createdAt: true, user: { select: { name: true } } },
+      data: { orderId: id, email: order.email.toLowerCase(), direction: dto.direction, body, userId: user.id, externalId },
+      select: MESSAGE_SELECT,
     });
     return msg;
   }

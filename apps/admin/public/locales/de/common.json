@@ -26,7 +26,8 @@
     "content": "Inhalte",
     "service": "Service",
     "system": "System",
-    "texts": "Texte & Bilder"
+    "texts": "Texte & Bilder",
+    "communications": "Kommunikation"
   },
   "buttons": {
     "create": "Anlegen",
@@ -312,7 +313,7 @@
     },
     "messages": {
       "title": "Nachrichten mit dem Kunden",
-      "hint": "Stellen Sie dem Kunden Rückfragen, bevor Sie die Zahlungsdaten senden. „Per E-Mail senden“ verschickt die Nachricht von der Shop-Adresse; Antworten landen in Ihrem Postfach – mit „Antwort speichern“ halten Sie sie hier fest.",
+      "hint": "Fragen Sie den Kunden vor dem Versand der Zahlungsdaten. „E-Mail senden“ geht an die E-Mail-Adresse der Bestellung. Antworten des Kunden werden aus dem Shop-Postfach importiert (falls eingerichtet) – sonst mit „Antwort speichern“ festhalten.",
       "empty": "Noch keine Nachrichten.",
       "placeholder": "Nachricht an den Kunden oder seine Antwort …",
       "send": "Per E-Mail an Kunden senden",
@@ -486,5 +487,29 @@
     "template": "Rücksendeanweisung einfügen",
     "hint": "Die E-Mail geht von der Shop-Adresse; Antworten kommen in Ihr Postfach. Ersetzen Sie die [Rücksendeadresse] und prüfen Sie den Text.",
     "sent": "E-Mail gesendet"
+  },
+  "comms": {
+    "search": "Kunde, E-Mail oder Bestellnummer suchen",
+    "onlyOpen": "Nur offene",
+    "lastMessage": "Letzte Nachricht",
+    "lastActivity": "Letzte Aktivität",
+    "openCount": "{{count}} offen",
+    "messageCount": "{{count}} Nachr.",
+    "import": "E-Mails importieren",
+    "imported": "{{count}} neue E-Mails importiert",
+    "importNotConfigured": "E-Mail-Import ist nicht eingerichtet (IMAP_HOST, IMAP_USER, IMAP_PASS).",
+    "lastImport": "Letzter Import",
+    "account": "Kundenkonto öffnen",
+    "general": "Allgemeine Nachrichten",
+    "generalHint": "Nachrichten ohne Bezug zu einer Bestellung oder Anfrage, z. B. importierte E-Mails.",
+    "inquiryHint": "Antwort auf die Kontaktanfrage. „E-Mail senden“ schickt die Antwort an die Adresse des Kunden und markiert die Anfrage als beantwortet.",
+    "openOrder": "Bestellung öffnen",
+    "orderThread": "Nachrichten zu {{number}}",
+    "confirmStatus": "{{number}} auf „{{status}}“ setzen? Der Kunde wird per E-Mail informiert.",
+    "allConversations": "Alle Nachrichten mit diesem Kunden",
+    "source": {
+      "EMAIL": "E-Mail",
+      "WEBSITE": "Website"
+    }
   }
 }

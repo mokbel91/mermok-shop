@@ -26,7 +26,8 @@
     "content": "Content",
     "service": "Service",
     "system": "System",
-    "texts": "Texts & images"
+    "texts": "Texts & images",
+    "communications": "Communication"
   },
   "buttons": {
     "create": "Create",
@@ -312,7 +313,7 @@
     },
     "messages": {
       "title": "Messages with the customer",
-      "hint": "Ask the customer anything before you send payment details. “Send email” goes out from the shop address; replies arrive in your mailbox – use “Save reply” to keep them here.",
+      "hint": "Ask the customer anything before you send payment details. “Send email” goes to the order’s email address. Customer replies are imported from the shop mailbox (if set up) – otherwise use “Save reply” to keep them here.",
       "empty": "No messages yet.",
       "placeholder": "Message to the customer, or their reply …",
       "send": "Send email to customer",
@@ -486,5 +487,29 @@
     "template": "Insert return instructions",
     "hint": "The email goes out from the shop address; replies arrive in your mailbox. Replace the [return address] and check the text.",
     "sent": "Email sent"
+  },
+  "comms": {
+    "search": "Search customer, email or order number",
+    "onlyOpen": "Open only",
+    "lastMessage": "Last message",
+    "lastActivity": "Last activity",
+    "openCount": "{{count}} open",
+    "messageCount": "{{count}} msg.",
+    "import": "Import emails",
+    "imported": "{{count}} new emails imported",
+    "importNotConfigured": "Email import is not set up (IMAP_HOST, IMAP_USER, IMAP_PASS).",
+    "lastImport": "Last import",
+    "account": "Open customer account",
+    "general": "General messages",
+    "generalHint": "Messages not related to an order or inquiry, e.g. imported emails.",
+    "inquiryHint": "Reply to the contact inquiry. “Send email” sends it to the customer’s address and marks the inquiry as answered.",
+    "openOrder": "Open order",
+    "orderThread": "Messages about {{number}}",
+    "confirmStatus": "Set {{number}} to “{{status}}”? The customer is informed by email.",
+    "allConversations": "All messages with this customer",
+    "source": {
+      "EMAIL": "Email",
+      "WEBSITE": "Website"
+    }
   }
 }

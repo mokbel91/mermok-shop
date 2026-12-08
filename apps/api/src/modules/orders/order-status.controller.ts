@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Header, HttpCode, Post } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
@@ -26,6 +26,7 @@ export class OrderStatusController {
 
   @Post('status')
   @HttpCode(200)
+  @Header('Cache-Control', 'no-store')
   @Throttle({ default: { limit: 8, ttl: 60_000 } })
   async status(@Body() dto: OrderStatusDto) {
     const email = dto.email.trim().toLowerCase();

@@ -115,7 +115,8 @@
       "paid": "Bezahlt",
       "paidWhen": "PayPal oder Überweisung",
       "shipped": "Versendet",
-      "shippedWhen": "Sendungsverfolgung per E-Mail"
+      "shippedWhen": "Sendungsverfolgung per E-Mail",
+      "cancelled": "Diese Bestellanfrage wurde storniert. Bei Fragen schreiben Sie uns gern."
     },
     "deliveryAddress": "Lieferadresse",
     "questions": "Fragen?",

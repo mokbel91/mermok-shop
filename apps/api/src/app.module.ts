@@ -18,6 +18,7 @@ import { OrdersModule } from './modules/orders/orders.module';
 import { CustomersModule } from './modules/customers/customers.module';
 import { InquiriesModule } from './modules/inquiries/inquiries.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { CommunicationsModule } from './modules/communications/communications.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { AdminModule } from './modules/admin/admin.module';
     CustomersModule,
     InquiriesModule,
     AdminModule,
+    CommunicationsModule,
   ],
   controllers: [HealthController],
   providers: [

@@ -27,6 +27,21 @@ const envSchema = z.object({
   SMTP_PASS: z.string().optional(),
   MAIL_FROM: z.string().default('Mermok <vertrieb@mermok.de>'),
   MAIL_SHOP_INBOX: z.string().default('orders@mermok.de'),
+  /** Sender of internal shop notifications. Must differ from MAIL_SHOP_INBOX, otherwise mail clients
+   *  treat the notification as "sent by me" and "Reply" goes back to the shop inbox instead of the customer. */
+  MAIL_NOTIFY_FROM: z.string().optional(),
+  /** Optional IMAP access to the shop mailbox: imports customer e-mails into Polpo Admin → Communication. */
+  IMAP_HOST: z.string().optional(),
+  IMAP_PORT: z.coerce.number().default(993),
+  IMAP_SECURE: z
+    .string()
+    .optional()
+    .transform((v) => v !== 'false'),
+  IMAP_USER: z.string().optional(),
+  IMAP_PASS: z.string().optional(),
+  IMAP_FOLDERS: z.string().default('INBOX'),
+  IMAP_IMPORT_DAYS: z.coerce.number().default(365),
+  IMAP_SYNC_MINUTES: z.coerce.number().default(10),
   WEB_URL: z.string().default('http://localhost:3000'),
   ADMIN_URL: z.string().default('http://localhost:3001'),
   REVALIDATE_SECRET: z.string().default('change-me-revalidate'),

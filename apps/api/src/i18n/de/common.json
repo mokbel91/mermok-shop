@@ -93,6 +93,9 @@
         "COMPLETED": "Abgeschlossen",
         "CANCELLED": "Storniert"
       }
+    },
+    "customerMessage": {
+      "subject": "Ihre Anfrage bei Mermok"
     }
   }
 }

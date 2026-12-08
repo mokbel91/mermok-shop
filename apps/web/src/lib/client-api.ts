@@ -23,6 +23,7 @@ export async function api<T>(
   const res = await fetch(url, {
     method: init.method ?? (init.body !== undefined ? 'POST' : 'GET'),
     credentials: 'include',
+    cache: 'no-store', // live data (cart, order status) – never a stale browser copy
     headers: {
       ...(init.body !== undefined ? { 'content-type': 'application/json' } : {}),
       ...(init.locale ? { 'accept-language': init.locale } : {}),

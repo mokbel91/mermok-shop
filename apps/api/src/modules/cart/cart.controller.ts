@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Req, Res } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -119,6 +119,7 @@ export class CartController {
 
   /** Confirmation page data (FR-32). The id is an unguessable cuid. */
   @Get('orders/confirmation/:id')
+  @Header('Cache-Control', 'no-store') // the status changes in the admin – never serve a cached copy
   confirmation(@Param('id') id: string) {
     return this.orders.byIdPublic(id);
   }

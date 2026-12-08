@@ -424,19 +424,28 @@ model OrderEvent {
 
 // ───────────────────────── Inquiries, withdrawals, newsletter ─────────────────────────
 
-/// Conversation with the customer about an order request (questions before payment details are sent).
-/// OUT = e-mailed to the customer by staff, IN = the customer's reply, noted by staff.
+/// Customer communication log (Polpo Admin → Communication). One row per message, grouped by `email`.
+/// orderId set   = conversation about that order only; inquiryId set = reply thread of a contact-form inquiry;
+/// neither       = general conversation with the customer (e.g. imported e-mails without an order reference).
+/// OUT = sent to the customer, IN = from the customer. source: ADMIN | WEBSITE | EMAIL.
 model OrderMessage {
-  id        String       @id @default(cuid())
-  orderId   String
-  order     OrderRequest @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  direction String
-  body      String
-  userId    String?
-  user      StaffUser?   @relation(fields: [userId], references: [id], onDelete: SetNull)
-  createdAt DateTime     @default(now())
+  id         String        @id @default(cuid())
+  orderId    String?
+  order      OrderRequest? @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  inquiryId  String?
+  inquiry    Inquiry?      @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+  email      String
+  direction  String
+  subject    String?
+  body       String
+  source     String        @default("ADMIN")
+  externalId String?       @unique // RFC 822 Message-ID of imported / sent e-mails (dedupe)
+  userId     String?
+  user       StaffUser?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime      @default(now())
 
   @@index([orderId, createdAt])
+  @@index([email, createdAt])
 }
 
 model Inquiry {
@@ -449,7 +458,10 @@ model Inquiry {
   orderNumber String?
   message     String
   locale      String        @default("de")
+  messages    OrderMessage[]
   createdAt   DateTime      @default(now())
+
+  @@index([email])
 }
 
 model Withdrawal {

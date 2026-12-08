@@ -38,7 +38,9 @@ export default function CustomerShow() {
           <Col xs={24} lg={10}>
             <Descriptions column={1} bordered size="small">
               <Descriptions.Item label={t('fields.name')}>{[c.firstName, c.lastName].filter(Boolean).join(' ') || '–'}</Descriptions.Item>
-              <Descriptions.Item label={t('fields.email')}>{c.email}</Descriptions.Item>
+              <Descriptions.Item label={t('fields.email')}>
+                <Link href={`/communications/show/${encodeURIComponent(c.email)}`}>{c.email}</Link>
+              </Descriptions.Item>
               <Descriptions.Item label={t('fields.phone')}>{c.phone || '–'}</Descriptions.Item>
               <Descriptions.Item label={t('fields.locale')}>{c.locale.toUpperCase()}</Descriptions.Item>
               <Descriptions.Item label={t('fields.marketing')}>{c.marketingConsent ? t('common.yes') : t('common.no')}</Descriptions.Item>

@@ -93,6 +93,9 @@
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
       }
+    },
+    "customerMessage": {
+      "subject": "Your enquiry at Mermok"
     }
   }
 }

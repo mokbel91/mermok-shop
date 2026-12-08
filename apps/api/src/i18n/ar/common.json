@@ -93,6 +93,9 @@
         "COMPLETED": "مكتمل",
         "CANCELLED": "ملغي"
       }
+    },
+    "customerMessage": {
+      "subject": "استفسارك لدى Mermok"
     }
   }
 }

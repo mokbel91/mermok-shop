@@ -11,6 +11,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { InquiryDto, NewsletterDto, WithdrawalDto } from './inquiries.dto';
 import { NewsletterService } from './newsletter.service';
+import { MESSAGE_SELECT } from '../communications/message-select';
 
 class WithdrawalMessageDto {
   @IsString() @MinLength(1) @MaxLength(5000) message: string;
@@ -40,6 +41,16 @@ export class InquiriesController {
         orderNumber: dto.orderNumber || null,
         message: dto.message,
         locale,
+        // first message of the inquiry's conversation in Polpo Admin → Communication
+        messages: {
+          create: {
+            email: dto.email.toLowerCase(),
+            direction: 'IN',
+            source: 'WEBSITE',
+            subject: dto.topic ?? 'GENERAL',
+            body: `${dto.message}${dto.orderNumber ? `\n\nBestellung: ${dto.orderNumber}` : ''}`,
+          },
+        },
       },
     });
 
@@ -98,6 +109,17 @@ export class InquiriesController {
       email,
       reason: w.reason,
     };
+
+    await this.prisma.orderMessage.create({
+      data: {
+        orderId: order?.id,
+        email,
+        direction: 'IN',
+        source: 'WEBSITE',
+        subject: `Widerruf ${orderNumber}`,
+        body: [`Widerruf ${orderNumber}`, w.items && `Artikel: ${w.items}`, w.reason && `Grund: ${w.reason}`].filter(Boolean).join('\n'),
+      },
+    });
 
     await this.notifications.send('withdrawalReceipt', email, locale, data);
     await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data, { replyTo: email });
@@ -160,7 +182,9 @@ export class AdminInquiriesController {
     } catch (e) {
       throw new BadGatewayException(`Email could not be sent: ${(e as Error).message}`);
     }
-    if (w.orderId) await this.prisma.orderMessage.create({ data: { orderId: w.orderId, direction: 'OUT', body: message, userId: user.id } });
+    await this.prisma.orderMessage.create({
+      data: { orderId: w.orderId, email: w.email.toLowerCase(), direction: 'OUT', subject: `Widerruf ${w.orderNumber}`, body: message, userId: user.id },
+    });
     return { ok: true };
   }
 
@@ -192,7 +216,10 @@ export class AdminInquiriesController {
 
   @Get('inquiries/:id')
   inquiry(@Param('id') id: string) {
-    return this.prisma.inquiry.findUniqueOrThrow({ where: { id } });
+    return this.prisma.inquiry.findUniqueOrThrow({
+      where: { id },
+      include: { messages: { orderBy: { createdAt: 'asc' }, select: MESSAGE_SELECT } },
+    });
   }
 
   @Patch('inquiries/:id')

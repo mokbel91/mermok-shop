@@ -12,6 +12,7 @@ export type TemplateName =
   | 'orderCompleted'
   | 'orderCancelled'
   | 'orderMessage'
+  | 'customerMessage'
   | 'orderStatus'
   | 'withdrawalReceipt'
   | 'withdrawalNewShop'
@@ -94,6 +95,17 @@ const button = (href: string, label: string) =>
     label,
   )}</a></p>`;
 
+/** Shop notification footer: explicit "reply to customer" (mailto) + link to the conversation in Polpo Admin. */
+function shopActions(data: Record<string, unknown>, subject: string) {
+  const email = typeof data.email === 'string' ? data.email : '';
+  if (!email) return '';
+  const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}`;
+  return (
+    `<p style="margin:0 0 12px">Antworten an: <a href="${esc(mailto)}">${esc(email)}</a></p>` +
+    (data.adminUrl ? button(String(data.adminUrl), 'In Polpo Admin antworten') : '')
+  );
+}
+
 function stripHtml(html: string) {
   return html
     .replace(/<style[\s\S]*?<\/style>/g, '')
@@ -140,7 +152,8 @@ export function renderEmail(
       body =
         p(`Eingegangen am ${esc(formatDate(order.createdAt, 'de'))} von ${esc(data.email)}.`) +
         orderTable('de', order, (k) => i18n.t(`common.${k}`, { lang: 'de' }) as string) +
-        (order.note ? p(`Notiz: ${esc(order.note)}`) : '');
+        (order.note ? p(`Notiz: ${esc(order.note)}`) : '') +
+        shopActions(data, subject);
       break;
     case 'orderConfirmed':
     case 'orderAwaitingPayment':
@@ -185,6 +198,13 @@ export function renderEmail(
         p(esc(data.message).replace(/\n/g, '<br>')) +
         p(esc(t('email.orderMessage.reply')));
       break;
+    case 'customerMessage':
+      subject = data.subject ? String(data.subject) : t('email.customerMessage.subject');
+      body =
+        (data.customerName ? p(esc(t('email.orderMessage.greeting', { name: data.customerName }))) : '') +
+        p(esc(data.message).replace(/\n/g, '<br>')) +
+        p(esc(t('email.orderMessage.reply')));
+      break;
     case 'orderStatus':
       subject = t('email.orderStatus.subject', { number: String(data.number) });
       body =
@@ -206,7 +226,8 @@ export function renderEmail(
       subject = `Widerruf eingegangen: ${String(data.orderNumber)}`;
       body = p(`${esc(data.name)} (${esc(data.email)}) hat den Vertrag ${esc(data.orderNumber)} widerrufen.`) +
         (data.items ? p(`Artikel: ${esc(data.items)}`) : '') +
-        (data.reason ? p(`Grund: ${esc(data.reason)}`) : '');
+        (data.reason ? p(`Grund: ${esc(data.reason)}`) : '') +
+        shopActions(data, subject);
       break;
     case 'inquiryReceived':
       subject = t('email.inquiryReceived.subject');
@@ -214,7 +235,10 @@ export function renderEmail(
       break;
     case 'inquiryNewShop':
       subject = `Neue Anfrage (${String(data.topic)}) von ${String(data.name)}`;
-      body = p(`${esc(data.name)} &lt;${esc(data.email)}&gt;`) + p(esc(data.message).replace(/\n/g, '<br>'));
+      body =
+        p(`${esc(data.name)} &lt;${esc(data.email)}&gt;`) +
+        p(esc(data.message).replace(/\n/g, '<br>')) +
+        shopActions(data, subject);
       break;
     case 'newsletterConfirm':
       subject = t('email.newsletterConfirm.subject');

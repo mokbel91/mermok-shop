@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import clsx from 'clsx';
-import { formatDate, type Locale, type OrderDto } from '@mermok/shared';
+import { formatDate, type Locale, type OrderDto, type OrderStatus } from '@mermok/shared';
 import { Link } from '@/i18n/navigation';
 import { api, ApiError } from '@/lib/client-api';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -13,6 +13,17 @@ import { useCart } from '@/components/providers/CartProvider';
 import { usePrice } from '@/components/ui/Price';
 import { formatAddressLines } from './checkoutState';
 import s from './checkout.module.css';
+
+/** How many timeline steps (sent → confirmed → paid → shipped) the order status has reached. */
+const STEPS_DONE: Record<OrderStatus, number> = {
+  NEW: 1,
+  CONFIRMED: 2,
+  AWAITING_PAYMENT: 2,
+  PAID: 3,
+  SHIPPED: 4,
+  COMPLETED: 4,
+  CANCELLED: 1,
+};
 
 /** Confirmation page (FR-32) with optional account creation (FR-27). */
 export function ThankYou({ contactEmail, vatRate }: { contactEmail: string; vatRate: number }) {
@@ -42,9 +53,17 @@ export function ThankYou({ contactEmail, vatRate }: { contactEmail: string; vatR
       setFailed(true);
       return;
     }
-    api<OrderDto>(`/orders/confirmation/${encodeURIComponent(id)}`, { locale })
-      .then(setOrder)
-      .catch(() => setFailed(true));
+    // the status is changed in Polpo Admin: always read it fresh from the API, also when the tab regains focus
+    const load = () =>
+      api<OrderDto>(`/orders/confirmation/${encodeURIComponent(id)}`, { locale })
+        .then(setOrder)
+        .catch(() => setFailed(true));
+    void load();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, [id, locale]);
 
   if (failed) {
@@ -61,12 +80,14 @@ export function ThankYou({ contactEmail, vatRate }: { contactEmail: string; vatR
 
   const name = order.shippingAddress.firstName;
   const time = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(order.createdAt));
+  const cancelled = order.status === 'CANCELLED';
+  const doneCount = STEPS_DONE[order.status] ?? 1;
   const steps = [
-    { label: t('timeline.sent'), when: t('timeline.sentWhen', { time }), done: true },
+    { label: t('timeline.sent'), when: t('timeline.sentWhen', { time }) },
     { label: t('timeline.confirmed'), when: t('timeline.confirmedWhen') },
     { label: t('timeline.paid'), when: t('timeline.paidWhen') },
-    { label: t('timeline.shipped'), when: t('timeline.shippedWhen') },
-  ];
+    { label: t('timeline.shipped'), when: order.trackingNo ?? t('timeline.shippedWhen') },
+  ].map((st, i) => ({ ...st, done: i < doneCount, current: !cancelled && i === doneCount - 1 }));
 
   return (
     <div style={{ paddingBlock: '48px 88px', display: 'flex', flexDirection: 'column', gap: 32, maxWidth: 960, marginInline: 'auto' }}>
@@ -88,9 +109,14 @@ export function ThankYou({ contactEmail, vatRate }: { contactEmail: string; vatR
       </div>
 
       <div className="panel" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 32 }}>
+        {cancelled && (
+          <p className="alert" role="status">
+            {t('timeline.cancelled')}
+          </p>
+        )}
         <ol className={s.timeline} aria-label={t('timeline.label')}>
           {steps.map((st, i) => (
-            <li key={st.label}>
+            <li key={st.label} aria-current={st.current ? 'step' : undefined}>
               <span className={clsx(s.dot, st.done && s.dotDone)} aria-hidden>
                 {st.done ? <Check size={16} strokeWidth={2} /> : i + 1}
               </span>
