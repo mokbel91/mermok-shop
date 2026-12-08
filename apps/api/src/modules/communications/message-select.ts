@@ -5,6 +5,7 @@ export const MESSAGE_SELECT = {
   id: true,
   orderId: true,
   inquiryId: true,
+  withdrawalId: true,
   direction: true,
   subject: true,
   body: true,

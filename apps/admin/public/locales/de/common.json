@@ -485,7 +485,7 @@
     "title": "Nachricht an",
     "send": "Per E-Mail senden",
     "template": "Rücksendeanweisung einfügen",
-    "hint": "Die E-Mail geht von der Shop-Adresse; Antworten kommen in Ihr Postfach. Ersetzen Sie die [Rücksendeadresse] und prüfen Sie den Text.",
+    "hint": "Die Antwort erscheint im Verlauf unter Kommunikation; Antworten des Kunden ebenfalls. Ersetzen Sie die [Rücksendeadresse] und prüfen Sie den Text.",
     "sent": "E-Mail gesendet"
   },
   "comms": {
@@ -528,5 +528,31 @@
     "uploadImage": "Bild hochladen",
     "video": "Video (URL)",
     "videoHint": "Mit Video wird das Bild als Vorschaubild genutzt."
+  },
+  "wd": {
+    "noOrder": "Bestellung nicht gefunden",
+    "items": "Artikel",
+    "reason": "Grund",
+    "receipt": "Eingangsbestätigung",
+    "returnMethod": "Rücksendung",
+    "refundMethod": "Erstattung",
+    "refundAmount": "Erstattungsbetrag",
+    "note": "Interne Notiz",
+    "notePlaceholder": "Nur für Sie sichtbar",
+    "useTemplate": "Antwort aus Auswahl erstellen",
+    "cancelOrder": "Bestellung stornieren",
+    "thread": "Nachrichten zum Widerruf {{number}}",
+    "hint": "Wählen Sie Rücksendung und Erstattung, klicken Sie auf „Antwort aus Auswahl erstellen“, prüfen Sie den Text und senden Sie ihn. Antworten des Kunden erscheinen hier.",
+    "return": {
+      "LABEL": "Kostenloses DHL-Retourenetikett",
+      "SELF": "Kunde sendet selbst zurück",
+      "NONE": "Keine Rücksendung (nicht versendet)"
+    },
+    "refund": {
+      "ORIGINAL": "Ursprünglicher Zahlungsweg",
+      "BANK": "Überweisung",
+      "PAYPAL": "PayPal",
+      "NONE": "Keine Erstattung (nicht bezahlt)"
+    }
   }
 }

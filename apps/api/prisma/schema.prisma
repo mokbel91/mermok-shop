@@ -454,7 +454,8 @@ model OrderEvent {
 
 /// Customer communication log (Polpo Admin → Communication). One row per message, grouped by `email`.
 /// orderId set   = conversation about that order only; inquiryId set = reply thread of a contact-form inquiry;
-/// neither       = general conversation with the customer (e.g. imported e-mails without an order reference).
+/// withdrawalId  = conversation about that withdrawal (cancellation / return);
+/// none of them  = general conversation with the customer (e.g. imported e-mails without an order reference).
 /// OUT = sent to the customer, IN = from the customer. source: ADMIN | WEBSITE | EMAIL.
 model OrderMessage {
   id         String        @id @default(cuid())
@@ -462,6 +463,8 @@ model OrderMessage {
   order      OrderRequest? @relation(fields: [orderId], references: [id], onDelete: Cascade)
   inquiryId  String?
   inquiry    Inquiry?      @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+  withdrawalId String?
+  withdrawal Withdrawal?   @relation(fields: [withdrawalId], references: [id], onDelete: SetNull)
   email      String
   direction  String
   subject    String?
@@ -505,6 +508,13 @@ model Withdrawal {
   receivedAt    DateTime      @default(now())
   receiptSentAt DateTime?
   processedAt   DateTime?
+  returnMethod  String? // LABEL | SELF | NONE
+  refundMethod  String? // BANK | PAYPAL | ORIGINAL | NONE
+  refundCents   Int?
+  adminNote     String?
+  messages      OrderMessage[]
+
+  @@index([email])
 }
 
 model NewsletterSubscriber {

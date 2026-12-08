@@ -485,7 +485,7 @@
     "title": "Message to",
     "send": "Send email",
     "template": "Insert return instructions",
-    "hint": "The email goes out from the shop address; replies arrive in your mailbox. Replace the [return address] and check the text.",
+    "hint": "The message appears in the conversation under Communication, and so do customer replies. Replace the [return address] and check the text.",
     "sent": "Email sent"
   },
   "comms": {
@@ -528,5 +528,31 @@
     "uploadImage": "Upload image",
     "video": "Video (URL)",
     "videoHint": "With a video, the image is used as its poster."
+  },
+  "wd": {
+    "noOrder": "order not found",
+    "items": "Items",
+    "reason": "Reason",
+    "receipt": "Receipt sent",
+    "returnMethod": "Return",
+    "refundMethod": "Refund",
+    "refundAmount": "Refund amount",
+    "note": "Internal note",
+    "notePlaceholder": "Only visible to you",
+    "useTemplate": "Create reply from selection",
+    "cancelOrder": "Cancel order",
+    "thread": "Messages about withdrawal {{number}}",
+    "hint": "Choose return and refund, click “Create reply from selection”, check the text and send it. Customer replies appear here.",
+    "return": {
+      "LABEL": "Free DHL return label",
+      "SELF": "Customer ships it back",
+      "NONE": "No return (not shipped)"
+    },
+    "refund": {
+      "ORIGINAL": "Original payment method",
+      "BANK": "Bank transfer",
+      "PAYPAL": "PayPal",
+      "NONE": "No refund (not paid)"
+    }
   }
 }

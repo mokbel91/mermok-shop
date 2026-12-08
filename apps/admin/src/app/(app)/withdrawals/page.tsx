@@ -6,6 +6,7 @@ import { App, Button, Input, Modal, Space, Switch, Table, Tag } from 'antd';
 import { useState } from 'react';
 import Link from 'next/link';
 import { dateTime } from '@/lib/format';
+import { withdrawalReply } from '@/lib/withdrawal-text';
 import { http } from '@/providers/http';
 
 interface Row {
@@ -22,12 +23,6 @@ interface Row {
   order: { id: string; status: string } | null;
 }
 
-const RETURN_TEXT: Record<string, (n: string) => string> = {
-  de: (n) => `Guten Tag,\n\nwir haben Ihren Widerruf zur Bestellung ${n} erhalten. Bitte senden Sie die Ware an folgende Adresse zurück:\n\n[Rücksendeadresse]\n\nBitte legen Sie die Bestellnummer bei. Nach Eingang und Prüfung der Ware erstatten wir den Kaufpreis auf dem ursprünglichen Zahlungsweg.\n\nMit freundlichen Grüßen\nMermok`,
-  en: (n) => `Hello,\n\nwe have received your withdrawal for order ${n}. Please send the goods back to:\n\n[return address]\n\nPlease include the order number. Once we have received and checked the goods, we will refund the purchase price using the original payment method.\n\nKind regards\nMermok`,
-  ar: (n) => `مرحباً،\n\nاستلمنا طلب العدول عن الطلب ${n}. يرجى إعادة المنتج إلى العنوان التالي:\n\n[عنوان الإرجاع]\n\nيرجى وضع رقم الطلب مع الشحنة. بعد وصول المنتج وفحصه سنعيد المبلغ بنفس طريقة الدفع الأصلية.\n\nمع التحية\nمرموك`,
-};
-
 /** Withdrawals (§356a BGB) with their timestamped receipt. */
 export default function WithdrawalList() {
   const t = useTranslate();
@@ -41,7 +36,11 @@ export default function WithdrawalList() {
     if (!target || !text.trim()) return;
     setSending(true);
     try {
-      await http(`/admin/withdrawals/${target.id}/message`, { method: 'POST', body: { message: text.trim() } });
+      // same conversation as Polpo Admin → Communication (customer replies are threaded there)
+      await http(`/admin/communications/${encodeURIComponent(target.email)}/messages`, {
+        method: 'POST',
+        body: { direction: 'OUT', body: text.trim(), withdrawalId: target.id },
+      });
       message.success(t('wdMsg.sent'));
       setTarget(null);
       setText('');
@@ -84,7 +83,11 @@ export default function WithdrawalList() {
           render={(o) => (o ? <Tag color="green">{t('common.yes')}</Tag> : <Tag color="orange">{t('common.no')}</Tag>)}
         />
         <Table.Column dataIndex="name" title={t('fields.name')} />
-        <Table.Column dataIndex="email" title={t('fields.email')} />
+        <Table.Column<Row>
+          dataIndex="email"
+          title={t('fields.email')}
+          render={(e: string) => <Link href={`/communications/show/${encodeURIComponent(e)}`}>{e}</Link>}
+        />
         <Table.Column<Row>
           dataIndex="processedAt"
           title={t('fields.processed')}
@@ -113,7 +116,17 @@ export default function WithdrawalList() {
         okButtonProps={{ disabled: !text.trim(), loading: sending }}
       >
         <p style={{ color: '#7a6b5f' }}>{t('wdMsg.hint')}</p>
-        <Button style={{ marginBottom: 12 }} onClick={() => target && setText((RETURN_TEXT[target.locale ?? 'de'] ?? RETURN_TEXT.de)(target.orderNumber))}>
+        <Button style={{ marginBottom: 12 }} onClick={() =>
+            target &&
+            setText(
+              withdrawalReply({
+                locale: target.locale ?? 'de',
+                orderNumber: target.orderNumber,
+                returnMethod: target.order && !['SHIPPED', 'COMPLETED'].includes(target.order.status) ? 'NONE' : 'SELF',
+                refundMethod: 'ORIGINAL',
+              }),
+            )
+          }>
           {t('wdMsg.template')}
         </Button>
         <Input.TextArea rows={9} value={text} onChange={(e) => setText(e.target.value)} maxLength={5000} />

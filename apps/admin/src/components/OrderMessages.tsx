@@ -30,6 +30,7 @@ export function MessageThread({
   extra,
   onChange,
   bordered = true,
+  prefill,
 }: {
   title: ReactNode;
   hint?: ReactNode;
@@ -41,6 +42,8 @@ export function MessageThread({
   extra?: ReactNode;
   onChange?: () => void;
   bordered?: boolean;
+  /** Text to put into the composer (e.g. a reply template); a new nonce replaces the current draft. */
+  prefill?: { text: string; nonce: number };
 }) {
   const t = useTranslate();
   const { message } = App.useApp();
@@ -62,6 +65,10 @@ export function MessageThread({
     else void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadUrl, initial]);
+
+  useEffect(() => {
+    if (prefill) setText(prefill.text);
+  }, [prefill]);
 
   const add = async (direction: 'OUT' | 'IN') => {
     if (!text.trim()) return;

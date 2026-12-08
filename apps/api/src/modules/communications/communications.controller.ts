@@ -11,6 +11,7 @@ class ReplyDto {
   @IsIn(['OUT', 'IN']) direction: 'OUT' | 'IN';
   @IsString() @MinLength(1) @MaxLength(5000) body: string;
   @IsOptional() @IsString() @MaxLength(40) inquiryId?: string;
+  @IsOptional() @IsString() @MaxLength(40) withdrawalId?: string;
   @IsOptional() @IsString() @MaxLength(200) subject?: string;
 }
 

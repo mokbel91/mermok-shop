@@ -21,6 +21,7 @@ import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { MessageThread, type Msg } from '@/components/OrderMessages';
 import { StatusTag } from '@/components/StatusTag';
+import { WithdrawalPanel, type WithdrawalThread } from '@/components/WithdrawalPanel';
 import { dateTime, euro } from '@/lib/format';
 import { http } from '@/providers/http';
 
@@ -48,10 +49,11 @@ interface Thread {
   customer: { id: string; phone: string | null; createdAt: string } | null;
   orders: OrderThread[];
   inquiries: InquiryThread[];
+  withdrawals: Array<WithdrawalThread & { messages: Msg[] }>;
   general: Msg[];
 }
 
-type Selected = { kind: 'order' | 'inquiry'; id: string } | { kind: 'general' };
+type Selected = { kind: 'order' | 'inquiry' | 'withdrawal'; id: string } | { kind: 'general' };
 
 /** All conversations with one customer; each order and each inquiry is handled separately. */
 export default function CommunicationShow() {
@@ -63,19 +65,23 @@ export default function CommunicationShow() {
   const [data, setData] = useState<Thread | null>(null);
   const [loading, setLoading] = useState(true);
   const [sel, setSel] = useState<Selected | null>(null);
+  const [prefill, setPrefill] = useState<{ text: string; nonce: number } | undefined>();
 
   const load = useCallback(async () => {
     try {
       const { data: d } = await http<Thread>(base);
       setData(d);
+      const openWd = d.withdrawals.find((w) => !w.processedAt);
       setSel(
         (cur) =>
           cur ??
-          (d.orders[0]
-            ? { kind: 'order', id: d.orders[0].id }
-            : d.inquiries[0]
-              ? { kind: 'inquiry', id: d.inquiries[0].id }
-              : { kind: 'general' }),
+          (openWd
+            ? { kind: 'withdrawal', id: openWd.id }
+            : d.orders[0]
+              ? { kind: 'order', id: d.orders[0].id }
+              : d.inquiries[0]
+                ? { kind: 'inquiry', id: d.inquiries[0].id }
+                : { kind: 'general' }),
       );
     } catch (e) {
       message.error((e as Error).message);
@@ -109,6 +115,8 @@ export default function CommunicationShow() {
   const order = sel?.kind === 'order' ? data?.orders.find((o) => o.id === sel.id) : undefined;
   const inquiry =
     sel?.kind === 'inquiry' ? data?.inquiries.find((i) => i.id === sel.id) : undefined;
+  const withdrawal =
+    sel?.kind === 'withdrawal' ? data?.withdrawals.find((w) => w.id === sel.id) : undefined;
   const isSel = (s: Selected) => JSON.stringify(s) === JSON.stringify(sel);
   const itemStyle = (active: boolean) => ({
     cursor: 'pointer',
@@ -165,6 +173,34 @@ export default function CommunicationShow() {
                 />
               )}
             </Card>
+
+            {data.withdrawals.length > 0 && (
+              <Card size="small" title={t('resources.withdrawals')} style={{ marginBottom: 16 }}>
+                <AntList
+                  dataSource={data.withdrawals}
+                  renderItem={(w) => (
+                    <AntList.Item
+                      style={itemStyle(isSel({ kind: 'withdrawal', id: w.id }))}
+                      onClick={() => {
+                        setPrefill(undefined);
+                        setSel({ kind: 'withdrawal', id: w.id });
+                      }}
+                    >
+                      <Space direction="vertical" size={0} style={{ width: '100%' }}>
+                        <Space style={{ justifyContent: 'space-between', width: '100%' }}>
+                          <Typography.Text strong>{w.orderNumber}</Typography.Text>
+                          <StatusTag status={w.processedAt ? 'CLOSED' : 'OPEN'} />
+                        </Space>
+                        <Typography.Text type="secondary">
+                          {dateTime(w.receivedAt)} ·{' '}
+                          {t('comms.messageCount', { count: w.messages.length })}
+                        </Typography.Text>
+                      </Space>
+                    </AntList.Item>
+                  )}
+                />
+              </Card>
+            )}
 
             <Card size="small" title={t('resources.inquiries')} style={{ marginBottom: 16 }}>
               {data.inquiries.length === 0 ? (
@@ -267,6 +303,25 @@ export default function CommunicationShow() {
                 postExtra={{ inquiryId: inquiry.id }}
                 onChange={() => void load()}
               />
+            )}
+            {withdrawal && (
+              <>
+                <WithdrawalPanel
+                  w={withdrawal}
+                  onChanged={() => void load()}
+                  onTemplate={(text) => setPrefill({ text, nonce: Date.now() })}
+                />
+                <MessageThread
+                  key={withdrawal.id}
+                  title={t('wd.thread', { number: withdrawal.orderNumber })}
+                  hint={t('wd.hint')}
+                  initial={withdrawal.messages}
+                  postUrl={`${base}/messages`}
+                  postExtra={{ withdrawalId: withdrawal.id }}
+                  prefill={prefill}
+                  onChange={() => void load()}
+                />
+              </>
             )}
             {sel?.kind === 'general' && (
               <MessageThread

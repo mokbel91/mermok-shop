@@ -18,6 +18,7 @@ export interface ThreadSummary {
   orderCount: number;
   openOrders: number;
   openInquiries: number;
+  openWithdrawals: number;
   messageCount: number;
   lastActivity: string;
   lastMessage: string | null;
@@ -48,7 +49,7 @@ export class CommunicationsService {
   /** One row per customer e-mail, newest activity first. */
   async threads(q: string | undefined, skip: number, take: number, onlyOpen: boolean) {
     const like = q ? { contains: q, mode: 'insensitive' as const } : undefined;
-    const [orders, inquiries, messages, customers] = await Promise.all([
+    const [orders, inquiries, withdrawals, messages, customers] = await Promise.all([
       this.prisma.orderRequest.groupBy({
         by: ['email', 'status'],
         where: like ? { OR: [{ email: like }, { number: like }] } : undefined,
@@ -60,6 +61,10 @@ export class CommunicationsService {
         where: like ? { OR: [{ email: like }, { name: like }] } : undefined,
         _count: { _all: true },
         _max: { createdAt: true },
+      }),
+      this.prisma.withdrawal.findMany({
+        where: like ? { OR: [{ email: like }, { orderNumber: like }, { name: like }] } : undefined,
+        select: { email: true, processedAt: true, receivedAt: true },
       }),
       this.prisma.orderMessage.groupBy({
         by: ['email'],
@@ -87,6 +92,7 @@ export class CommunicationsService {
           orderCount: 0,
           openOrders: 0,
           openInquiries: 0,
+          openWithdrawals: 0,
           messageCount: 0,
           lastActivity: new Date(0).toISOString(),
           lastMessage: null,
@@ -107,6 +113,10 @@ export class CommunicationsService {
       const t = touch(i.email, i._max.createdAt);
       if (i.status === 'OPEN') t.openInquiries += i._count._all;
     }
+    for (const w of withdrawals) {
+      const t = touch(w.email, w.receivedAt);
+      if (!w.processedAt) t.openWithdrawals++;
+    }
     for (const m of messages) {
       const t = touch(m.email, m._max.createdAt);
       t.messageCount += m._count._all;
@@ -120,7 +130,7 @@ export class CommunicationsService {
     }
 
     let rows = [...map.values()];
-    if (onlyOpen) rows = rows.filter((r) => r.openInquiries > 0 || r.openOrders > 0);
+    if (onlyOpen) rows = rows.filter((r) => r.openInquiries > 0 || r.openOrders > 0 || r.openWithdrawals > 0);
     rows.sort((a, b) => b.lastActivity.localeCompare(a.lastActivity));
     const total = rows.length;
     const page = rows.slice(skip, skip + take);
@@ -156,11 +166,11 @@ export class CommunicationsService {
     return { rows: page, total };
   }
 
-  /** Everything for one customer: orders (each with its own thread), inquiries, general messages. */
+  /** Everything for one customer: orders, inquiries and withdrawals (each its own thread), general messages. */
   async thread(rawEmail: string) {
     const email = this.normalize(rawEmail);
     const insensitive = { equals: email, mode: 'insensitive' as const };
-    const [customer, orders, inquiries, messages] = await Promise.all([
+    const [customer, orders, inquiries, withdrawals, messages] = await Promise.all([
       this.prisma.customer.findUnique({
         where: { email },
         select: {
@@ -181,13 +191,18 @@ export class CommunicationsService {
         where: { email: insensitive },
         orderBy: { createdAt: 'desc' },
       }),
+      this.prisma.withdrawal.findMany({
+        where: { email: insensitive },
+        orderBy: { receivedAt: 'desc' },
+        include: { order: { select: { id: true, number: true, status: true, totalCents: true } } },
+      }),
       this.prisma.orderMessage.findMany({
         where: { email },
         orderBy: { createdAt: 'asc' },
         select: MESSAGE_SELECT,
       }),
     ]);
-    if (!customer && orders.length === 0 && inquiries.length === 0 && messages.length === 0) {
+    if (!customer && orders.length === 0 && inquiries.length === 0 && withdrawals.length === 0 && messages.length === 0) {
       throw new NotFoundException('errors.notFound');
     }
     const addr = orders[0]?.shippingAddress as Record<string, string> | undefined;
@@ -205,13 +220,18 @@ export class CommunicationsService {
       orders: orders.map((o) => ({
         ...this.orders.toDto(o),
         allowedTransitions: ORDER_TRANSITIONS[o.status as OrderStatus],
-        messages: messages.filter((m) => m.orderId === o.id),
+        messages: messages.filter((m) => m.orderId === o.id && !m.withdrawalId),
       })),
       inquiries: inquiries.map((i) => ({
         ...i,
         messages: messages.filter((m) => m.inquiryId === i.id),
       })),
-      general: messages.filter((m) => !m.orderId && !m.inquiryId),
+      withdrawals: withdrawals.map((w) => ({
+        ...w,
+        order: w.order ? { ...w.order, allowedTransitions: ORDER_TRANSITIONS[w.order.status as OrderStatus] } : null,
+        messages: messages.filter((m) => m.withdrawalId === w.id),
+      })),
+      general: messages.filter((m) => !m.orderId && !m.inquiryId && !m.withdrawalId),
     };
   }
 
@@ -221,7 +241,7 @@ export class CommunicationsService {
    */
   async reply(
     rawEmail: string,
-    dto: { body: string; direction: 'OUT' | 'IN'; inquiryId?: string; subject?: string },
+    dto: { body: string; direction: 'OUT' | 'IN'; inquiryId?: string; withdrawalId?: string; subject?: string },
     userId: string,
   ) {
     const email = this.normalize(rawEmail);
@@ -238,6 +258,14 @@ export class CommunicationsService {
       // data isolation: the inquiry must belong to this customer
       if (!inquiry) throw new NotFoundException('errors.notFound');
     }
+    let withdrawal: { id: string; name: string; locale: string; orderNumber: string } | null = null;
+    if (dto.withdrawalId) {
+      withdrawal = await this.prisma.withdrawal.findFirst({
+        where: { id: dto.withdrawalId, email: { equals: email, mode: 'insensitive' } },
+        select: { id: true, name: true, locale: true, orderNumber: true },
+      });
+      if (!withdrawal) throw new NotFoundException('errors.notFound');
+    }
     const customer = await this.prisma.customer.findUnique({
       where: { email },
       select: { firstName: true, locale: true },
@@ -247,28 +275,38 @@ export class CommunicationsService {
       orderBy: { createdAt: 'desc' },
       select: { locale: true, shippingAddress: true },
     });
-    const locale = toLocale(inquiry?.locale ?? customer?.locale ?? lastOrder?.locale ?? 'de');
+    const locale = toLocale(withdrawal?.locale ?? inquiry?.locale ?? customer?.locale ?? lastOrder?.locale ?? 'de');
     const firstName =
       customer?.firstName ??
       (lastOrder?.shippingAddress as { firstName?: string } | null)?.firstName ??
-      inquiry?.name.trim().split(/\s+/)[0];
+      (withdrawal ?? inquiry)?.name.trim().split(/\s+/)[0];
 
     let externalId: string | undefined;
-    const subject = dto.subject?.trim() || undefined;
+    const subject = dto.subject?.trim() || (withdrawal ? `Widerruf ${withdrawal.orderNumber}` : undefined);
     if (dto.direction === 'OUT') {
       externalId = this.notifications.newMessageId();
       // answer the customer's last mail in this thread → one conversation in their mail app
       const lastIn = await this.prisma.orderMessage.findFirst({
-        where: { email, inquiryId: inquiry?.id ?? null, orderId: null, direction: 'IN', externalId: { not: null } },
+        where: {
+          email,
+          inquiryId: inquiry?.id ?? null,
+          withdrawalId: withdrawal?.id ?? null,
+          orderId: null,
+          direction: 'IN',
+          externalId: { not: null },
+        },
         orderBy: { createdAt: 'desc' },
         select: { externalId: true },
       });
       try {
         await this.notifications.send(
-          'customerMessage',
+          withdrawal ? 'orderMessage' : 'customerMessage',
           email,
           locale,
-          { customerName: firstName, message: body, subject },
+          // withdrawal: subject carries the order number ("Rückfrage zu Ihrer Bestellung MRK-…")
+          withdrawal
+            ? { number: withdrawal.orderNumber, customerName: firstName, message: body }
+            : { customerName: firstName, message: body, subject },
           { immediate: true, messageId: externalId, inReplyTo: lastIn?.externalId ?? undefined },
         );
       } catch (e) {
@@ -280,6 +318,7 @@ export class CommunicationsService {
       data: {
         email,
         inquiryId: inquiry?.id,
+        withdrawalId: withdrawal?.id,
         direction: dto.direction,
         subject,
         body,

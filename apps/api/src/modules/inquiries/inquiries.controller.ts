@@ -1,11 +1,11 @@
-import { BadGatewayException, BadRequestException, Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
 import { ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import { Throttle } from '@nestjs/throttler';
 import type { InquiryStatus, InquiryTopic, Prisma } from '@prisma/client';
 import type { Response } from 'express';
 import { toLocale } from '@mermok/shared';
-import { CurrentStaff, Staff, type StaffPrincipal } from '../../common/decorators/auth.decorators';
+import { Staff } from '../../common/decorators/auth.decorators';
 import { parseListQuery, sendList } from '../../common/list-query';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -13,8 +13,12 @@ import { InquiryDto, NewsletterDto, WithdrawalDto } from './inquiries.dto';
 import { NewsletterService } from './newsletter.service';
 import { MESSAGE_SELECT } from '../communications/message-select';
 
-class WithdrawalMessageDto {
-  @IsString() @MinLength(1) @MaxLength(5000) message: string;
+class WithdrawalUpdateDto {
+  @IsOptional() @IsBoolean() processed?: boolean;
+  @IsOptional() @IsIn(['LABEL', 'SELF', 'NONE', null]) returnMethod?: string | null;
+  @IsOptional() @IsIn(['BANK', 'PAYPAL', 'ORIGINAL', 'NONE', null]) refundMethod?: string | null;
+  @IsOptional() @IsInt() @Min(0) refundCents?: number | null;
+  @IsOptional() @IsString() @MaxLength(5000) adminNote?: string | null;
 }
 
 @ApiTags('inquiries')
@@ -112,7 +116,7 @@ export class InquiriesController {
 
     await this.prisma.orderMessage.create({
       data: {
-        orderId: order?.id,
+        withdrawalId: w.id,
         email,
         direction: 'IN',
         source: 'WEBSITE',
@@ -164,29 +168,6 @@ export class AdminInquiriesController {
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
   ) {}
-
-  /** Write to the customer who withdrew (return instructions, questions). Reply-To is the shop mailbox. */
-  @ApiExcludeEndpoint()
-  @Post('withdrawals/:id/message')
-  async messageWithdrawal(@Param('id') id: string, @Body() dto: WithdrawalMessageDto, @CurrentStaff() user: StaffPrincipal) {
-    const w = await this.prisma.withdrawal.findUniqueOrThrow({ where: { id } });
-    const message = dto.message.trim();
-    try {
-      await this.notifications.send(
-        'orderMessage',
-        w.email,
-        toLocale(w.locale),
-        { number: w.orderNumber, customerName: w.name.trim().split(/\s+/)[0], message },
-        { replyTo: this.notifications.shopInbox, immediate: true },
-      );
-    } catch (e) {
-      throw new BadGatewayException(`Email could not be sent: ${(e as Error).message}`);
-    }
-    await this.prisma.orderMessage.create({
-      data: { orderId: w.orderId, email: w.email.toLowerCase(), direction: 'OUT', subject: `Widerruf ${w.orderNumber}`, body: message, userId: user.id },
-    });
-    return { ok: true };
-  }
 
   @Get('inquiries')
   async inquiries(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {
@@ -264,10 +245,16 @@ export class AdminInquiriesController {
   }
 
   @Patch('withdrawals/:id')
-  processWithdrawal(@Param('id') id: string, @Body() body: { processed: boolean }) {
+  processWithdrawal(@Param('id') id: string, @Body() body: WithdrawalUpdateDto) {
     return this.prisma.withdrawal.update({
       where: { id },
-      data: { processedAt: body.processed ? new Date() : null },
+      data: {
+        ...(body.processed !== undefined ? { processedAt: body.processed ? new Date() : null } : {}),
+        ...(body.returnMethod !== undefined ? { returnMethod: body.returnMethod } : {}),
+        ...(body.refundMethod !== undefined ? { refundMethod: body.refundMethod } : {}),
+        ...(body.refundCents !== undefined ? { refundCents: body.refundCents } : {}),
+        ...(body.adminNote !== undefined ? { adminNote: body.adminNote?.trim() || null } : {}),
+      },
     });
   }
 

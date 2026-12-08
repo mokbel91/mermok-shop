@@ -184,7 +184,7 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
   /** Replies imported before threading existed ("Re: …" in general messages) move to the thread they answer. */
   private async rethreadGeneral() {
     const loose = await this.prisma.orderMessage.findMany({
-      where: { source: 'EMAIL', direction: 'IN', orderId: null, inquiryId: null },
+      where: { source: 'EMAIL', direction: 'IN', orderId: null, inquiryId: null, withdrawalId: null },
       orderBy: { createdAt: 'desc' },
       take: 200,
       select: { id: true, email: true, subject: true, createdAt: true },
@@ -196,10 +196,10 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
           email: m.email,
           direction: 'OUT',
           createdAt: { lte: m.createdAt, gte: new Date(m.createdAt.getTime() - 60 * 24 * 3600 * 1000) },
-          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }],
+          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }, { withdrawalId: { not: null } }],
         },
         orderBy: { createdAt: 'desc' },
-        select: { orderId: true, inquiryId: true },
+        select: { orderId: true, inquiryId: true, withdrawalId: true },
       });
       if (lastOut) await this.prisma.orderMessage.update({ where: { id: m.id }, data: lastOut });
     }
@@ -218,7 +218,7 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
     body: string,
     inReplyTo?: string,
     references?: string | string[],
-  ): Promise<{ orderId: string | null; inquiryId: string | null }> {
+  ): Promise<{ orderId: string | null; inquiryId: string | null; withdrawalId: string | null }> {
     const refs = [inReplyTo, ...(Array.isArray(references) ? references : references ? references.split(/\s+/) : [])]
       .map((r) => r?.trim())
       .filter((r): r is string => !!r);
@@ -226,18 +226,25 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
       const parent = await this.prisma.orderMessage.findFirst({
         where: { externalId: { in: refs }, email: customerEmail },
         orderBy: { createdAt: 'desc' },
-        select: { orderId: true, inquiryId: true },
+        select: { orderId: true, inquiryId: true, withdrawalId: true },
       });
-      if (parent && (parent.orderId || parent.inquiryId)) return parent;
+      if (parent && (parent.orderId || parent.inquiryId || parent.withdrawalId)) return parent;
     }
 
     const number = (subject && ORDER_NO.exec(subject)?.[0]) || ORDER_NO.exec(body)?.[0];
     if (number) {
+      // an open withdrawal for this order wins: the conversation is about cancelling / returning it
+      const wd = await this.prisma.withdrawal.findFirst({
+        where: { orderNumber: number.toUpperCase(), email: customerEmail, processedAt: null },
+        orderBy: { receivedAt: 'desc' },
+        select: { id: true },
+      });
+      if (wd) return { orderId: null, inquiryId: null, withdrawalId: wd.id };
       const order = await this.prisma.orderRequest.findFirst({
         where: { number: number.toUpperCase(), email: customerEmail },
         select: { id: true },
       });
-      if (order) return { orderId: order.id, inquiryId: null };
+      if (order) return { orderId: order.id, inquiryId: null, withdrawalId: null };
     }
 
     if (subject && /^\s*(re|aw|antw|sv|رد)\s*:/i.test(subject)) {
@@ -246,14 +253,14 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
           email: customerEmail,
           direction: 'OUT',
           createdAt: { gte: new Date(Date.now() - 60 * 24 * 3600 * 1000) },
-          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }],
+          OR: [{ orderId: { not: null } }, { inquiryId: { not: null } }, { withdrawalId: { not: null } }],
         },
         orderBy: { createdAt: 'desc' },
-        select: { orderId: true, inquiryId: true },
+        select: { orderId: true, inquiryId: true, withdrawalId: true },
       });
       if (lastOut) return lastOut;
     }
-    return { orderId: null, inquiryId: null };
+    return { orderId: null, inquiryId: null, withdrawalId: null };
   }
 
   private async store(source: Buffer, messageId: string): Promise<boolean> {
@@ -293,6 +300,7 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
           email: customerEmail,
           orderId: thread.orderId,
           inquiryId: thread.inquiryId,
+          withdrawalId: thread.withdrawalId,
           direction,
           subject,
           body,

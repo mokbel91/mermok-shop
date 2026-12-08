@@ -15,6 +15,7 @@ interface Row {
   orderCount: number;
   openOrders: number;
   openInquiries: number;
+  openWithdrawals: number;
   messageCount: number;
   lastActivity: string;
   lastMessage: string | null;
@@ -130,6 +131,10 @@ export default function CommunicationList() {
         <Table.Column<Row>
           title={t('resources.inquiries')}
           render={(_, r) => (r.openInquiries > 0 ? <Badge count={r.openInquiries} /> : '–')}
+        />
+        <Table.Column<Row>
+          title={t('resources.withdrawals')}
+          render={(_, r) => (r.openWithdrawals > 0 ? <Badge count={r.openWithdrawals} color="red" /> : '–')}
         />
         <Table.Column<Row>
           title={t('comms.lastMessage')}

@@ -1976,6 +1976,16 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawalUpdateDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -3371,6 +3381,10 @@
         "required": [
           "email"
         ]
+      },
+      "WithdrawalUpdateDto": {
+        "type": "object",
+        "properties": {}
       },
       "UpdateMeDto": {
         "type": "object",
