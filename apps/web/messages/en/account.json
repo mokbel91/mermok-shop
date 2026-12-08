@@ -129,27 +129,5 @@
     "save": "Save password",
     "done": "Your password has been changed. You can now sign in.",
     "toLogin": "Go to sign in"
-  },
-  "track": {
-    "title": "Track your order",
-    "lead": "Enter your order number to see the current status of your order.",
-    "label": "Order number",
-    "placeholder": "MRK-2026-00001",
-    "submit": "Show status",
-    "notFound": "No order was found for this number. Please check the number in your email.",
-    "error": "The status could not be retrieved right now. Please try again later.",
-    "placed": "Received on",
-    "trackingNo": "Tracking number",
-    "parcel": "Track parcel",
-    "history": "History",
-    "text": {
-      "NEW": "We have received your order request and will get back to you with the next steps.",
-      "CONFIRMED": "Your order is confirmed. We have emailed you the payment details.",
-      "AWAITING_PAYMENT": "We are waiting for your payment. You will find the payment details in our email.",
-      "PAID": "Your payment has arrived. We are preparing the shipment.",
-      "SHIPPED": "Your order is on its way.",
-      "COMPLETED": "Your order is complete. Thank you.",
-      "CANCELLED": "This order has been cancelled."
-    }
   }
 }

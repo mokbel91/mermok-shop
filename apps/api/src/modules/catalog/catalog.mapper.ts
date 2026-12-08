@@ -99,7 +99,6 @@ export class CatalogMapper {
       depthCm: p.depthCm,
       foodSafe: p.foodSafe,
       videoUrl: p.videoUrl,
-      showProcess: p.showProcess,
       variants,
       availableLocales: availableLocalesOf(p.translations),
       related: related.map((r) => this.listItem(r, locale)),

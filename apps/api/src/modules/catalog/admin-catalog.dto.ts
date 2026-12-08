@@ -67,7 +67,6 @@ export class ProductInputDto {
   @ApiPropertyOptional() @IsOptional() @IsNumber() widthCm?: number | null;
   @ApiPropertyOptional() @IsOptional() @IsNumber() depthCm?: number | null;
   @ApiPropertyOptional() @IsOptional() @IsString() videoUrl?: string | null;
-  @ApiPropertyOptional() @IsOptional() @IsBoolean() showProcess?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsString() categoryId?: string | null;
 
   @ApiProperty({ type: [ProductTranslationDto] })

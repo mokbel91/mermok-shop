@@ -140,17 +140,12 @@ describe('Mermok API (e2e)', () => {
     expect(res.headers['x-total-count']).toBeDefined();
   });
 
-it('allows publishing a product with missing translations', async () => {
-  await request(app.getHttpServer())
-    .post('/admin/products?locale=en')
-    .set('Cookie', staffCookie)
-    .send({
-      sku: `E2E-${Date.now()}`,
-      priceCents: 1000,
-      stock: 1,
-      status: 'PUBLISHED',
-      translations: [{ locale: 'de', name: 'Test', description: 'Test' }]
-    })
-    .expect(201);
-});
+  it('refuses to publish a product with missing translations', async () => {
+    const res = await request(app.getHttpServer())
+      .post('/admin/products?locale=en')
+      .set('Cookie', staffCookie)
+      .send({ sku: `E2E-${Date.now()}`, priceCents: 1000, stock: 1, status: 'PUBLISHED', translations: [{ locale: 'de', name: 'Test', description: 'Test' }] })
+      .expect(400);
+    expect(res.body.missingLocales).toEqual(['en', 'ar']);
+  });
 });

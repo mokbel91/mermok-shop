@@ -111,25 +111,6 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  /**
-   * Sends right away (no queue) and reports the real SMTP result, so staff see a
-   * failure in the admin instead of a silent log line. Never throws.
-   */
-  async sendNow(
-    template: TemplateName,
-    to: string,
-    locale: Locale,
-    data: Record<string, unknown>,
-    options?: { replyTo?: string },
-  ): Promise<{ ok: true } | { ok: false; error: string }> {
-    try {
-      await this.deliver({ template, to, locale, data, replyTo: options?.replyTo });
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: (e as Error).message };
-    }
-  }
-
   private async deliver(job: EmailJob) {
     this.logger.log(`Attempting ${job.template} to ${job.to}`);
 

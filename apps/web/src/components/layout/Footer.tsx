@@ -88,9 +88,6 @@ export async function Footer({ locale, categories }: { locale: Locale; categorie
                 <Link href="/withdrawal">{t('footer.withdraw')}</Link>
               </li>
               <li>
-                <Link href="/track">{t('footer.track')}</Link>
-              </li>
-              <li>
                 <Link href={legal('pflege')}>{t('footer.care')}</Link>
               </li>
             </ul>

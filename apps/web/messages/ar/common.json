@@ -72,8 +72,7 @@
     "accessibility": "إمكانية الوصول",
     "cookieSettings": "إعدادات ملفات تعريف الارتباط",
     "bankTransfer": "تحويل بنكي",
-    "social": "مرموك على {network}",
-    "track": "تتبّع طلبك"
+    "social": "مرموك على {network}"
   },
   "product": {
     "pureCopper": "مصنوع يدويًا",

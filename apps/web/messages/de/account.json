@@ -129,27 +129,5 @@
     "save": "Passwort speichern",
     "done": "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.",
     "toLogin": "Zur Anmeldung"
-  },
-  "track": {
-    "title": "Bestellung verfolgen",
-    "lead": "Geben Sie Ihre Bestellnummer ein, um den aktuellen Stand Ihrer Bestellung zu sehen.",
-    "label": "Bestellnummer",
-    "placeholder": "MRK-2026-00001",
-    "submit": "Status anzeigen",
-    "notFound": "Zu dieser Nummer wurde keine Bestellung gefunden. Bitte prüfen Sie die Nummer in Ihrer E-Mail.",
-    "error": "Der Status konnte gerade nicht abgerufen werden. Bitte versuchen Sie es später erneut.",
-    "placed": "Eingegangen am",
-    "trackingNo": "Sendungsnummer",
-    "parcel": "Sendung verfolgen",
-    "history": "Verlauf",
-    "text": {
-      "NEW": "Wir haben Ihre Bestellanfrage erhalten und melden uns mit den nächsten Schritten.",
-      "CONFIRMED": "Ihre Bestellung ist bestätigt. Die Zahlungsdaten haben wir Ihnen per E-Mail gesendet.",
-      "AWAITING_PAYMENT": "Wir warten auf Ihre Zahlung. Die Zahlungsdaten finden Sie in unserer E-Mail.",
-      "PAID": "Ihre Zahlung ist eingegangen. Wir bereiten den Versand vor.",
-      "SHIPPED": "Ihre Bestellung ist unterwegs.",
-      "COMPLETED": "Ihre Bestellung ist abgeschlossen. Vielen Dank.",
-      "CANCELLED": "Diese Bestellung wurde storniert."
-    }
   }
 }

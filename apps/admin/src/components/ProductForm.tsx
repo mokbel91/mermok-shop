@@ -2,12 +2,11 @@
 
 import { Create, Edit, useSelect } from '@refinedev/antd';
 import { useCreate, useCustomMutation, useNavigation, useOne, useTranslate, useUpdate } from '@refinedev/core';
-import { Alert, App, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Switch, Tabs, Tag, Upload } from 'antd';
-import { DeleteOutlined, PlusOutlined, TranslationOutlined, UploadOutlined } from '@ant-design/icons';
+import { Alert, App, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Switch, Tabs, Tag } from 'antd';
+import { DeleteOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import { toCents, toEur } from '@/lib/format';
 import type { ApiHttpError } from '@/providers/http';
-import { http } from '@/providers/http';
 import { ImageManager, type AdminMedia } from './ImageManager';
 import { SeoPreview } from './SeoPreview';
 
@@ -34,7 +33,6 @@ interface ProductRecord {
   widthCm: number | null;
   depthCm: number | null;
   videoUrl: string | null;
-  showProcess: boolean;
   categoryId: string | null;
   translations: Array<Record<string, unknown> & { locale: L }>;
   variants: Array<{ id: string; sku: string; option: string; priceDeltaCents: number; stock: number; labels: Record<string, string> }>;
@@ -60,7 +58,6 @@ function toForm(r: ProductRecord) {
     widthCm: r.widthCm,
     depthCm: r.depthCm,
     videoUrl: r.videoUrl,
-    showProcess: r.showProcess !== false,
     categoryId: r.categoryId ?? undefined,
     tr: Object.fromEntries(r.translations.map((t) => [t.locale, Object.fromEntries(TR_FIELDS.map((f) => [f, t[f] ?? undefined]))])),
     variants: r.variants.map((v) => ({ id: v.id, sku: v.sku, option: v.option, priceDeltaEur: toEur(v.priceDeltaCents), stock: v.stock, labels: v.labels })),
@@ -88,7 +85,6 @@ function fromForm(v: FormValues, images: AdminMedia[]) {
     widthCm: v.widthCm ?? null,
     depthCm: v.depthCm ?? null,
     videoUrl: v.videoUrl || null,
-    showProcess: v.showProcess !== false,
     categoryId: v.categoryId ?? null,
     translations: LOCALES.filter((l) => tr[l]?.name).map((l) => {
       const out: Record<string, unknown> = { locale: l };
@@ -180,7 +176,7 @@ export function ProductForm({ id }: { id?: string }) {
 
   const Wrapper = id ? Edit : Create;
   const body = (
-    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, isUnique: false, foodSafe: false, showProcess: true, variants: [] }}>
+    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ status: 'DRAFT', badge: 'none', stock: 0, sort: 0, featured: false, isUnique: false, foodSafe: false, variants: [] }}>
       {missing.length > 0 && (
         <Alert type="warning" showIcon style={{ marginBottom: 16 }} message={t('products.missingLocales', { locales: missing.join(', ').toUpperCase() })} />
       )}
@@ -329,11 +325,8 @@ export function ProductForm({ id }: { id?: string }) {
             <Form.Item name="weightG" label={t('fields.weight')}>
               <InputNumber min={0} style={{ width: '100%' }} />
             </Form.Item>
-            <Form.Item name="showProcess" label={t('fields.showProcess')} valuePropName="checked">
-              <Switch />
-            </Form.Item>
-            <Form.Item name="videoUrl" label={t('fields.videoUrl')} extra={t('products.videoHint')}>
-              <VideoField />
+            <Form.Item name="videoUrl" label={t('fields.videoUrl')}>
+              <Input type="url" />
             </Form.Item>
           </Card>
         </Col>
@@ -412,61 +405,5 @@ function LocaleFields({ locale }: { locale: L }) {
         <Checkbox>{t('products.draft')}</Checkbox>
       </Form.Item>
     </div>
-  );
-}
-
-const IMAGE_URL = /\.(webp|gif|png|jpe?g|avif)(\?|$)/i;
-
-/** Product video: upload straight from the phone/computer (MP4, MOV, WebM, GIF) or paste a link. */
-function VideoField({ value, onChange }: { value?: string | null; onChange?: (v: string | null) => void }) {
-  const t = useTranslate();
-  const { message } = App.useApp();
-  const [busy, setBusy] = useState(false);
-
-  const upload = async (file: File) => {
-    setBusy(true);
-    try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const { data } = await http<AdminMedia>('/admin/media', { method: 'POST', formData: fd });
-      onChange?.(data.url);
-      message.success(t('products.videoUploaded'));
-    } catch (e) {
-      message.error((e as Error).message ?? 'Upload failed');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <Space direction="vertical" style={{ width: '100%' }}>
-      {value &&
-        (IMAGE_URL.test(value) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={value} alt="" style={{ maxWidth: '100%', maxHeight: 180, borderRadius: 8 }} />
-        ) : (
-          <video src={value} controls playsInline style={{ maxWidth: '100%', maxHeight: 220, borderRadius: 8 }} />
-        ))}
-      <Space wrap>
-        <Upload
-          accept="video/mp4,video/quicktime,video/webm,image/gif,.mp4,.mov,.m4v,.webm,.gif"
-          showUploadList={false}
-          beforeUpload={(file) => {
-            void upload(file);
-            return false;
-          }}
-        >
-          <Button icon={<UploadOutlined />} loading={busy}>
-            {t('products.videoUpload')}
-          </Button>
-        </Upload>
-        {value && (
-          <Button danger icon={<DeleteOutlined />} onClick={() => onChange?.(null)}>
-            {t('products.videoRemove')}
-          </Button>
-        )}
-      </Space>
-      <Input type="url" dir="ltr" value={value ?? ''} onChange={(e) => onChange?.(e.target.value || null)} placeholder="https://" />
-    </Space>
   );
 }

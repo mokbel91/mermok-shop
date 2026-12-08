@@ -65,7 +65,6 @@ export interface ProductDetailDto extends ProductListItemDto {
   manufacturing?: string | null;
   foodSafe: boolean;
   videoUrl?: string | null;
-  showProcess?: boolean;
   variants: VariantDto[];
   availableLocales: Locale[];
   related: ProductListItemDto[];

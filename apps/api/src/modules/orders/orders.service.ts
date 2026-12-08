@@ -149,13 +149,10 @@ export class OrdersService {
 
     const data = this.emailData(order, s.bankDetails);
     await this.notifications.send('orderReceived', order.email, locale, data);
-    await this.notifications.send(
-      'orderNewShop',
-      this.notifications.shopInbox,
-      'de',
-      { ...data, email: order.email },
-      { replyTo: order.email },
-    );
+    await this.notifications.send('orderNewShop', this.notifications.shopInbox, 'de', {
+      ...data,
+      email: order.email,
+    });
     return this.toDto(order);
   }
 

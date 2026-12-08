@@ -2,7 +2,7 @@
 
 import { useTranslate } from '@refinedev/core';
 import { SaveOutlined, SendOutlined } from '@ant-design/icons';
-import { Alert, App, Button, Card, Empty, Input, Space, Tag, Typography } from 'antd';
+import { App, Button, Card, Empty, Input, Space, Tag, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { http } from '@/providers/http';
 
@@ -21,7 +21,6 @@ export function OrderMessages({ orderId }: { orderId: string }) {
   const [items, setItems] = useState<Msg[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<string | null>(null);
 
   const load = async () => {
     try {
@@ -40,14 +39,10 @@ export function OrderMessages({ orderId }: { orderId: string }) {
     if (!text.trim()) return;
     setBusy(true);
     try {
-      const { data } = await http<{ emailError?: string }>(`/admin/orders/${orderId}/messages`, { method: 'POST', body: { direction, body: text.trim() } });
+      await http(`/admin/orders/${orderId}/messages`, { method: 'POST', body: { direction, body: text.trim() } });
       setText('');
       await load();
-      if (data.emailError) setFailure(data.emailError);
-      else {
-        setFailure(null);
-        message.success(t(direction === 'OUT' ? 'orders.messages.sent' : 'orders.messages.saved'));
-      }
+      message.success(t(direction === 'OUT' ? 'orders.messages.sent' : 'orders.messages.saved'));
     } catch (e) {
       message.error((e as Error).message);
     } finally {
@@ -58,7 +53,6 @@ export function OrderMessages({ orderId }: { orderId: string }) {
   return (
     <Card title={t('orders.messages.title')} style={{ marginBottom: 24 }}>
       <Typography.Paragraph type="secondary">{t('orders.messages.hint')}</Typography.Paragraph>
-      {failure && <Alert type="error" showIcon closable onClose={() => setFailure(null)} style={{ marginBottom: 16 }} message={t('orders.messages.sendFailed', { error: failure })} />}
       {items.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('orders.messages.empty')} />}
       <Space direction="vertical" size={10} style={{ width: '100%', marginBottom: 16 }}>
         {items.map((m) => (

@@ -78,9 +78,6 @@
       "subject": "Rückfrage zu Ihrer Bestellung {number}",
       "greeting": "Guten Tag {name},",
       "reply": "Sie können einfach auf diese E-Mail antworten."
-    },
-    "withdrawalReturn": {
-      "body": "wir haben Ihren Widerruf zu Bestellung {number} erhalten. So geht es weiter: Bitte verpacken Sie die Artikel sorgfältig und antworten Sie auf diese E-Mail, damit wir Ihnen die Rücksendeadresse und – falls erforderlich – ein Rücksendeetikett mitteilen. Nach Eingang und Prüfung der Ware erstatten wir Ihnen den Kaufpreis."
     }
   }
 }

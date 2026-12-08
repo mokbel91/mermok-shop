@@ -51,7 +51,7 @@ export class MediaController {
       },
     },
   })
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 100 * 1024 * 1024 } }))
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 15 * 1024 * 1024 } }))
   upload(@UploadedFile() file: Express.Multer.File, @Body() body: Record<string, string>) {
     return this.media.upload(file, { de: body.alt_de, en: body.alt_en, ar: body.alt_ar });
   }

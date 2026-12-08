@@ -13,9 +13,7 @@ export class RevalidateService {
   constructor(private readonly config: ConfigService<Env, true>) {}
 
   trigger(tags: string[]) {
-    const internal: string | undefined = this.config.get('WEB_INTERNAL_URL', { infer: true });
-    const base: string = internal || this.config.get('WEB_URL', { infer: true });
-    const url = `${base.replace(/\/$/, '')}/api/revalidate`;
+    const url = `${this.config.get('WEB_URL', { infer: true })}/api/revalidate`;
     fetch(url, {
       method: 'POST',
       headers: {

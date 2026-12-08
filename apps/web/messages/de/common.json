@@ -72,8 +72,7 @@
     "accessibility": "Barrierefreiheit",
     "cookieSettings": "Cookie-Einstellungen",
     "bankTransfer": "Überweisung",
-    "social": "Mermok auf {network}",
-    "track": "Bestellung verfolgen"
+    "social": "Mermok auf {network}"
   },
   "product": {
     "pureCopper": "Handgefertigt",

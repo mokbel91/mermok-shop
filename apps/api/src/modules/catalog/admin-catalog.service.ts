@@ -18,7 +18,7 @@ const adminInclude = {
 
 type AdminProduct = Prisma.ProductGetPayload<{ include: typeof adminInclude }>;
 
-const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug'];
+const REQUIRED_FIELDS: Array<keyof ProductTranslationDto> = ['name', 'slug', 'description'];
 
 @Injectable()
 export class AdminCatalogService {
@@ -77,6 +77,18 @@ export class AdminCatalogService {
     }));
   }
 
+  private assertPublishable(dto: ProductInputDto, translations: ProductTranslationDto[]) {
+    if (dto.status !== 'PUBLISHED') return;
+    const missing = this.missingLocales(translations);
+    if (missing.length) {
+      throw new BadRequestException({
+        message: 'errors.missingTranslations',
+        args: { locales: missing.join(', ').toUpperCase() },
+        missingLocales: missing,
+      });
+    }
+  }
+
   private scalarData(dto: ProductInputDto) {
     return {
       sku: dto.sku,
@@ -95,13 +107,13 @@ export class AdminCatalogService {
       widthCm: dto.widthCm ?? null,
       depthCm: dto.depthCm ?? null,
       videoUrl: dto.videoUrl || null,
-      showProcess: dto.showProcess ?? true,
       categoryId: dto.categoryId || null,
     };
   }
 
   async save(id: string | null, dto: ProductInputDto) {
     const translations = this.normalizeTranslations(dto);
+    this.assertPublishable(dto, translations);
     const existing = id ? await this.prisma.product.findUniqueOrThrow({ where: { id } }) : null;
     const data = {
       ...this.scalarData(dto),

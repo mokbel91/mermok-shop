@@ -4,8 +4,7 @@ import { Throttle } from '@nestjs/throttler';
 import type { InquiryStatus, InquiryTopic, Prisma } from '@prisma/client';
 import type { Response } from 'express';
 import { toLocale } from '@mermok/shared';
-import { I18nService } from 'nestjs-i18n';
-import { CurrentStaff, Staff, type StaffPrincipal } from '../../common/decorators/auth.decorators';
+import { Staff } from '../../common/decorators/auth.decorators';
 import { parseListQuery, sendList } from '../../common/list-query';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -96,7 +95,7 @@ export class InquiriesController {
     };
 
     await this.notifications.send('withdrawalReceipt', email, locale, data);
-    await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data, { replyTo: email });
+    await this.notifications.send('withdrawalNewShop', this.notifications.shopInbox, 'de', data);
 
     await this.prisma.withdrawal.update({
       where: { id: w.id },
@@ -134,11 +133,7 @@ export class InquiriesController {
 @Controller('admin')
 @Staff('ORDER_DESK')
 export class AdminInquiriesController {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly notifications: NotificationsService,
-    private readonly i18n: I18nService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   @Get('inquiries')
   async inquiries(@Query() query: Record<string, unknown>, @Res({ passthrough: true }) res: Response) {
@@ -218,25 +213,6 @@ export class AdminInquiriesController {
       where: { id },
       data: { processedAt: body.processed ? new Date() : null },
     });
-  }
-
-  /** Sends the customer the return steps for a withdrawal and keeps a copy in the order's messages. */
-  @Post('withdrawals/:id/return-instructions')
-  async returnInstructions(@Param('id') id: string, @CurrentStaff() user: StaffPrincipal) {
-    const w = await this.prisma.withdrawal.findUniqueOrThrow({ where: { id }, select: { id: true, orderId: true, orderNumber: true, email: true, name: true, locale: true } });
-    const locale = toLocale(w.locale);
-    const body = this.i18n.t('common.email.withdrawalReturn.body', { lang: locale, args: { number: w.orderNumber } }) as string;
-    const sent = await this.notifications.sendNow(
-      'orderMessage',
-      w.email,
-      locale,
-      { number: w.orderNumber, customerName: w.name.split(' ')[0], message: body },
-      { replyTo: this.notifications.shopInbox },
-    );
-    if (sent.ok && w.orderId) {
-      await this.prisma.orderMessage.create({ data: { orderId: w.orderId, direction: 'OUT', body, userId: user.id } });
-    }
-    return { ok: sent.ok, error: sent.ok ? undefined : sent.error };
   }
 
   @Get('newsletter')
