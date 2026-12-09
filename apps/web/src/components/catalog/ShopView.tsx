@@ -4,6 +4,8 @@ import { formatPrice, type CategoryDto, type Locale } from '@mermok/shared';
 import { Link } from '@/i18n/navigation';
 import { getFacets, getProducts } from '@/lib/api';
 import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SITE_URL } from '@/lib/format';
 import { ProductGrid } from './ProductGrid';
 import { ShopFiltersPanel } from './ShopFiltersPanel';
 import { SortSelect } from './SortSelect';
@@ -136,6 +138,29 @@ export async function ShopView({
           )}
         </div>
       </section>
+      {/* only on the indexable, unfiltered listing (same rule as its noindex) */}
+      {activeCount(filters) === 0 && filters.sort === 'featured' && page.items.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: title,
+            url: routeCategory ? `${SITE_URL}/${locale}/shop/${routeCategory.slug}` : `${SITE_URL}/${locale}/shop`,
+            inLanguage: locale,
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: page.total,
+              itemListElement: page.items.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                url: `${SITE_URL}/${locale}/p/${p.slug}`,
+                name: p.name,
+              })),
+            },
+          }}
+        />
+      )}
     </>
   );
 }

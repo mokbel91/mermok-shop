@@ -31,7 +31,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     locale,
     pathname: '/shop/[category]',
     params: perLocale,
-    title: category.name,
+    title: t('categoryTitle', { category: category.name }),
     description: t('categoryDescription', { category: category.name }),
     image: category.image?.url,
     noindex: activeCount(filters) > 0 || filters.sort !== 'featured',

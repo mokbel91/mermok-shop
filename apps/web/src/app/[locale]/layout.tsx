@@ -39,8 +39,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: { default: 'Mermok', template: '%s | Mermok' },
     description: t('brandTagline'),
+    applicationName: 'Mermok',
+    // Search Console ownership: GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION (optional)
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
+
+const SOCIAL_LINKS = (process.env.SOCIAL_LINKS ?? '')
+  .split(',')
+  .map((u) => u.trim())
+  .filter((u) => /^https:\/\/[^/]+\/.+/.test(u));
 
 const FALLBACK_SETTINGS: SiteSettingsDto = {
   freeShippingThresholdCents: 10000,
@@ -69,8 +81,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale = raw as Locale;
   setRequestLocale(locale);
 
-  const [t, categories, settings, gift] = await Promise.all([
+  const [t, tHome, categories, settings, gift] = await Promise.all([
     getTranslations({ locale, namespace: 'common' }),
+    getTranslations({ locale, namespace: 'home.meta' }),
     safe<CategoryDto[]>(getCategories(locale), []),
     safe(getSettings(locale), FALLBACK_SETTINGS),
     safe(getProducts(locale, { featured: true, maxPrice: 6000, pageSize: 1, sort: 'featured' }), { items: [] as ProductListItemDto[], total: 0, page: 1, pageSize: 1 }),
@@ -103,21 +116,44 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <JsonLd
           data={{
             '@context': 'https://schema.org',
-            '@type': 'Organization',
+            '@type': 'OnlineStore',
+            '@id': `${SITE_URL}/#organization`,
             name: 'Mermok',
+            alternateName: 'Mermok.de',
+            ...(settings.legalEntity ? { legalName: settings.legalEntity } : {}),
             url: SITE_URL,
-            logo: `${SITE_URL}/brand/mermok-logo-stacked-ink.svg`,
+            logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/mermok-logo-600.png`, width: 600, height: 503 },
+            image: `${SITE_URL}/images/hero.jpg`,
+            description: tHome('description'),
             email: settings.contactEmail,
-            sameAs: ['https://instagram.com/', 'https://facebook.com/'],
+            areaServed: { '@type': 'Country', name: 'DE' },
+            contactPoint: {
+              '@type': 'ContactPoint',
+              contactType: 'customer service',
+              email: settings.contactEmail,
+              availableLanguage: ['de', 'en', 'ar'],
+            },
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: 'DE',
+              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+              merchantReturnDays: 14,
+              returnMethod: 'https://schema.org/ReturnByMail',
+            },
+            // only real profiles (SOCIAL_LINKS="https://instagram.com/mermok.de,…")
+            ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
           }}
         />
         <JsonLd
           data={{
             '@context': 'https://schema.org',
             '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
             name: 'Mermok',
+            alternateName: 'Mermok.de',
             url: `${SITE_URL}/${locale}`,
             inLanguage: locale,
+            publisher: { '@id': `${SITE_URL}/#organization` },
             potentialAction: {
               '@type': 'SearchAction',
               target: `${SITE_URL}/${locale}/${locale === 'de' ? 'suche' : 'search'}?q={search_term_string}`,

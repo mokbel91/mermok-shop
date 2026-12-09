@@ -37,7 +37,7 @@ export function ProductCard({
       <Link href={{ pathname: '/p/[slug]', params: { slug: product.slug } }} className="card-link">
         <div className="card-img">
           {img && (
-            <Image src={img.url} alt={img.alt || product.name} fill sizes={sizes} priority={priority} />
+            <Image src={img.url} alt={product.name} fill sizes={sizes} priority={priority} />
           )}
           {alt && <Image src={alt.url} alt="" fill sizes={sizes} className="alt-img" aria-hidden />}
         </div>

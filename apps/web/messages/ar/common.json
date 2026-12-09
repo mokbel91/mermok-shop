@@ -73,7 +73,8 @@
     "cookieSettings": "إعدادات ملفات تعريف الارتباط",
     "bankTransfer": "تحويل بنكي",
     "social": "مرموك على {network}",
-    "orderStatus": "حالة الطلب"
+    "orderStatus": "حالة الطلب",
+    "giftIdeas": "أفكار هدايا"
   },
   "product": {
     "pureCopper": "مصنوع يدويًا",

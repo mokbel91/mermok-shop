@@ -22,6 +22,8 @@ export function ProductGallery({ images, name, badge }: { images: MediaDto[]; na
     else dialog.current?.close();
   }, [zoom]);
 
+  // the product name, not the media-library alt: shared photos carry another product's alt text
+  const imgAlt = index === 0 ? name : `${name} – ${index + 1}`;
   const go = (d: number) => setIndex((i) => (i + d + total) % total);
 
   return (
@@ -38,7 +40,7 @@ export function ProductGallery({ images, name, badge }: { images: MediaDto[]; na
         }}
       >
         {current && (
-          <Image src={current.url} alt={current.alt || name} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+          <Image src={current.url} alt={imgAlt} fill priority sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
         )}
         {badge && <span style={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>{badge}</span>}
         {current && (
@@ -82,7 +84,7 @@ export function ProductGallery({ images, name, badge }: { images: MediaDto[]; na
       <dialog ref={dialog} onClose={() => setZoom(false)} aria-label={name} className={styles.zoomDialog}>
         {zoom && current && (
           <div style={{ position: 'relative', width: 'min(90vw, 90vh)', aspectRatio: '1 / 1' }}>
-            <Image src={current.url} alt={current.alt || name} fill sizes="90vw" style={{ objectFit: 'contain' }} />
+            <Image src={current.url} alt={imgAlt} fill sizes="90vw" style={{ objectFit: 'contain' }} />
             <button className="ib ibb" type="button" aria-label={t('closeZoom')} onClick={() => setZoom(false)} style={{ position: 'absolute', top: 12, insetInlineEnd: 12 }}>
               <X size={20} strokeWidth={1.5} aria-hidden />
             </button>

@@ -3,13 +3,20 @@ import { LOCALES, type Locale } from '@mermok/shared';
 import { getPathname } from '@/i18n/navigation';
 import type { AppPathname } from '@/i18n/routing';
 import { getSitemapData } from '@/lib/api';
+import { allProducts } from '@/lib/catalog-export';
 import { SITE_URL } from '@/lib/format';
 
 export const revalidate = 3600;
 
 type Href = Parameters<typeof getPathname>[0]['href'];
 
-function entry(pathname: AppPathname, perLocale: Partial<Record<Locale, Record<string, string> | undefined>> | null, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap {
+function entry(
+  pathname: AppPathname,
+  perLocale: Partial<Record<Locale, Record<string, string> | undefined>> | null,
+  lastModified?: string,
+  priority = 0.6,
+  images?: string[],
+): MetadataRoute.Sitemap {
   const locales = LOCALES.filter((l) => !perLocale || perLocale[l]);
   const url = (l: Locale) => {
     const params = perLocale?.[l];
@@ -23,6 +30,7 @@ function entry(pathname: AppPathname, perLocale: Partial<Record<Locale, Record<s
     changeFrequency: 'weekly',
     priority,
     alternates: { languages },
+    ...(images?.length ? { images } : {}),
   }));
 }
 
@@ -32,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/', 1],
     ['/shop', 0.9],
     ['/unique', 0.8],
+    ['/gifts', 0.8],
     ['/manufacturing', 0.7],
     ['/about', 0.6],
     ['/contact', 0.5],
@@ -41,11 +50,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const out: MetadataRoute.Sitemap = statics.flatMap(([p, prio]) => entry(p, null, undefined, prio));
   try {
-    const data = await getSitemapData();
+    const [data, products] = await Promise.all([getSitemapData(), allProducts('de').catch(() => [])]);
+    // product photos for Google Images (keyed by the German slug)
+    const imagesBySlug = new Map(products.map((p) => [p.slug, p.images.slice(0, 5).map((i) => i.url)]));
     const params = (slugs: Partial<Record<Locale, string>>, key: string) =>
       Object.fromEntries(Object.entries(slugs).map(([l, s]) => [l, { [key]: s as string }]));
     for (const c of data.categories) out.push(...entry('/shop/[category]', params(c.slugs, 'category'), c.lastModified, 0.8));
-    for (const p of data.products) out.push(...entry('/p/[slug]', params(p.slugs, 'slug'), p.lastModified, 0.8));
+    for (const p of data.products)
+      out.push(...entry('/p/[slug]', params(p.slugs, 'slug'), p.lastModified, 0.8, p.slugs.de ? imagesBySlug.get(p.slugs.de) : undefined));
     for (const pg of data.pages) out.push(...entry('/[page]', params(pg.slugs, 'page'), pg.lastModified, 0.3));
   } catch {
     /* API unavailable at build: static entries only */

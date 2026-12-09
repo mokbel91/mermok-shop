@@ -35,17 +35,33 @@ async function load(locale: Locale, slug: string): Promise<ProductDetailDto> {
 const slugParams = (p: ProductDetailDto) =>
   Object.fromEntries(Object.entries(p.slugs).map(([l, s]) => [l, { slug: s as string }]));
 
+/** Cut at a word boundary – no half words in search snippets. */
+function clip(text: string, max: number) {
+  const flat = text.replace(/\s+/g, ' ').trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, flat.lastIndexOf(' ', max - 1)).replace(/[,;:.–-]+$/, '')}…`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const p = await load(locale, slug);
-  return pageMetadata({
+  const meta = pageMetadata({
     locale,
     pathname: '/p/[slug]',
     params: slugParams(p),
     title: p.seoTitle?.replace(/\s*\|\s*Mermok$/, '') || p.name,
-    description: p.seoDescription || p.subtitle || p.description.slice(0, 155),
+    description: p.seoDescription || p.subtitle || clip(p.description, 155),
     image: p.images[0]?.url,
   });
+  return {
+    ...meta,
+    other: {
+      'product:price:amount': (p.priceCents / 100).toFixed(2),
+      'product:price:currency': 'EUR',
+      'product:availability': p.stock > 0 ? 'in stock' : 'out of stock',
+      'product:brand': 'Mermok',
+    },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -216,11 +232,14 @@ export default async function ProductPage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Product',
+          '@id': `${url}#product`,
+          url,
           name: p.name,
           description: p.description,
           sku: p.sku,
           image: p.images.map((i) => i.url),
           brand: { '@type': 'Brand', name: 'Mermok' },
+          manufacturer: { '@id': `${SITE_URL}/#organization` },
           material: p.material,
           ...(p.category ? { category: p.category.name } : {}),
           ...(p.weightG ? { weight: { '@type': 'QuantitativeValue', value: p.weightG, unitCode: 'GRM' } } : {}),

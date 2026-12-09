@@ -51,7 +51,7 @@ export async function Footer({ locale, categories }: { locale: Locale; categorie
                 </li>
               ))}
               <li>
-                <Link href={{ pathname: '/shop', query: { maxPrice: '5000' } }}>{t('footer.gifts')}</Link>
+                <Link href="/gifts">{t('footer.giftIdeas')}</Link>
               </li>
             </ul>
           </div>

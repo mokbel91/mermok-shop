@@ -73,7 +73,8 @@
     "cookieSettings": "Cookie settings",
     "bankTransfer": "Bank transfer",
     "social": "Mermok on {network}",
-    "orderStatus": "Order status"
+    "orderStatus": "Order status",
+    "giftIdeas": "Gift ideas"
   },
   "product": {
     "pureCopper": "Handmade",

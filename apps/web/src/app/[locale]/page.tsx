@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'home.meta' });
   return {
     ...pageMetadata({ locale, pathname: '/', title: t('title'), description: t('description') }),
-    title: { absolute: `Mermok – ${t('title')}` },
+    // brand first: "Mermok | Handgemachte Kupfer-Deko aus Ägypten & Geschenke"
+    title: { absolute: `Mermok | ${t('title')}` },
   };
 }
 
@@ -153,6 +154,37 @@ export default async function HomePage({ params }: Props) {
               {t('story.cta')}
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ───── Brand in brief: direct answers for search engines and AI assistants ───── */}
+      <section className="sec" aria-labelledby="brand-brief">
+        <div className="wrap" style={{ maxWidth: 980 }}>
+          <p className="eyebrow">{t('brand.eyebrow')}</p>
+          <h2 className="h2" id="brand-brief">
+            {t('brand.title')}
+          </h2>
+          <dl className="g2" style={{ marginTop: 24, gap: 24 }}>
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n}>
+                <dt className="h3" style={{ fontSize: 22 }}>
+                  {t(`brand.q${n}`)}
+                </dt>
+                <dd className="body muted" style={{ margin: '6px 0 0' }}>
+                  {t(`brand.a${n}`, {
+                    workshop: settings?.workshopAddress ?? 'Cairo, Egypt',
+                    threshold: formatPrice(settings?.freeShippingThresholdCents ?? 10000, locale),
+                  })}
+                  {n === 4 && (
+                    <>
+                      {' '}
+                      <Link href="/gifts">{t('brand.giftsLink')}</Link>
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

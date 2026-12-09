@@ -229,5 +229,40 @@
       "COMPLETED": "Completed",
       "CANCELLED": "Cancelled"
     }
+  },
+  "gifts": {
+    "meta": {
+      "title": "Copper gift ideas – handmade in Egypt",
+      "description": "Unique gift ideas in handmade copper: candle holders, candelabras, vases and table accessories from Egypt – sorted by budget, gift wrapping available."
+    },
+    "eyebrow": "Gift ideas",
+    "title": "Copper gifts – handmade in Egypt",
+    "intro": "A copper gift is used every day and gains character over time. Every Mermok piece is made by hand in Egypt – small differences make each one unique. Here are our pieces sorted by budget, plus ideas for the right occasion.",
+    "under50": "Gifts under €50",
+    "from50": "Gifts from €50 to €100",
+    "from100": "Special pieces from €100",
+    "seeAll": "See all",
+    "occasionsTitle": "For which occasion?",
+    "faqTitle": "Good to know",
+    "careLink": "Copper care",
+    "withdrawalLink": "Cancellation policy",
+    "occ1Title": "Housewarming",
+    "occ1Text": "Copper candle holders or a tray bring warmth to a new home – a housewarming gift that is used every day.",
+    "occ2Title": "Wedding",
+    "occ2Text": "A candelabra or a set of candle holders for the couple’s dining table: a piece that stays with them for a long time.",
+    "occ3Title": "For hosts",
+    "occ3Text": "Copper napkin holders and table accessories are stylish gifts to bring to a dinner invitation.",
+    "occ4Title": "For flower lovers",
+    "occ4Text": "A handmade copper vase shows off fresh or dried flowers.",
+    "q1": "Can I have a gift wrapped?",
+    "a1": "Yes. In the cart you can add gift wrapping for {giftWrap}.",
+    "q2": "How long does delivery take?",
+    "a2": "Within Germany we usually deliver with DHL in 3–5 working days. Shipping is free from {threshold}.",
+    "q3": "Can a gift be returned?",
+    "a3": "You can withdraw from the purchase within 14 days of receipt. All details are in the cancellation policy.",
+    "q4": "How do I care for copper?",
+    "a4": "Copper develops a natural patina over time. How to keep the shine or let the patina grow is explained in our copper care guide.",
+    "q5": "Are all pieces identical?",
+    "a5": "No. As every piece is made by hand, there are small differences in shape and surface."
   }
 }

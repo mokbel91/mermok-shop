@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Orientalische Deko & Handwerk aus Ägypten",
-    "description": "Vasen, goldene Akzente, Kupfer- und Messingwaren, Kerzenständer und Teesets – direkt aus Ägypten zu Ihnen nach Hause. Kostenloser Versand in Deutschland ab 100 €."
+    "title": "Handgemachte Kupfer-Deko aus Ägypten & Geschenke",
+    "description": "Handgemachte Kupfer-Deko aus Ägypten: Kandelaber, Kerzenleuchter, Vasen und Tischaccessoires – besondere Geschenkideen. Versand in Deutschland, ab 100 € kostenlos."
   },
   "hero": {
     "eyebrow": "Handgefertigt in Ägypten",
@@ -33,5 +33,18 @@
     "title": "Kontakt aufnehmen",
     "text": "Haben Sie eine Frage oder einen besonderen Wunsch – Gravur, Sondergrößen, Bestellungen für Hotels und Restaurants? Wir antworten innerhalb eines Werktags.",
     "workshop": "Werkstatt: {address}"
+  },
+  "brand": {
+    "eyebrow": "Mermok kurz erklärt",
+    "title": "Handgemachtes Kupfer aus Ägypten – für Ihr Zuhause in Deutschland",
+    "q1": "Was ist Mermok?",
+    "q2": "Wo werden die Stücke hergestellt?",
+    "q3": "Liefert Mermok nach ganz Deutschland?",
+    "q4": "Eignen sich die Stücke als Geschenk?",
+    "a1": "Mermok ist ein Onlineshop für handgemachte Wohnaccessoires aus Kupfer aus Ägypten: Kandelaber, Kerzenleuchter, Vasen und Tischaccessoires, gefertigt in kleinen Serien.",
+    "a2": "In unserer Werkstatt in {workshop}. Die Handwerker verbinden traditionelle Techniken mit moderner Fertigung – kleine Unterschiede in Form und Oberfläche gehören zum Charakter jedes Stücks.",
+    "a3": "Ja. Wir versenden mit DHL innerhalb Deutschlands, ab {threshold} kostenlos. Sie haben 14 Tage Widerrufsrecht ab Erhalt der Ware.",
+    "a4": "Ja. Auf unserer Seite „Geschenkideen“ finden Sie Stücke nach Budget und Anlass – auf Wunsch mit Geschenkverpackung.",
+    "giftsLink": "Zu den Geschenkideen"
   }
 }

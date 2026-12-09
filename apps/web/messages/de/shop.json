@@ -1,8 +1,9 @@
 {
   "meta": {
-    "title": "Alle Stücke",
-    "description": "Orientalische Deko und Handwerk aus Ägypten: Vasen, Kerzenständer, Teesets, Kupfer- und Messingwaren. Preise inkl. MwSt.",
-    "categoryDescription": "{category} – von Hand gefertigt in Ägypten, in kleinen Serien."
+    "title": "Handgemachte Kupfer-Deko – alle Stücke",
+    "description": "Alle handgemachten Kupferstücke von Mermok: Kandelaber, Kerzenleuchter, Vasen, Serviettenhalter und Tabletts – gefertigt in Ägypten. Preise inkl. MwSt.",
+    "categoryDescription": "{category} aus handgemachtem Kupfer – in Ägypten in kleinen Serien gefertigt. Preise inkl. MwSt., Versand in Deutschland ab 100 € kostenlos.",
+    "categoryTitle": "{category} – handgemacht aus Ägypten"
   },
   "title": "Alle Stücke",
   "subtitle": "{count, plural, one {# handgefertigtes Stück} other {# handgefertigte Stücke}} · jedes von Hand in Ägypten gefertigt",

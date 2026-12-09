@@ -229,5 +229,40 @@
       "COMPLETED": "Abgeschlossen",
       "CANCELLED": "Storniert"
     }
+  },
+  "gifts": {
+    "meta": {
+      "title": "Geschenkideen aus Kupfer – handgemacht in Ägypten",
+      "description": "Besondere Geschenkideen aus handgemachtem Kupfer: Kerzenleuchter, Kandelaber, Vasen und Tischaccessoires aus Ägypten – nach Budget sortiert, auf Wunsch als Geschenk verpackt."
+    },
+    "eyebrow": "Geschenkideen",
+    "title": "Geschenke aus Kupfer – handgemacht in Ägypten",
+    "intro": "Ein Geschenk aus Kupfer wird jeden Tag benutzt und gewinnt mit der Zeit an Charakter. Alle Mermok-Stücke werden in Ägypten in Handarbeit gefertigt – kleine Unterschiede machen jedes davon einzigartig. Hier finden Sie unsere Stücke nach Budget sortiert, dazu Ideen für den passenden Anlass.",
+    "under50": "Geschenke unter 50 €",
+    "from50": "Geschenke von 50 bis 100 €",
+    "from100": "Besondere Stücke ab 100 €",
+    "seeAll": "Alle ansehen",
+    "occasionsTitle": "Für welchen Anlass?",
+    "faqTitle": "Gut zu wissen",
+    "careLink": "Kupferpflege",
+    "withdrawalLink": "Widerrufsbelehrung",
+    "occ1Title": "Zum Einzug",
+    "occ1Text": "Kerzenleuchter oder ein Tablett aus Kupfer bringen Wärme in ein neues Zuhause – ein Einweihungsgeschenk, das täglich in Gebrauch ist.",
+    "occ2Title": "Zur Hochzeit",
+    "occ2Text": "Ein Kandelaber oder ein Kerzenleuchter-Set für den gemeinsamen Esstisch: ein Stück, das das Paar lange begleitet.",
+    "occ3Title": "Für Gastgeber",
+    "occ3Text": "Serviettenhalter und Tischaccessoires aus Kupfer sind stilvolle Mitbringsel für eine Einladung zum Essen.",
+    "occ4Title": "Für Blumenliebhaber",
+    "occ4Text": "Eine handgemachte Kupfervase setzt frische oder getrocknete Blumen in Szene.",
+    "q1": "Kann ich ein Geschenk verpacken lassen?",
+    "a1": "Ja. Im Warenkorb können Sie eine Geschenkverpackung für {giftWrap} hinzufügen.",
+    "q2": "Wie lange dauert der Versand?",
+    "a2": "Innerhalb Deutschlands liefern wir mit DHL in der Regel in 3–5 Werktagen. Ab {threshold} ist der Versand kostenlos.",
+    "q3": "Kann ich ein Geschenk zurückgeben?",
+    "a3": "Sie können den Kauf innerhalb von 14 Tagen nach Erhalt widerrufen. Alle Details stehen in der Widerrufsbelehrung.",
+    "q4": "Wie pflege ich Kupfer?",
+    "a4": "Kupfer entwickelt mit der Zeit eine natürliche Patina. Wie Sie den Glanz erhalten oder die Patina wachsen lassen, lesen Sie in unserer Kupferpflege-Anleitung.",
+    "q5": "Sind alle Stücke gleich?",
+    "a5": "Nein. Da jedes Stück von Hand gefertigt wird, gibt es kleine Unterschiede in Form und Oberfläche."
   }
 }

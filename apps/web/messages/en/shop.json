@@ -1,8 +1,9 @@
 {
   "meta": {
-    "title": "All pieces",
-    "description": "Oriental décor and handcrafts from Egypt: vases, candle holders, tea sets, copper and brass ware. Prices incl. VAT.",
-    "categoryDescription": "{category} – handmade in Egypt in small batches."
+    "title": "Handmade copper décor – all pieces",
+    "description": "All handmade copper pieces by Mermok: candelabras, candle holders, vases, napkin holders and trays – made in Egypt. Prices incl. VAT.",
+    "categoryDescription": "{category} in handmade copper – made in small batches in Egypt. Prices incl. VAT, free shipping in Germany from €100.",
+    "categoryTitle": "{category} – handmade in Egypt"
   },
   "title": "All pieces",
   "subtitle": "{count, plural, one {# handmade piece} other {# handmade pieces}} · every one made by hand in Egypt",

@@ -27,5 +27,6 @@ admin.{$WEB_DOMAIN:mermok.de} {
 
 api.{$WEB_DOMAIN:mermok.de} {
 	import security
+	header X-Robots-Tag "noindex, nofollow"
 	reverse_proxy api:4000
 }
