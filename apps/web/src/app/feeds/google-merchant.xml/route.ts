@@ -2,7 +2,8 @@ import { getSettings } from '@/lib/api';
 import { allProductDetails, plain } from '@/lib/catalog-export';
 import { SITE_URL } from '@/lib/format';
 
-export const revalidate = 3600;
+// built per request from live shop data – a build-time copy (CI has no API) would be empty
+export const dynamic = 'force-dynamic';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -6,7 +6,8 @@ import { getSitemapData } from '@/lib/api';
 import { allProducts } from '@/lib/catalog-export';
 import { SITE_URL } from '@/lib/format';
 
-export const revalidate = 3600;
+// per request: a build-time copy (CI has no API) would list no products until the next revalidation
+export const dynamic = 'force-dynamic';
 
 type Href = Parameters<typeof getPathname>[0]['href'];
 
