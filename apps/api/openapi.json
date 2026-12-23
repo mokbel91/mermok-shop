@@ -1052,6 +1052,25 @@
         ]
       }
     },
+    "/admin/products-translation-status": {
+      "get": {
+        "operationId": "AdminCatalogController_translationStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "admin/catalog"
+        ]
+      }
+    },
     "/admin/products/{id}/translate-draft": {
       "post": {
         "operationId": "AdminCatalogController_translate",
@@ -1067,6 +1086,34 @@
         ],
         "responses": {
           "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "admin/catalog"
+        ]
+      }
+    },
+    "/admin/products/{id}/permanent": {
+      "delete": {
+        "operationId": "AdminCatalogController_purge",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
             "description": ""
           }
         },
