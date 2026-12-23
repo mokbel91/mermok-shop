@@ -11,7 +11,9 @@
     "invalidTransition": "This status change is not allowed.",
     "missingTranslations": "Translations missing before publishing: {locales}",
     "orderNotFound": "We could not find an order with this number and email address.",
-    "spam": "Your message could not be sent."
+    "spam": "Your message could not be sent.",
+    "translationNotConfigured": "Automatic translation is not configured. Please enter the English and Arabic texts manually.",
+    "productNotArchived": "Only archived products can be deleted permanently."
   },
   "delivery": {
     "DHL_STANDARD": "DHL Standard",

@@ -82,7 +82,7 @@
 }
 .miniImg img {
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--color-cream-200);
 }
 .miniCount {

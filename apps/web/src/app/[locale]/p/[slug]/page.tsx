@@ -15,7 +15,6 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ProductBadge } from '@/components/ui/ProductBadge';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { ProductCarousel } from '@/components/sections/ProductCarousel';
-import { VideoBanner } from '@/components/sections/VideoBanner';
 import { ProductGallery } from '@/components/catalog/ProductGallery';
 import { ProductProcess } from '@/components/catalog/ProductProcess';
 import { ProductPurchase } from '@/components/catalog/ProductPurchase';
@@ -206,17 +205,14 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Craftsmanship (FR-21) */}
-      <section className="sec" style={{ paddingTop: 24 }}>
-        <div className="wrap">
-          <VideoBanner videoUrl={p.videoUrl} height={380} headingLevel="h3" />
-          {p.processSteps?.length > 0 && (
-            <div style={{ marginTop: 64 }}>
-              <ProductProcess steps={p.processSteps} eyebrow={t('making.eyebrow')} title={t('making.title')} />
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Manufacturing process (FR-21): product-specific steps only – no shared site-wide video here */}
+      {p.processSteps?.length > 0 && (
+        <section className="sec" style={{ paddingTop: 24 }}>
+          <div className="wrap">
+            <ProductProcess steps={p.processSteps} eyebrow={t('making.eyebrow')} title={t('making.title')} />
+          </div>
+        </section>
+      )}
 
       {/* Related (FR-22) */}
       {p.related.length > 0 && (

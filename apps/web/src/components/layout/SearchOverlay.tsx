@@ -158,7 +158,7 @@ export function SearchOverlay() {
                     {data.products.slice(0, 6).map((p) => (
                       <Link key={p.id} href={{ pathname: '/p/[slug]', params: { slug: p.slug } }} onClick={close} style={{ display: 'flex', gap: 12, alignItems: 'center', textDecoration: 'none', color: 'var(--color-ink-900)', background: 'var(--color-surface)', borderRadius: 12, padding: 10 }}>
                         <span style={{ position: 'relative', width: 64, height: 64, borderRadius: 8, overflow: 'hidden', flex: 'none', background: 'var(--color-cream-200)' }}>
-                          {p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="64px" style={{ objectFit: 'cover' }} />}
+                          {p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="64px" style={{ objectFit: 'contain' }} />}
                         </span>
                         <span>
                           <b className="serif" style={{ fontSize: 17, display: 'block' }}>

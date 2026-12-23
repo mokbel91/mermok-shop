@@ -71,7 +71,7 @@ export function CartView({
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: '1px solid var(--color-line)' }}>
             {cart.lines.map((l) => (
               <li key={l.id} className={s.line}>
-                <div className={s.lineImg}>{l.image && <Image src={l.image.url} alt="" fill sizes="120px" style={{ objectFit: 'cover' }} />}</div>
+                <div className={s.lineImg}>{l.image && <Image src={l.image.url} alt="" fill sizes="120px" style={{ objectFit: 'contain' }} />}</div>
                 <div className={s.lineBody}>
                   <Link href={{ pathname: '/p/[slug]', params: { slug: l.slug } }} className="h4" style={{ color: 'var(--color-ink-900)', textDecoration: 'none' }}>
                     {l.name}

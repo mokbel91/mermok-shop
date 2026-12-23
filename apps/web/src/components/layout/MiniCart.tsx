@@ -72,7 +72,7 @@ export function MiniCart() {
               {lines.map((l) => (
                 <li key={l.id} style={{ display: 'flex', gap: 20, padding: '22px 0', borderBottom: '1px solid var(--color-line)', alignItems: 'center' }}>
                   <div style={{ position: 'relative', width: 88, height: 88, borderRadius: 12, overflow: 'hidden', flex: 'none', background: 'var(--color-cream-200)' }}>
-                    {l.image && <Image src={l.image.url} alt="" fill sizes="88px" style={{ objectFit: 'cover' }} />}
+                    {l.image && <Image src={l.image.url} alt="" fill sizes="88px" style={{ objectFit: 'contain' }} />}
                   </div>
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
                     <Link href={{ pathname: '/p/[slug]', params: { slug: l.slug } }} className="h4" style={{ color: 'var(--color-ink-900)', textDecoration: 'none' }} onClick={closeDrawer}>

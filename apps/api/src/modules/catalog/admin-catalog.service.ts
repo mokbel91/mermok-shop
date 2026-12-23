@@ -212,10 +212,28 @@ export class AdminCatalogService {
     return { id };
   }
 
+  /**
+   * Permanently delete an archived product. Variants, translations, image links, process steps,
+   * wishlist and cart lines cascade in the database; media files, categories and orders stay.
+   * Orders keep their own snapshot (name, SKU, price) in `items`, so order history is unchanged.
+   */
+  async purge(id: string) {
+    const p = await this.prisma.product.findUniqueOrThrow({ where: { id }, select: { status: true } });
+    if (p.status !== 'ARCHIVED') throw new BadRequestException('errors.productNotArchived');
+    await this.prisma.product.delete({ where: { id } });
+    this.revalidate.trigger(['products', `product:${id}`]);
+    return { id };
+  }
+
+  /** Whether automatic translation is available (no key value is ever returned). */
+  translationStatus() {
+    return { deepl: !!this.config.get('DEEPL_API_KEY', { infer: true }) };
+  }
+
   /** Pre-fill missing EN/AR translations from German via DeepL, saved as unpublished drafts. */
   async translateDraft(id: string) {
     const key = this.config.get('DEEPL_API_KEY', { infer: true });
-    if (!key) throw new BadRequestException('DEEPL_API_KEY is not configured');
+    if (!key) throw new BadRequestException('errors.translationNotConfigured');
     const p = await this.prisma.product.findUniqueOrThrow({ where: { id }, include: { translations: true } });
     const de = p.translations.find((t) => t.locale === 'de');
     if (!de) throw new BadRequestException('German translation required first');

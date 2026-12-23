@@ -55,6 +55,11 @@ export class AdminCatalogController {
     return this.svc.get(id);
   }
 
+  @Get('products-translation-status')
+  translationStatus() {
+    return this.svc.translationStatus();
+  }
+
   @Post('products/:id/translate-draft')
   translate(@Param('id') id: string) {
     return this.svc.translateDraft(id);
@@ -63,6 +68,12 @@ export class AdminCatalogController {
   @Delete('products/:id')
   remove(@Param('id') id: string) {
     return this.svc.remove(id);
+  }
+
+  /** Permanent delete – only for products that are already archived. */
+  @Delete('products/:id/permanent')
+  purge(@Param('id') id: string) {
+    return this.svc.purge(id);
   }
 
   // ───────── categories ─────────

@@ -272,7 +272,13 @@
     },
     "copyGerman": "Copy German into empty EN/AR fields",
     "needGerman": "Please enter the German name first.",
-    "copiedFromGerman": "Copied – you can translate EN/AR later."
+    "copiedFromGerman": "Copied – you can translate EN/AR later.",
+    "purge": "Delete permanently",
+    "purgeTitle": "Delete “{{name}}” permanently?",
+    "purgeText": "The product, its translations, variants, image links and process steps are removed for good. Media library images, categories and orders are kept. This cannot be undone.",
+    "purgeOk": "Delete permanently",
+    "purgeDone": "“{{name}}” was deleted permanently.",
+    "translateUnavailable": "Automatic translation is not configured. Please enter the English and Arabic texts manually."
   },
   "finish": {
     "natural": "Natural",

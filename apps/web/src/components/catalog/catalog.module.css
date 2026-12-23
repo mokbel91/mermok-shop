@@ -1,10 +1,37 @@
 .galleryMain {
   position: relative;
-  aspect-ratio: 1 / 1;
+  /* product photos are portrait 4:5 – the frame matches, the image is never cropped */
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--color-cream-200);
+  background: var(--color-cream-100);
   touch-action: pan-y;
+}
+
+.galleryOpen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.galleryOpen:focus-visible {
+  outline: 2px solid var(--color-copper-500);
+  outline-offset: -4px;
+}
+.galleryImg {
+  object-fit: contain;
+  padding: 4%;
+}
+.galleryHint {
+  position: absolute;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  pointer-events: none;
 }
 
 .thumbs {
@@ -20,26 +47,83 @@
   border-radius: 10px;
   overflow: hidden;
   width: 96px;
-  height: 96px;
-  background: var(--color-cream-200);
+  height: 120px;
+  background: var(--color-cream-100);
   cursor: pointer;
   flex: none;
+}
+.thumbImg {
+  object-fit: contain;
+  padding: 6%;
 }
 
 .thumb[data-on] {
   border: 2px solid var(--color-ink-900);
 }
 
+/* full-screen viewer: the whole product, nothing cropped */
 .zoomDialog {
   border: 0;
   padding: 0;
-  background: transparent;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
   max-width: none;
   max-height: none;
+  background: transparent;
+  overflow: hidden;
 }
 
 .zoomDialog::backdrop {
-  background: var(--color-overlay);
+  background: rgba(20, 15, 12, 0.92);
+}
+
+.zoomStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 64px 16px 48px;
+  touch-action: pinch-zoom pan-x pan-y;
+}
+
+.zoomImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1400px);
+  max-height: calc(100dvh - 112px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--color-cream-100);
+}
+
+.zoomClose {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+}
+.zoomPrev,
+.zoomNext {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.zoomPrev {
+  inset-inline-start: 12px;
+}
+.zoomNext {
+  inset-inline-end: 12px;
+}
+.zoomCount {
+  position: absolute;
+  bottom: 12px;
+  inset-inline: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--color-cream-50);
+  font-size: 14px;
 }
 
 .pdp {

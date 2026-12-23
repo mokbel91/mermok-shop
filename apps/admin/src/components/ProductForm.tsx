@@ -1,7 +1,7 @@
 'use client';
 
 import { Create, Edit, useSelect } from '@refinedev/antd';
-import { useCreate, useCustomMutation, useNavigation, useOne, useTranslate, useUpdate } from '@refinedev/core';
+import { useCreate, useCustom, useCustomMutation, useNavigation, useOne, useTranslate, useUpdate } from '@refinedev/core';
 import { Alert, App, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Switch, Tabs, Tag, Upload } from 'antd';
 import { DeleteOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
@@ -189,8 +189,15 @@ export function ProductForm({ id }: { id?: string }) {
     message.success(t('products.copiedFromGerman'));
   };
 
+  // DeepL is optional: without a key on the server the button explains that texts are entered manually
+  const { data: trStatus } = useCustom<{ deepl: boolean }>({ url: '/api/v1/admin/products-translation-status', method: 'get' });
+  const deeplReady = trStatus?.data?.deepl === true;
   const translate = () => {
     if (!id) return;
+    if (!deeplReady) {
+      message.warning(t('products.translateUnavailable'));
+      return;
+    }
     custom(
       { url: `/api/v1/admin/products/${id}/translate-draft`, method: 'post', values: {} },
       {
@@ -215,7 +222,7 @@ export function ProductForm({ id }: { id?: string }) {
             extra={
               <Space wrap>
                 <Button onClick={copyFromGerman}>{t('products.copyGerman')}</Button>
-                <Button icon={<TranslationOutlined />} onClick={translate} loading={translating} disabled={!id} title={id ? undefined : t('products.saveFirst')}>
+                <Button icon={<TranslationOutlined />} onClick={translate} loading={translating} disabled={!id} title={!id ? t('products.saveFirst') : deeplReady ? undefined : t('products.translateUnavailable')}>
                   {t('products.translateDraft')}
                 </Button>
               </Space>

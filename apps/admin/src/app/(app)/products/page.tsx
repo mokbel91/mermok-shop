@@ -1,8 +1,9 @@
 'use client';
 
 import { CreateButton, DeleteButton, EditButton, List, useSelect, useTable } from '@refinedev/antd';
-import { useTranslate, type CrudFilters } from '@refinedev/core';
-import { Avatar, Input, Select, Space, Switch, Table, Tag, Typography } from 'antd';
+import { useCustomMutation, useInvalidate, useTranslate, type CrudFilters } from '@refinedev/core';
+import { DeleteFilled } from '@ant-design/icons';
+import { App, Avatar, Button, Input, Popconfirm, Select, Space, Switch, Table, Tag, Typography } from 'antd';
 import { euro } from '@/lib/format';
 import { StatusTag } from '@/components/StatusTag';
 
@@ -28,6 +29,21 @@ export default function ProductList() {
     syncWithLocation: true,
   });
   const { selectProps: categorySelect } = useSelect({ resource: 'categories', optionLabel: 'name', optionValue: 'id', pagination: { mode: 'off' } });
+
+  const { message } = App.useApp();
+  const invalidate = useInvalidate();
+  const { mutate: purgeReq, isLoading: purging } = useCustomMutation();
+  // permanent delete, only offered for archived products (API refuses anything else)
+  const purge = (r: ProductRow) =>
+    purgeReq(
+      { url: `/api/v1/admin/products/${r.id}/permanent`, method: 'delete', values: {}, successNotification: false },
+      {
+        onSuccess: () => {
+          message.success(t('products.purgeDone', { name: r.name }));
+          void invalidate({ resource: 'products', invalidates: ['list'] });
+        },
+      },
+    );
 
   const current = (field: string) => (filters as CrudFilters).find((f) => 'field' in f && f.field === field)?.value;
   const setFilter = (field: string, value: unknown) => setFilters([{ field, operator: 'eq', value }], 'merge');
@@ -96,6 +112,18 @@ export default function ProductList() {
             <Space>
               <EditButton hideText aria-label={t('buttons.edit')} size="small" recordItemId={r.id} />
               <DeleteButton hideText aria-label={t('buttons.delete')} size="small" recordItemId={r.id} />
+              {r.status === 'ARCHIVED' && (
+                <Popconfirm
+                  title={t('products.purgeTitle', { name: r.name })}
+                  description={<div style={{ maxWidth: 320 }}>{t('products.purgeText')}</div>}
+                  okText={t('products.purgeOk')}
+                  okButtonProps={{ danger: true, loading: purging }}
+                  cancelText={t('buttons.cancel')}
+                  onConfirm={() => purge(r)}
+                >
+                  <Button danger size="small" icon={<DeleteFilled />} aria-label={t('products.purge')} title={t('products.purge')} />
+                </Popconfirm>
+              )}
             </Space>
           )}
         />

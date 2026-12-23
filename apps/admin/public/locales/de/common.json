@@ -272,7 +272,13 @@
     },
     "copyGerman": "Deutsch in leere EN/AR-Felder kopieren",
     "needGerman": "Bitte zuerst den deutschen Namen eintragen.",
-    "copiedFromGerman": "Kopiert – Sie können EN/AR später übersetzen."
+    "copiedFromGerman": "Kopiert – Sie können EN/AR später übersetzen.",
+    "purge": "Endgültig löschen",
+    "purgeTitle": "„{{name}}“ endgültig löschen?",
+    "purgeText": "Das Produkt, seine Übersetzungen, Varianten, Bildzuordnungen und Herstellungsschritte werden dauerhaft entfernt. Bilder in der Mediathek, Kategorien und Bestellungen bleiben erhalten. Das kann nicht rückgängig gemacht werden.",
+    "purgeOk": "Endgültig löschen",
+    "purgeDone": "„{{name}}“ wurde endgültig gelöscht.",
+    "translateUnavailable": "Automatische Übersetzung ist nicht eingerichtet. Bitte die englischen und arabischen Texte manuell eingeben."
   },
   "finish": {
     "natural": "Natur",

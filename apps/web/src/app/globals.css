@@ -518,11 +518,13 @@
   .card-img {
     position: relative;
     aspect-ratio: 4 / 5;
-    background: var(--color-cream-200);
+    background: var(--color-cream-100);
     overflow: hidden;
   }
+  /* the whole product stays visible (photos are 4:5; tall or wide pieces get even margins) */
   .card-img img {
-    object-fit: cover;
+    object-fit: contain;
+    padding: 6%;
     transition:
       opacity var(--duration-slow),
       transform var(--duration-slow);

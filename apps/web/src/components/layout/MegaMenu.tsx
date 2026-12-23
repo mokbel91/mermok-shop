@@ -92,7 +92,7 @@ export function MegaMenu({
               </p>
               {giftProduct.images[0] && (
                 <div style={{ position: 'relative', height: 150, borderRadius: 10, overflow: 'hidden' }}>
-                  <Image src={giftProduct.images[0].url} alt="" fill sizes="300px" style={{ objectFit: 'cover' }} />
+                  <Image src={giftProduct.images[0].url} alt="" fill sizes="300px" style={{ objectFit: 'contain' }} />
                 </div>
               )}
               <b className="serif" style={{ fontSize: 20 }}>
