@@ -18,6 +18,7 @@ import { SettingsService } from '../content/settings.service';
 import { CartService, type CartWithItems } from '../cart/cart.service';
 import { PricingService } from '../cart/pricing.service';
 import type { CheckoutRequestDto } from '../cart/cart.dto';
+import { RevalidateService } from '../seo/revalidate.service';
 
 const STATUS_EMAIL: Partial<Record<OrderStatus, TemplateName>> = {
   CONFIRMED: 'orderConfirmed',
@@ -36,7 +37,13 @@ export class OrdersService {
     private readonly pricing: PricingService,
     private readonly settings: SettingsService,
     private readonly notifications: NotificationsService,
+    private readonly revalidate: RevalidateService,
   ) {}
+
+  /** Stock changed through an order: refresh the cached product pages, otherwise they show the old stock for minutes. */
+  private refreshStock(items: Array<{ productId: string }>) {
+    this.revalidate.trigger(['products', ...new Set(items.map((i) => `product:${i.productId}`))]);
+  }
 
   toDto(o: OrderRequest): OrderDto {
     return {
@@ -149,6 +156,7 @@ export class OrdersService {
       await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
       return created;
     });
+    this.refreshStock(resolved.map((r) => r.item));
 
     const data = this.emailData(order, s.bankDetails);
     await this.notifications.send('orderReceived', order.email, locale, data);
@@ -209,6 +217,7 @@ export class OrdersService {
         data: { status: to as PrismaOrderStatus, trackingNo: opts.trackingNo ?? order.trackingNo },
       });
     });
+    if (to === 'CANCELLED') this.refreshStock(order.items as unknown as OrderItemSnapshot[]); // reserved stock is back
 
     const template = STATUS_EMAIL[to];
     if (template && opts.notify !== false) {
