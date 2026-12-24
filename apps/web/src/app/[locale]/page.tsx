@@ -12,6 +12,7 @@ import { TrustBar } from '@/components/sections/TrustBar';
 import { VideoBanner } from '@/components/sections/VideoBanner';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import styles from './home.module.css';
+import { connection } from 'next/server';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -29,6 +30,9 @@ async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
   try {
     return await p;
   } catch {
+    // API not reachable (e.g. while the image is built): render this page per request instead of
+    // freezing an empty homepage into the build for the next 5 minutes
+    await connection();
     return fallback;
   }
 }

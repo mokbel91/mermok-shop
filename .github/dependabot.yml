@@ -1,22 +1,12 @@
-# Weekly dependency updates (security fixes arrive as pull requests to review before merging).
+# Dependabot: security fixes only. Normal version bumps are switched off (limit 0) so no stream of
+# upgrade pull requests appears; security pull requests still come and are reviewed before merging.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
-  - package-ecosystem: docker
-    directory: /apps/api
-    schedule: { interval: monthly }
-  - package-ecosystem: docker
-    directory: /apps/web
-    schedule: { interval: monthly }
-  - package-ecosystem: docker
-    directory: /apps/admin
-    schedule: { interval: monthly }
+    open-pull-requests-limit: 0

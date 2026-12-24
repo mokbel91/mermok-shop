@@ -44,6 +44,8 @@ export function configureApp(app: INestApplication) {
   const sameSite = (origin: string) => {
     try {
       const h = new URL(origin).hostname;
+      // the machine itself (local development, CI tests on 127.0.0.1) is never a foreign site
+      if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return true;
       return !!baseHost && (h === baseHost || h.endsWith(`.${baseHost}`));
     } catch {
       return false;
