@@ -1,5 +1,5 @@
 # Build from the repo root: docker build -f apps/web/Dockerfile .
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /app
 
@@ -12,7 +12,7 @@ COPY packages ./packages
 COPY apps/web ./apps/web
 RUN pnpm install --frozen-lockfile --filter @mermok/web...
 RUN pnpm --filter @mermok/shared build && (pnpm --filter @mermok/web build || pnpm --filter @mermok/web build || pnpm --filter @mermok/web build)
-FROM node:22-alpine AS run
+FROM node:26-alpine AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
