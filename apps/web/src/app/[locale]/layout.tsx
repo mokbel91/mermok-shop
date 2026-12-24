@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, IBM_Plex_Sans_Arabic, Jost, Noto_Naskh_Arabic } from 'next/font/google';
+import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -20,11 +20,55 @@ import { LocaleAutoSwitch } from '@/components/layout/LocaleAutoSwitch';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Truck } from 'lucide-react';
 
-// Fonts are downloaded at build time and self-hosted (GDPR: no Google CDN at runtime).
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-cormorant', display: 'swap' });
-const jost = Jost({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-jost', display: 'swap' });
-const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: ['500', '600'], variable: '--font-naskh', display: 'swap', preload: false });
-const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600'], variable: '--font-plex-arabic', display: 'swap', preload: false });
+// Fonts are bundled with the site (src/fonts, SIL Open Font License, from Fontsource 5.3.1): the build does not
+// download them from Google Fonts, and visitors' browsers never contact Google. next/font needs literal paths here.
+const cormorant = localFont({
+  src: [
+    { path: '../../fonts/cormorant-garamond-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../fonts/cormorant-garamond-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: '../../fonts/cormorant-garamond-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../fonts/cormorant-garamond-latin-500-italic.woff2', weight: '500', style: 'italic' },
+    { path: '../../fonts/cormorant-garamond-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../../fonts/cormorant-garamond-latin-600-italic.woff2', weight: '600', style: 'italic' },
+    { path: '../../fonts/cormorant-garamond-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../../fonts/cormorant-garamond-latin-700-italic.woff2', weight: '700', style: 'italic' },
+  ],
+  variable: '--font-cormorant',
+  display: 'swap',
+  fallback: ['Georgia', 'serif'],
+});
+const jost = localFont({
+  src: [
+    { path: '../../fonts/jost-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../fonts/jost-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../fonts/jost-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../../fonts/jost-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-jost',
+  display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
+});
+const naskh = localFont({
+  src: [
+    { path: '../../fonts/noto-naskh-arabic-arabic-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../fonts/noto-naskh-arabic-arabic-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-naskh',
+  display: 'swap',
+  preload: false,
+  fallback: ['serif'],
+});
+const plexArabic = localFont({
+  src: [
+    { path: '../../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-plex-arabic',
+  display: 'swap',
+  preload: false,
+  fallback: ['sans-serif'],
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
