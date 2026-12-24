@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { DELIVERY_DAYS } from '@mermok/shared';
 import { ArrowLeft, Send } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
@@ -129,7 +130,7 @@ export function ReviewStep({ vatRate }: { vatRate: number }) {
               </Link>
             </div>
             <p className="sm">
-              {tc(`methods.${cart.deliveryMethod}`)} · {tc('delivery', { min: express ? 1 : 3, max: express ? 2 : 5 })}
+              {tc(`methods.${cart.deliveryMethod}`)} · {tc('delivery', DELIVERY_DAYS[express ? 'DHL_EXPRESS' : 'DHL_STANDARD'])}
               <br />
               {cart.totals.shippingCents === 0 ? tc('free') : price(cart.totals.shippingCents)}
               {cart.giftWrap && (

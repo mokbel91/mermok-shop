@@ -7,6 +7,9 @@ import { dateTime } from '@/lib/format';
 
 interface Row { id: string; key: string; title: string; updatedAt: string; translations: Array<{ locale: string; slug: string }> }
 
+/** required pages: edit only, no delete (the API refuses it too) */
+const LEGAL_PAGE_KEYS = ['impressum', 'datenschutz', 'agb', 'widerrufsbelehrung', 'versand', 'barrierefreiheit'];
+
 export default function PageList() {
   const t = useTranslate();
   const { tableProps } = useTable<Row>({ resource: 'pages', pagination: { mode: 'off' } });
@@ -34,7 +37,7 @@ export default function PageList() {
           render={(_, r) => (
             <Space>
               <EditButton hideText aria-label={t('buttons.edit')} size="small" recordItemId={r.id} />
-              <DeleteButton hideText aria-label={t('buttons.delete')} size="small" recordItemId={r.id} />
+              {!LEGAL_PAGE_KEYS.includes(r.key) && <DeleteButton hideText aria-label={t('buttons.delete')} size="small" recordItemId={r.id} />}
             </Space>
           )}
         />

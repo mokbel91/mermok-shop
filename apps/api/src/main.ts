@@ -100,6 +100,7 @@ async function bootstrap() {
       Logger.warn('security: JWT secrets are short or still the example values – set long random values', 'Bootstrap');
     }
     if (!config.get('COOKIE_SECURE', { infer: true })) Logger.warn('security: COOKIE_SECURE is off in production', 'Bootstrap');
+    if (!config.get('ADMIN_2FA_REQUIRED', { infer: true })) Logger.warn('security: ADMIN_2FA_REQUIRED is off in production', 'Bootstrap');
   }
   app.enableShutdownHooks();
   const port = config.get('API_PORT', { infer: true });

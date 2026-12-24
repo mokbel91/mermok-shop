@@ -89,8 +89,9 @@ function FilterBody({ filters, routeCategoryKey, categories, finishCounts, heigh
   const selectedCats = routeCategoryKey ? [routeCategoryKey] : filters.categories;
 
   const checkbox = (id: string, label: ReactNode, count: number, checked: boolean, onChange: () => void) => (
-    <label className="chk" style={{ fontSize: 14 }} key={id}>
-      <input type="checkbox" checked={checked} onChange={onChange} disabled={pending} />
+    // a value with no results cannot be picked (it would only lead to an empty page); a checked one can still be removed
+    <label className="chk" style={{ fontSize: 14, ...(count === 0 && !checked ? { opacity: 0.45 } : {}) }} key={id}>
+      <input type="checkbox" checked={checked} onChange={onChange} disabled={pending || (count === 0 && !checked)} />
       <span style={{ flex: 1 }}>{label}</span>
       <span className="cap">{count}</span>
     </label>

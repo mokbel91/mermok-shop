@@ -4,9 +4,12 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { useLocale } from 'next-intl';
 import type { CartDto, DeliveryMethod } from '@mermok/shared';
 import { api, ApiError } from '@/lib/client-api';
+import { track } from '@/lib/track';
 
 interface CartState {
   cart: CartDto | null;
+  /** item count for badges: the live cart, or the last known count until it has loaded */
+  count: number;
   ready: boolean;
   busy: boolean;
   error: string | null;
@@ -34,6 +37,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // last known item count, so the header badge does not blink to 0 while a page (or a language switch) reloads the cart
+  const [cachedCount, setCachedCount] = useState(0);
+  useEffect(() => {
+    try {
+      setCachedCount(Number(sessionStorage.getItem('mk_cart_count')) || 0);
+    } catch {
+      /* storage blocked */
+    }
+  }, []);
+  useEffect(() => {
+    if (!cart) return;
+    try {
+      sessionStorage.setItem('mk_cart_count', String(cart.itemCount));
+    } catch {
+      /* storage blocked */
+    }
+  }, [cart]);
 
   const refresh = useCallback(async () => {
     try {
@@ -69,6 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         api<CartDto>('/cart/items', { body: { productId, quantity, variantIds: opts.variantIds ?? [] }, locale }),
       );
       if (ok) {
+        track('cart', productId);
         setLastAdded(opts.name ?? null);
         if (opts.openDrawer !== false) setDrawerOpen(true);
       }
@@ -102,6 +124,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider
       value={{
         cart,
+        count: cart?.itemCount ?? cachedCount,
         ready,
         busy,
         error,

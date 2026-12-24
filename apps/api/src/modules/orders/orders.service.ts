@@ -115,10 +115,12 @@ export class OrdersService {
         });
         if (updated.count === 0) throw new BadRequestException('errors.outOfStock');
         for (const vid of r.item.variantIds) {
-          await tx.variant.updateMany({
+          // same atomic check per option: two buyers cannot both take the last piece of a finish/size
+          const v = await tx.variant.updateMany({
             where: { id: vid, stock: { gte: r.item.quantity } },
             data: { stock: { decrement: r.item.quantity } },
           });
+          if (v.count === 0) throw new BadRequestException('errors.outOfStock');
         }
       }
       const number = await this.nextNumber(tx);

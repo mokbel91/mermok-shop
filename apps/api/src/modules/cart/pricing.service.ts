@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { vatIncludedCents, type CartTotalsDto, type DeliveryMethod, type DeliveryOptionDto } from '@mermok/shared';
+import { DELIVERY_DAYS, vatIncludedCents, type CartTotalsDto, type DeliveryMethod, type DeliveryOptionDto } from '@mermok/shared';
 import type { AllSettings } from '../content/settings.service';
 
 /** All money maths lives here (integer cents, gross prices incl. VAT). */
@@ -38,15 +38,15 @@ export class PricingService {
         method: 'DHL_STANDARD',
         label: labels.DHL_STANDARD,
         priceCents: this.shippingCents('DHL_STANDARD', Math.max(subtotalCents, 1), s),
-        etaDaysMin: 3,
-        etaDaysMax: 5,
+        etaDaysMin: DELIVERY_DAYS.DHL_STANDARD.min,
+        etaDaysMax: DELIVERY_DAYS.DHL_STANDARD.max,
       },
       {
         method: 'DHL_EXPRESS',
         label: labels.DHL_EXPRESS,
         priceCents: s.shippingExpressCents,
-        etaDaysMin: 1,
-        etaDaysMax: 2,
+        etaDaysMin: DELIVERY_DAYS.DHL_EXPRESS.min,
+        etaDaysMax: DELIVERY_DAYS.DHL_EXPRESS.max,
       },
     ];
   }

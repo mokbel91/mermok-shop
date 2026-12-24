@@ -45,6 +45,11 @@ const envSchema = z.object({
   WEB_URL: z.string().default('http://localhost:3000'),
   ADMIN_URL: z.string().default('http://localhost:3001'),
   REVALIDATE_SECRET: z.string().default('change-me-revalidate'),
+  /** two-factor sign-in is mandatory for ADMIN accounts; only the automated tests switch it off */
+  ADMIN_2FA_REQUIRED: z
+    .string()
+    .default('true')
+    .transform((v) => v !== 'false'),
   DEEPL_API_KEY: z.string().optional(),
   JOBS_ENABLED: z
     .string()

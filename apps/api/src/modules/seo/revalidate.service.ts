@@ -22,6 +22,11 @@ export class RevalidateService {
       },
       body: JSON.stringify({ tags }),
       signal: AbortSignal.timeout(5000),
-    }).catch((e: Error) => this.logger.warn(`Revalidate ${tags.join(',')} failed: ${e.message}`));
+    })
+      // a refused call (wrong secret, or a password-protected public URL in WEB_URL) leaves the shop stale until its 5-min refresh
+      .then((r) => {
+        if (!r.ok) this.logger.warn(`Revalidate ${tags.join(',')} refused: HTTP ${r.status} from ${url}`);
+      })
+      .catch((e: Error) => this.logger.warn(`Revalidate ${tags.join(',')} failed: ${e.message}`));
   }
 }

@@ -136,6 +136,13 @@ export class AdminCatalogService {
         ? await tx.product.update({ where: { id }, data })
         : await tx.product.create({ data });
 
+      // a renamed product keeps its old links working: 301 from the old slug to the new one
+      const oldSlugs = id ? await tx.productTranslation.findMany({ where: { productId: id }, select: { locale: true, slug: true } }) : [];
+      for (const t of translations) {
+        const before = oldSlugs.find((o) => o.locale === t.locale)?.slug;
+        if (before && t.slug && before !== t.slug) await this.redirectSlug(tx, t.locale, before, t.slug);
+      }
+
       for (const t of translations) {
         const { locale, ...rest } = t;
         await tx.productTranslation.upsert({
@@ -194,8 +201,17 @@ export class AdminCatalogService {
       return product.id;
     });
 
-    this.revalidate.trigger(['products', `product:${productId}`]);
+    this.revalidate.trigger(['products', `product:${productId}`, 'redirects']);
     return this.get(productId);
+  }
+
+  /** 301 /{locale}/p/{old} -> /{locale}/p/{new}; earlier redirects to the old address follow along (no chains). */
+  private async redirectSlug(tx: Prisma.TransactionClient, locale: string, from: string, to: string) {
+    const fromPath = `/${locale}/p/${from}`;
+    const toPath = `/${locale}/p/${to}`;
+    await tx.redirect.deleteMany({ where: { fromPath: toPath } }); // renamed back: the new address is live again
+    await tx.redirect.updateMany({ where: { toPath: fromPath }, data: { toPath } });
+    await tx.redirect.upsert({ where: { fromPath }, update: { toPath, statusCode: 301 }, create: { fromPath, toPath, statusCode: 301 } });
   }
 
   async remove(id: string) {

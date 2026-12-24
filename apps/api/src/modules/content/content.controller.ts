@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Put, Query, Res } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Put, Query, Res } from '@nestjs/common';
 import { ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsInt, IsObject, IsOptional, IsString, MaxLength, MinLength, ValidateNested } from 'class-validator';
@@ -61,6 +61,8 @@ function pageDto(p: PageWithTr, locale: Locale): PageDto {
     updatedAt: p.updatedAt.toISOString(),
   };
 }
+
+const LEGAL_PAGE_KEYS = ['impressum', 'datenschutz', 'agb', 'widerrufsbelehrung', 'versand', 'barrierefreiheit'];
 
 @ApiTags('content')
 @Controller()
@@ -164,6 +166,9 @@ export class AdminContentController {
   @Delete('pages/:id')
   @Staff('ADMIN')
   async deletePage(@Param('id') id: string) {
+    // legally required pages can be edited, never deleted (a missing Impressum or Widerrufsbelehrung is a legal risk)
+    const page = await this.prisma.page.findUniqueOrThrow({ where: { id }, select: { key: true } });
+    if (LEGAL_PAGE_KEYS.includes(page.key)) throw new BadRequestException('errors.legalPageLocked');
     await this.prisma.page.delete({ where: { id } });
     return { id };
   }

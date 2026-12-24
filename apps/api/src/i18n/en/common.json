@@ -7,7 +7,9 @@
     "verifyInvalid": "This confirmation link is invalid or has expired. Sign in to receive a new link.",
     "totpRequired": "Please enter the 6-digit code from your authenticator app.",
     "totpInvalid": "The code is wrong or has expired.",
-    "totpAlreadyOn": "Two-factor sign-in is already on."
+    "totpAlreadyOn": "Two-factor sign-in is already on.",
+    "totpSetupRequired": "Two-factor sign-in is required for admin accounts. Please set it up under “Security”.",
+    "totpRequiredForAdmin": "Admin accounts must keep two-factor sign-in switched on."
   },
   "errors": {
     "notFound": "Not found.",
@@ -25,7 +27,9 @@
     "passwordCommon": "This password is too easy to guess. Please choose another one.",
     "passwordContainsEmail": "The password must not contain your email address.",
     "forbiddenOrigin": "This request was rejected for security reasons.",
-    "orderNotCancelled": "Only cancelled orders can be deleted permanently."
+    "orderNotCancelled": "Only cancelled orders can be deleted permanently.",
+    "chooseVariant": "Please choose an option on the product page first.",
+    "legalPageLocked": "Required legal pages (imprint, privacy, terms, withdrawal, shipping, accessibility) can be edited but not deleted."
   },
   "delivery": {
     "DHL_STANDARD": "DHL Standard",

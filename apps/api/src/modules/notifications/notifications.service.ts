@@ -21,7 +21,7 @@ interface EmailJob {
 const QUEUE = 'email';
 
 /** Notifications to the shop itself: the customer is the Reply-To, never the shop inbox. */
-const SHOP_TEMPLATES: ReadonlySet<TemplateName> = new Set(['orderNewShop', 'inquiryNewShop', 'withdrawalNewShop']);
+const SHOP_TEMPLATES: ReadonlySet<TemplateName> = new Set(['orderNewShop', 'inquiryNewShop', 'withdrawalNewShop', 'securityAlert']);
 
 /** "Mermok <vertrieb@mermok.de>" → "vertrieb@mermok.de" */
 export function addressOf(value: string | undefined | null): string {

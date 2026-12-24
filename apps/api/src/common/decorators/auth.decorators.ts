@@ -5,12 +5,18 @@ import { CustomerAuthGuard, OptionalCustomerGuard, StaffAuthGuard } from '../gua
 import { RolesGuard } from '../guards/roles.guard';
 
 export const ROLES_KEY = 'roles';
+export const SETUP_2FA_KEY = 'allowWithout2fa';
+
+/** Reachable for an ADMIN who has not set up 2FA yet (own profile, 2FA setup, logout) – everything else is blocked. */
+export const AllowWithout2fa = () => SetMetadata(SETUP_2FA_KEY, true);
 
 export interface StaffPrincipal {
   kind: 'staff';
   id: string;
   email: string;
   role: StaffRole;
+  /** ADMIN without two-factor authentication: may only set it up (see RolesGuard) */
+  needs2fa?: boolean;
 }
 
 export interface CustomerPrincipal {

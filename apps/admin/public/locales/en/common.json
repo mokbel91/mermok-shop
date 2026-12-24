@@ -8,6 +8,7 @@
     "role": "Role"
   },
   "resources": {
+    "analytics": "Statistics",
     "dashboard": "Start",
     "products": "Products",
     "categories": "Categories",
@@ -482,7 +483,11 @@
       "step2": "Manufacturing: step 2",
       "step3": "Manufacturing: step 3",
       "step4": "Manufacturing: step 4",
-      "manufacturingHero": "Manufacturing: hero image (manufacturing page)"
+      "manufacturingHero": "Manufacturing: hero image (manufacturing page)",
+      "manufacturingCustom": "Manufacturing: custom order image (manufacturing page)",
+      "workshop1": "Manufacturing: workshop gallery 1",
+      "workshop2": "Manufacturing: workshop gallery 2",
+      "workshop3": "Manufacturing: workshop gallery 3"
     },
     "homeMoved": "The home page texts (headline, subtitle, announcement bar) are now edited under “Texts & images” → section “home” / “common”.",
     "visible": "Show on website",
@@ -575,7 +580,21 @@
     "path": "Area",
     "status": "Result"
   },
+  "analytics": {
+    "title": "Product demand",
+    "days": "{{count}} days",
+    "intro": "How often each product was viewed, clicked in a list and added to the cart. Only daily totals are stored – no cookies, no IP address, no visitor ID. Bots, “Do Not Track” and “Global Privacy Control” are not counted.",
+    "ownDevices": "Exclude your own devices (Mokbel, Hisham): open this link once on every device and in every browser. ?stats=on counts again.",
+    "empty": "No data for this period yet.",
+    "product": "Product",
+    "views": "Views",
+    "clicks": "Clicks in lists",
+    "addToCart": "Added to cart",
+    "cartRate": "Cart per view"
+  },
   "security": {
+    "required": "Two-factor sign-in is required for admin accounts. Until it is set up, only this page is available.",
+    "requiredOn": "Two-factor sign-in stays on for admin accounts. Another admin can reset it under “Staff”.",
     "title": "Two-factor sign-in",
     "intro": "Besides the password, sign-in asks for a 6-digit code from an authenticator app (e.g. Google Authenticator, Microsoft Authenticator or 1Password). Someone who only knows your password cannot get into the dashboard.",
     "on": "On",

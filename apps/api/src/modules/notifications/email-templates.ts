@@ -19,7 +19,8 @@ export type TemplateName =
   | 'withdrawalNewShop'
   | 'inquiryReceived'
   | 'inquiryNewShop'
-  | 'newsletterConfirm';
+  | 'newsletterConfirm'
+  | 'securityAlert';
 
 export interface OrderEmailData {
   number: string;
@@ -251,6 +252,13 @@ export function renderEmail(
     case 'inquiryReceived':
       subject = t('email.inquiryReceived.subject');
       body = p(esc(t('email.inquiryReceived.body', { name: data.name })));
+      break;
+    case 'securityAlert':
+      subject = 'Sicherheitshinweis: verdächtige Anmeldeversuche';
+      body =
+        p(esc(data.detail)) +
+        p(`Zeit: ${esc(new Date(String(data.at)).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' }))}`) +
+        p('Details stehen im API-Log (Zeilen mit „security:“). Pro Art von Hinweis kommt höchstens eine E-Mail pro Stunde.');
       break;
     case 'inquiryNewShop':
       subject = `Neue Anfrage (${String(data.topic)}) von ${String(data.name)}`;

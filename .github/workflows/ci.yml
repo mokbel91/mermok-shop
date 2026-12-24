@@ -15,6 +15,8 @@ env:
   JWT_ACCESS_SECRET: ci-access
   JWT_REFRESH_SECRET: ci-refresh
   JOBS_ENABLED: 'false'
+  # the seeded test admin has no authenticator app; production keeps 2FA mandatory for ADMIN
+  ADMIN_2FA_REQUIRED: 'false'
   SMTP_HOST: localhost
   SMTP_PORT: '1025'
   API_INTERNAL_URL: http://127.0.0.1:4000
@@ -86,6 +88,25 @@ jobs:
           path: |
             e2e/playwright-report
             /tmp/*.log
+
+  security:
+    name: Security (secrets, vulnerabilities, licences)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # whole git history, so old commits are scanned for secrets too
+      - name: Secrets in code and git history (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: No high or critical vulnerabilities in dependencies
+        run: pnpm audit --audit-level high
+      - name: Licences of production dependencies
+        run: pnpm licenses
 
   images:
     name: Docker images

@@ -7,7 +7,9 @@
     "verifyInvalid": "Dieser Bestätigungslink ist ungültig oder abgelaufen. Melden Sie sich an, um einen neuen Link zu erhalten.",
     "totpRequired": "Bitte geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
     "totpInvalid": "Der Code ist falsch oder abgelaufen.",
-    "totpAlreadyOn": "Die Zwei-Faktor-Anmeldung ist bereits aktiv."
+    "totpAlreadyOn": "Die Zwei-Faktor-Anmeldung ist bereits aktiv.",
+    "totpSetupRequired": "Für Admin-Konten ist die Zwei-Faktor-Anmeldung Pflicht. Bitte richten Sie sie unter „Sicherheit“ ein.",
+    "totpRequiredForAdmin": "Admin-Konten müssen die Zwei-Faktor-Anmeldung eingeschaltet lassen."
   },
   "errors": {
     "notFound": "Nicht gefunden.",
@@ -25,7 +27,9 @@
     "passwordCommon": "Dieses Passwort ist zu leicht zu erraten. Bitte wählen Sie ein anderes.",
     "passwordContainsEmail": "Das Passwort darf Ihre E-Mail-Adresse nicht enthalten.",
     "forbiddenOrigin": "Diese Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "orderNotCancelled": "Nur stornierte Bestellungen können endgültig gelöscht werden."
+    "orderNotCancelled": "Nur stornierte Bestellungen können endgültig gelöscht werden.",
+    "chooseVariant": "Bitte wählen Sie zuerst eine Ausführung auf der Produktseite.",
+    "legalPageLocked": "Pflichtseiten (Impressum, Datenschutz, AGB, Widerruf, Versand, Barrierefreiheit) können bearbeitet, aber nicht gelöscht werden."
   },
   "delivery": {
     "DHL_STANDARD": "DHL Standard",

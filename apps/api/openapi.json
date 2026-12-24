@@ -2805,6 +2805,49 @@
           "admin"
         ]
       }
+    },
+    "/analytics/event": {
+      "post": {
+        "operationId": "AnalyticsController_event",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "analytics"
+        ]
+      }
+    },
+    "/admin/analytics/products": {
+      "get": {
+        "operationId": "AnalyticsController_products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "analytics"
+        ]
+      }
     }
   },
   "info": {
@@ -3762,6 +3805,10 @@
           "name",
           "role"
         ]
+      },
+      "AnalyticsEventDto": {
+        "type": "object",
+        "properties": {}
       }
     }
   }

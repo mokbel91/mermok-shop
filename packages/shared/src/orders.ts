@@ -61,3 +61,9 @@ export function formatOrderCode(randomBytes: Uint8Array): string {
 
 /** Matches both the legacy (MRK-2026-00042) and the random (MRK-7KQ4-X9PM) format. */
 export const ORDER_NUMBER_PATTERN = /MRK-(?:\d{4}-\d{5}|[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4})/i;
+
+/** Delivery time in working days per shipping method – the single source for shop, checkout, API and emails. */
+export const DELIVERY_DAYS = {
+  DHL_STANDARD: { min: 2, max: 4 },
+  DHL_EXPRESS: { min: 1, max: 2 },
+} as const;

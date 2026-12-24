@@ -120,6 +120,7 @@ model Product {
   updatedAt      DateTime             @updatedAt
   cartItems      CartItem[]
   wishlistItems  WishlistItem[]
+  analytics      AnalyticsDaily[]
 
   @@index([status, featured])
   @@index([categoryId])
@@ -559,4 +560,17 @@ model NewsletterSubscriber {
   token       String    @unique
   confirmedAt DateTime?
   createdAt   DateTime  @default(now())
+}
+
+/// Product demand per day (views, clicks from lists, add to cart). Counts only: no IP, no cookie, no visitor ID.
+model AnalyticsDaily {
+  day        DateTime @db.Date
+  productId  String
+  views      Int      @default(0)
+  clicks     Int      @default(0)
+  addToCart  Int      @default(0)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([day, productId])
+  @@index([productId])
 }

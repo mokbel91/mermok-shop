@@ -6,6 +6,7 @@ import type { Request, Response } from 'express';
 import type { Locale } from '@mermok/shared';
 import type { Env } from '../../config/env';
 import {
+  AllowWithout2fa,
   CurrentCustomer,
   CurrentStaff,
   CustomerOnly,
@@ -60,6 +61,7 @@ export class AuthController {
   }
 
   @Get('staff/me')
+  @AllowWithout2fa()
   @Staff()
   staffMe(@CurrentStaff() user: StaffPrincipal) {
     return this.auth.staffMe(user.id);
@@ -68,6 +70,7 @@ export class AuthController {
   // ───────── two-factor authentication (own account) ─────────
 
   @Post('staff/2fa/setup')
+  @AllowWithout2fa()
   @HttpCode(200)
   @Staff()
   totpSetup(@CurrentStaff() user: StaffPrincipal) {
@@ -75,6 +78,7 @@ export class AuthController {
   }
 
   @Post('staff/2fa/enable')
+  @AllowWithout2fa()
   @HttpCode(200)
   @Staff()
   @Throttle({ default: { limit: 10, ttl: 60_000 } })

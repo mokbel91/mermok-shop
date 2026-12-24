@@ -1,3 +1,6 @@
+import { Reflector } from '@nestjs/core';
+import { SETUP_2FA_KEY } from '../decorators/auth.decorators';
+import { RolesGuard } from '../guards/roles.guard';
 import { base32Encode, openSecret, sealSecret, totpAt, verifyTotp } from './totp';
 import { LoginGuardService } from './login-guard.service';
 import { passwordProblem } from './password-policy';
@@ -47,5 +50,40 @@ describe('totp (RFC 6238)', () => {
     expect(sealed).not.toContain(secret);
     expect(openSecret(sealed, 'server-key')).toBe(secret);
     expect(() => openSecret(sealed, 'other-key')).toThrow();
+  });
+});
+
+describe('mandatory 2FA for ADMIN (RolesGuard)', () => {
+  const ctx = (user: object, allowWithout2fa = false) => {
+    const handler = () => undefined;
+    if (allowWithout2fa) Reflect.defineMetadata(SETUP_2FA_KEY, true, handler);
+    return {
+      getHandler: () => handler,
+      getClass: () => class {},
+      switchToHttp: () => ({ getRequest: () => ({ user }) }),
+    } as never;
+  };
+  const guard = new RolesGuard(new Reflector());
+  const admin = { kind: 'staff', id: 'a', email: 'a@x.de', role: 'ADMIN' };
+
+  it('blocks an ADMIN without 2FA everywhere except the setup endpoints', () => {
+    expect(() => guard.canActivate(ctx({ ...admin, needs2fa: true }))).toThrow('auth.totpSetupRequired');
+    expect(guard.canActivate(ctx({ ...admin, needs2fa: true }, true))).toBe(true);
+  });
+
+  it('lets an ADMIN with 2FA and other roles through as before', () => {
+    expect(guard.canActivate(ctx({ ...admin, needs2fa: false }))).toBe(true);
+    expect(guard.canActivate(ctx({ ...admin, role: 'EDITOR' }))).toBe(true);
+  });
+});
+
+describe('security alerts', () => {
+  it('alerts once when an account gets locked', () => {
+    const alert = jest.fn();
+    const g = new LoginGuardService({ alert } as never);
+    for (let i = 0; i < 5; i++) g.failure('staff-login', 'chef@mermok.de', '203.0.113.9');
+    expect(alert).toHaveBeenCalledTimes(1);
+    expect(alert.mock.calls[0][0]).toBe('lock:staff-login');
+    expect(alert.mock.calls[0][1]).toContain('ch***@mermok.de'); // never the full address
   });
 });

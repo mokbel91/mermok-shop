@@ -15,6 +15,8 @@ export const productListInclude = {
   translations: true,
   images: { orderBy: { sort: 'asc' }, include: { media: { include: { translations: true } } } },
   category: { include: { translations: true } },
+  // option stock decides availability (see effectiveStock)
+  variants: { select: { option: true, stock: true } },
 } satisfies Prisma.ProductInclude;
 
 export const productDetailInclude = {
@@ -38,6 +40,17 @@ export function computeBadge(p: { stock: number; badge: string | null }): Produc
   return (p.badge as ProductBadge | null) ?? null;
 }
 
+/**
+ * Stock a customer can actually buy: the product's own stock, capped by each option group
+ * (finish, size) – an option group whose variants are all at 0 makes the product sold out.
+ * Shop list, search, product page, cart and checkout all use this one rule.
+ */
+export function effectiveStock(p: { stock: number; variants?: Array<{ option: string; stock: number }> }): number {
+  const best = new Map<string, number>();
+  for (const v of p.variants ?? []) best.set(v.option, Math.max(best.get(v.option) ?? 0, v.stock));
+  return Math.max(0, Math.min(p.stock, ...best.values()));
+}
+
 export function sizeBucket(heightCm: number | null | undefined): string | null {
   if (heightCm == null) return null;
   if (heightCm < 20) return 'lt20';
@@ -52,6 +65,7 @@ export class CatalogMapper {
   listItem(p: ProductList, locale: Locale): ProductListItemDto {
     const tr = pickTranslation(p.translations, locale);
     const cat = p.category ? pickTranslation(p.category.translations, locale) : undefined;
+    const stock = effectiveStock(p);
     return {
       id: p.id,
       sku: p.sku,
@@ -62,9 +76,10 @@ export class CatalogMapper {
       material: tr?.material ?? '',
       priceCents: p.priceCents,
       compareAtCents: p.compareAtCents,
-      stock: p.stock,
+      stock,
+      hasVariants: p.variants.length > 0,
       featured: p.featured,
-      badge: computeBadge(p),
+      badge: computeBadge({ stock, badge: p.badge }),
       finish: p.finish,
       size: sizeBucket(p.heightCm),
       createdAt: p.createdAt.toISOString(),

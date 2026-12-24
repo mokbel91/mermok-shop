@@ -17,12 +17,11 @@ import { MegaMenu } from './MegaMenu';
 export function Header({ categories, giftProduct }: { categories: CategoryDto[]; giftProduct?: ProductListItemDto | null }) {
   const t = useTranslations('common');
   const pathname = usePathname();
-  const { cart, openDrawer } = useCart();
+  const { count, openDrawer } = useCart();
   const { ids } = useWishlist();
   const { open } = useUi();
   const [mega, setMega] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const count = cart?.itemCount ?? 0;
 
   useEffect(() => setMega(false), [pathname]);
 

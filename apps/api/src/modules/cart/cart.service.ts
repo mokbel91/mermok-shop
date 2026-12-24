@@ -124,6 +124,8 @@ export class CartService {
     if (chosen.length !== variantIds.length) throw new BadRequestException('errors.notFound');
     const options = new Set(chosen.map((v) => v.option));
     if (options.size !== chosen.length) throw new BadRequestException('One variant per option');
+    // a product with options needs one choice per option (e.g. a quick add from the shop list cannot skip them)
+    if (new Set(p.variants.map((v) => v.option)).size !== options.size) throw new BadRequestException('errors.chooseVariant');
     const stock = Math.min(p.stock, ...chosen.map((v) => v.stock));
     // e.g. a unique piece (stock 1) that is already in the cart: say so instead of a generic error
     if (quantity > stock && inCart > 0 && inCart >= stock) throw new BadRequestException('errors.alreadyInCartMax');

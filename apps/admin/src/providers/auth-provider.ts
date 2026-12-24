@@ -8,6 +8,8 @@ export interface StaffIdentity {
   role: 'ADMIN' | 'EDITOR' | 'ORDER_DESK';
   locale: 'de' | 'en' | 'ar';
   twoFactor?: boolean;
+  /** ADMIN accounts must use two-factor sign-in; until it is on, only the security page works */
+  twoFactorRequired?: boolean;
 }
 
 let cached: StaffIdentity | null = null;
@@ -35,8 +37,8 @@ async function me(): Promise<StaffIdentity | null> {
 export const authProvider: AuthProvider = {
   login: async ({ email, password, code }) => {
     try {
-      const { data } = await http<StaffIdentity>('/auth/staff/login', { body: { email, password, ...(code ? { code } : {}) } });
-      cached = data;
+      await http<StaffIdentity>('/auth/staff/login', { body: { email, password, ...(code ? { code } : {}) } });
+      cached = null; // load the full profile (incl. the 2FA requirement) from /auth/staff/me
       return { success: true, redirectTo: '/' };
     } catch (e) {
       const err = e as ApiHttpError;
@@ -58,6 +60,7 @@ export const authProvider: AuthProvider = {
   getPermissions: async () => (cached ?? (await me()))?.role ?? null,
   onError: async (error) => {
     if ((error as ApiHttpError)?.statusCode === 401) return { logout: true, redirectTo: '/login' };
+    if ((error as ApiHttpError)?.body?.code === 'auth.totpSetupRequired') return { redirectTo: '/security' };
     return { error };
   },
   forgotPassword: async ({ email }) => {

@@ -8,6 +8,7 @@
     "role": "Rolle"
   },
   "resources": {
+    "analytics": "Statistik",
     "dashboard": "Start",
     "products": "Produkte",
     "categories": "Kategorien",
@@ -482,7 +483,11 @@
       "step2": "Fertigung: Schritt 2",
       "step3": "Fertigung: Schritt 3",
       "step4": "Fertigung: Schritt 4",
-      "manufacturingHero": "Fertigung: Titelbild (Seite Herstellung)"
+      "manufacturingHero": "Fertigung: Titelbild (Seite Herstellung)",
+      "manufacturingCustom": "Fertigung: Bild „Sonderanfertigung“ (Seite Herstellung)",
+      "workshop1": "Fertigung: Werkstatt-Galerie 1",
+      "workshop2": "Fertigung: Werkstatt-Galerie 2",
+      "workshop3": "Fertigung: Werkstatt-Galerie 3"
     },
     "homeMoved": "Die Texte der Startseite (Überschrift, Untertitel, Hinweisleiste) ändern Sie jetzt unter „Texte & Bilder“ → Bereich „home“ bzw. „common“.",
     "visible": "Auf der Website anzeigen",
@@ -575,7 +580,21 @@
     "path": "Bereich",
     "status": "Ergebnis"
   },
+  "analytics": {
+    "title": "Nachfrage nach Produkten",
+    "days": "{{count}} Tage",
+    "intro": "Wie oft jedes Produkt angesehen, aus einer Liste angeklickt und in den Warenkorb gelegt wurde. Gezählt werden nur Summen pro Tag – ohne Cookies, ohne IP-Adresse, ohne Besucherkennung. Bots, „Do Not Track“ und „Global Privacy Control“ werden nicht gezählt.",
+    "ownDevices": "Eigene Geräte (Mokbel, Hisham) nicht mitzählen: diesen Link einmal auf jedem Gerät und in jedem Browser öffnen. Mit ?stats=on wird wieder gezählt.",
+    "empty": "Noch keine Daten in diesem Zeitraum.",
+    "product": "Produkt",
+    "views": "Aufrufe",
+    "clicks": "Klicks in Listen",
+    "addToCart": "In den Warenkorb",
+    "cartRate": "Warenkorb pro Aufruf"
+  },
   "security": {
+    "required": "Für Admin-Konten ist die Zwei-Faktor-Anmeldung Pflicht. Bis sie eingerichtet ist, ist nur diese Seite erreichbar.",
+    "requiredOn": "Für Admin-Konten bleibt die Zwei-Faktor-Anmeldung immer eingeschaltet. Ein anderer Admin kann sie unter „Mitarbeiter“ zurücksetzen.",
     "title": "Zwei-Faktor-Anmeldung",
     "intro": "Zusätzlich zum Passwort fragt der Login nach einem 6-stelligen Code aus einer Authenticator-App (z. B. Google Authenticator, Microsoft Authenticator oder 1Password). Wer nur Ihr Passwort kennt, kommt so nicht ins Dashboard.",
     "on": "Aktiv",

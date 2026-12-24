@@ -27,7 +27,8 @@ function entry(
   const languages = Object.fromEntries([...locales.map((l) => [l, url(l)]), ...(locales.includes('de') ? [['x-default', url('de')]] : [])]);
   return locales.map((l) => ({
     url: url(l),
-    lastModified: lastModified ? new Date(lastModified) : new Date(),
+    // only real change dates (products, categories, pages); fixed pages get none instead of "now" on every crawl
+    ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
     changeFrequency: 'weekly',
     priority,
     alternates: { languages },

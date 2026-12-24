@@ -10,6 +10,7 @@ import { useCart } from '@/components/providers/CartProvider';
 import { Price } from './Price';
 import { ProductBadge } from './ProductBadge';
 import { WishlistButton } from './WishlistButton';
+import { track } from '@/lib/track';
 
 /**
  * Design-system ProductCard (FR-15): 4:5 image (hover = second image), name,
@@ -37,7 +38,7 @@ export function ProductCard({
 
   return (
     <article className={clsx('card', featured && 'card-f')}>
-      <Link href={{ pathname: '/p/[slug]', params: { slug: product.slug } }} className="card-link">
+      <Link href={{ pathname: '/p/[slug]', params: { slug: product.slug } }} className="card-link" onClick={() => track('click', product.id)}>
         <div className="card-img">
           {img && (
             <Image src={img.url} alt={product.name} fill sizes={sizes} priority={priority} />
@@ -63,7 +64,7 @@ export function ProductCard({
       <div className="card-over">
         <ProductBadge badge={product.badge} stock={product.stock} className="card-badge" />
         <WishlistButton productId={product.id} className="card-wish" />
-        {!soldOut && quickAdd && (
+        {!soldOut && quickAdd && !product.hasVariants && (
           <button
             type="button"
             className="btn btn-p btn-sm card-quick"

@@ -31,6 +31,8 @@ export default async function ManufacturingPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'content.manufacturing' });
   const images = await getTranslations({ locale, namespace: 'images' });
+  const stepImgs = new Set([images('step1'), images('step2'), images('step3'), images('step4')]);
+  const workshop = [images('workshop1'), images('workshop2'), images('workshop3')].filter((src) => !stepImgs.has(src));
 
   const stats = [
     [t('stats.hours'), t('stats.hoursLabel')],
@@ -43,7 +45,7 @@ export default async function ManufacturingPage({ params }: Props) {
     <>
       <section className={styles.mfHero}>
         {/* own admin slot ("Fertigung: Titelbild"); framed low and centred so the working hands stay in view */}
-        <Image src={images('manufacturingHero')} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: '50% 62%' }} />
+        <Image src={images('manufacturingHero')} alt={t('heroAlt')} fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: '50% 62%' }} />
         <div className={styles.mfShade} />
         <div className={clsx('wrap', styles.mfHeroIn)}>
           <p className="eyebrow" style={{ color: 'var(--color-copper-300)' }}>
@@ -99,18 +101,21 @@ export default async function ManufacturingPage({ params }: Props) {
         </dl>
       </section>
 
-      <section className="sec sec-alt">
-        <div className="wrap">
-          <SectionTitle eyebrow={t('galleryEyebrow')} title={t('galleryTitle')} />
-          <div className={styles.gallery}>
-            {[images('step1'), images('step2'), images('step3')].map((src, i) => (
-              <div key={i} className={styles.galleryImg}>
-                <Image src={src} alt={t(`galleryAlt${i + 1}` as 'galleryAlt1')} fill sizes="(max-width: 900px) 100vw, 400px" style={{ objectFit: 'cover' }} />
-              </div>
-            ))}
+      {/* the workshop gallery shows its own photos; while they are still the step photos it stays hidden (no repeated images) */}
+      {workshop.length > 0 && (
+        <section className="sec sec-alt">
+          <div className="wrap">
+            <SectionTitle eyebrow={t('galleryEyebrow')} title={t('galleryTitle')} />
+            <div className={styles.gallery}>
+              {workshop.map((src, i) => (
+                <div key={i} className={styles.galleryImg}>
+                  <Image src={src} alt={t(`galleryAlt${i + 1}` as 'galleryAlt1')} fill sizes="(max-width: 900px) 100vw, 400px" style={{ objectFit: 'cover' }} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="sec">
         <div className="wrap">
@@ -143,7 +148,7 @@ export default async function ManufacturingPage({ params }: Props) {
             </Link>
           </div>
           <div className={styles.roundImg}>
-            <Image src="/images/hero.jpg" alt={t('customAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+            <Image src={images('manufacturingCustom')} alt={t('customAlt')} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
           </div>
         </div>
       </section>

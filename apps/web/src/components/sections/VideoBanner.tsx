@@ -89,11 +89,13 @@ export function VideoBanner({
         // click on the dark area around the player closes it
         onClick={(e) => e.target === e.currentTarget && setOpen(false)}
         aria-label={t('title')}
-        style={{ border: 0, padding: 0, borderRadius: 24, background: 'var(--color-ink-900)', width: 'min(960px, 92vw)' }}
+        // centred (the CSS reset removes the browser's own margin: auto) and sized by width AND height,
+        // so the whole player incl. its controls fits on a wide but short desktop window
+        style={{ margin: 'auto', border: 0, padding: 0, borderRadius: 24, background: 'var(--color-ink-900)', width: 'min(960px, 92vw, calc(86vh * 16 / 9))', maxHeight: '92vh', overflow: 'hidden' }}
       >
         <div style={{ position: 'relative', aspectRatio: '16 / 9', display: 'grid', placeItems: 'center' }}>
           {open && filmUrl ? (
-            <video ref={player} src={filmUrl} controls autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%' }} />
+            <video ref={player} src={filmUrl} controls autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#000', display: 'block' }} />
           ) : (
             <p style={{ color: 'var(--color-cream-50)' }}>{t('unavailable')}</p>
           )}

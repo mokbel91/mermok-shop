@@ -16,6 +16,8 @@ export interface AccessPayload {
 
 @Injectable()
 export class StaffJwtStrategy extends PassportStrategy(Strategy, 'staff-jwt') {
+  private readonly require2fa: boolean;
+
   constructor(
     config: ConfigService<Env, true>,
     private readonly prisma: PrismaService,
@@ -25,13 +27,14 @@ export class StaffJwtStrategy extends PassportStrategy(Strategy, 'staff-jwt') {
       secretOrKey: config.get('JWT_ACCESS_SECRET', { infer: true }),
       ignoreExpiration: false,
     });
+    this.require2fa = config.get('ADMIN_2FA_REQUIRED', { infer: true });
   }
 
   async validate(payload: AccessPayload): Promise<StaffPrincipal> {
     if (payload.kind !== 'staff') throw new UnauthorizedException();
     const user = await this.prisma.staffUser.findUnique({ where: { id: payload.sub } });
     if (!user || !user.active || user.tokenVersion !== payload.ver) throw new UnauthorizedException();
-    return { kind: 'staff', id: user.id, email: user.email, role: user.role };
+    return { kind: 'staff', id: user.id, email: user.email, role: user.role, needs2fa: this.require2fa && user.role === 'ADMIN' && !user.totpEnabledAt };
   }
 }
 

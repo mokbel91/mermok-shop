@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { DELIVERY_DAYS } from '@mermok/shared';
 import { ArrowLeft, ArrowRight, Check, Info, ShoppingBag, Trash2, Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -151,7 +152,7 @@ export function CartView({
               {t('vat', { rate: Math.round(vatRate * 100), amount: price(totals.vatIncludedCents) })}
             </p>
             <p className="sm" style={{ marginTop: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
-              <Truck size={16} strokeWidth={1.5} aria-hidden /> {t('delivery', { min: express ? 1 : 3, max: express ? 2 : 5 })}
+              <Truck size={16} strokeWidth={1.5} aria-hidden /> {t('delivery', DELIVERY_DAYS[express ? 'DHL_EXPRESS' : 'DHL_STANDARD'])}
             </p>
             <Link className="btn btn-p btn-w" href="/checkout" style={{ marginTop: 18 }}>
               {t('checkout')} <ArrowRight size={18} strokeWidth={1.5} className="flip" aria-hidden />

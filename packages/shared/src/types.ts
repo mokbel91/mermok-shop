@@ -42,7 +42,10 @@ export interface ProductListItemDto {
   material: string;
   priceCents: number;
   compareAtCents?: number | null;
+  /** buyable stock: product stock capped by its option groups (finish, size) */
   stock: number;
+  /** true when the product has options to choose on its page (no quick add from lists) */
+  hasVariants?: boolean;
   featured: boolean;
   badge?: ProductBadge | null;
   finish?: string | null;

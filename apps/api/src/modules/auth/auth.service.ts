@@ -81,7 +81,11 @@ export class AuthService {
 
   async staffMe(id: string) {
     const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
-    return { id: u.id, email: u.email, name: u.name, role: u.role, locale: u.locale, twoFactor: !!u.totpEnabledAt };
+    return { id: u.id, email: u.email, name: u.name, role: u.role, locale: u.locale, twoFactor: !!u.totpEnabledAt, twoFactorRequired: this.adminNeeds2fa(u.role) };
+  }
+
+  private adminNeeds2fa(role: string) {
+    return role === 'ADMIN' && this.config.get('ADMIN_2FA_REQUIRED', { infer: true });
   }
 
   private totpKey() {
@@ -108,6 +112,8 @@ export class AuthService {
   /** Switching off needs a current code (or an administrator resetting it for a lost phone). */
   async totpDisable(id: string, code?: string, byAdmin = false) {
     const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
+    // ADMIN accounts keep 2FA; only another admin can reset it (the account then sets it up again at next sign-in)
+    if (!byAdmin && this.adminNeeds2fa(u.role)) throw new BadRequestException('auth.totpRequiredForAdmin');
     if (!byAdmin && (!u.totpSecret || !code || !verifyTotp(openSecret(u.totpSecret, this.totpKey()), code))) {
       throw new BadRequestException('auth.totpInvalid');
     }

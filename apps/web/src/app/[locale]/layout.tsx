@@ -19,6 +19,7 @@ import { HiddenTexts } from '@/components/HiddenTexts';
 import { LocaleAutoSwitch } from '@/components/layout/LocaleAutoSwitch';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Truck } from 'lucide-react';
+import { StatsSwitch } from '@/components/ui/TrackView';
 
 // Fonts are bundled with the site (src/fonts, SIL Open Font License, from Fontsource 5.3.1): the build does not
 // download them from Google Fonts, and visitors' browsers never contact Google. next/font needs literal paths here.
@@ -136,6 +137,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${cormorant.variable} ${jost.variable} ${naskh.variable} ${plexArabic.variable}`}>
       <body>
+        <StatsSwitch />
         <NextIntlClientProvider>
           <Providers>
             <a className="skip-link" href="#main">

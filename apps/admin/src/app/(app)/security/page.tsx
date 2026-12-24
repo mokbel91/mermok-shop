@@ -10,7 +10,7 @@ import type { StaffIdentity } from '@/providers/auth-provider';
 export default function SecurityPage() {
   const t = useTranslate();
   const { message } = App.useApp();
-  const { data: me, refetch } = useGetIdentity<StaffIdentity>();
+  const { data: me } = useGetIdentity<StaffIdentity>();
   const [setup, setSetup] = useState<{ secret: string; otpauthUrl: string } | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -39,7 +39,8 @@ export default function SecurityPage() {
       setSetup(null);
       setCode('');
       message.success(t('security.enabled'));
-      await refetch();
+      // full reload: the whole admin is unlocked once 2FA is on (and the cached identity is refreshed)
+      window.location.href = '/';
     });
   const disable = () =>
     run(async () => {
@@ -53,6 +54,7 @@ export default function SecurityPage() {
   return (
     <Card title={t('security.title')} extra={<Tag color={on ? 'green' : 'default'}>{on ? t('security.on') : t('security.off')}</Tag>} style={{ maxWidth: 720 }}>
       <Typography.Paragraph type="secondary">{t('security.intro')}</Typography.Paragraph>
+      {me?.twoFactorRequired && !on && <Alert type="warning" showIcon message={t('security.required')} style={{ marginBottom: 16 }} />}
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} />}
 
       {!on && !setup && (
@@ -93,7 +95,9 @@ export default function SecurityPage() {
         />
       )}
 
-      {on && (
+      {on && me?.twoFactorRequired && <Typography.Text type="secondary">{t('security.requiredOn')}</Typography.Text>}
+
+      {on && !me?.twoFactorRequired && (
         <Space direction="vertical">
           <Typography.Text>{t('security.disableText')}</Typography.Text>
           <Space>

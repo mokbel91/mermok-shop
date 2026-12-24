@@ -32,7 +32,9 @@ export async function ShopView({
     getFacets(locale, {}),
   ]);
   const isGifts = !routeCategory && filters.maxPrice === 5000 && filters.minPrice === undefined && activeCount(filters) === 1;
-  const title = routeCategory?.name ?? (isGifts ? t('giftsTitle') : t('title'));
+  // one category picked in the filter panel reads like its category page (heading + breadcrumb)
+  const shownCategory = routeCategory ?? (filters.categories.length === 1 ? categories.find((c) => c.key === filters.categories[0]) : undefined);
+  const title = shownCategory?.name ?? (isGifts ? t('giftsTitle') : t('title'));
   const count = activeCount(filters, routeCategory?.key);
 
   // Active filter chips as links that remove one filter each.
@@ -56,8 +58,8 @@ export async function ShopView({
     });
   }
 
-  const crumbs: Crumb[] = routeCategory
-    ? [{ label: t('title'), href: '/shop' }, { label: routeCategory.name }]
+  const crumbs: Crumb[] = shownCategory
+    ? [{ label: t('title'), href: '/shop' }, { label: shownCategory.name }]
     : [{ label: t('title') }];
 
   const chipHref = (c?: CategoryDto) =>

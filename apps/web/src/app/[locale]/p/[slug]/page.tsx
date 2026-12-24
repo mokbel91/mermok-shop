@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { AlertTriangle, Gift, Hammer, Hand, Layers, Palette, Ruler, Scale, Truck, UtensilsCrossed } from 'lucide-react';
+import { AlertTriangle, Gift, Hammer, Hash, Hand, Layers, Palette, Ruler, Scale, Truck, UtensilsCrossed } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { formatPrice, type Locale, type ProductDetailDto } from '@mermok/shared';
 import { Link } from '@/i18n/navigation';
@@ -19,6 +19,8 @@ import { ProductGallery } from '@/components/catalog/ProductGallery';
 import { ProductProcess } from '@/components/catalog/ProductProcess';
 import { ProductPurchase } from '@/components/catalog/ProductPurchase';
 import styles from '@/components/catalog/catalog.module.css';
+import { TrackView } from '@/components/ui/TrackView';
+import { FreeShippingHint } from '@/components/catalog/FreeShippingHint';
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -74,12 +76,13 @@ export default async function ProductPage({ params }: Props) {
   ]);
   const price = (c: number) => formatPrice(c, locale);
   const shippingHref = { pathname: '/[page]' as const, params: { page: LEGAL_SLUGS.versand[locale] } };
-  const remaining = Math.max(0, settings.freeShippingThresholdCents - p.priceCents);
+  // same number style as the prices: "42,5 cm" (German and Arabic), "42.5 cm" (English)
+  const num = (n: number) => new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'de-DE', { maximumFractionDigits: 1 }).format(n);
   const dims =
     p.heightCm && p.widthCm
       ? p.depthCm
-        ? t('dimsDepth', { h: p.heightCm, w: p.widthCm, d: p.depthCm })
-        : t('dims', { h: p.heightCm, w: p.widthCm })
+        ? t('dimsDepth', { h: num(p.heightCm), w: num(p.widthCm), d: num(p.depthCm) })
+        : t('dims', { h: num(p.heightCm), w: num(p.widthCm) })
       : null;
   const decorOnly = !p.foodSafe && p.category?.key === 'table-kitchen';
   const url = `${SITE_URL}/${locale}/p/${encodeURIComponent(p.slug)}`;
@@ -89,12 +92,14 @@ export default async function ProductPage({ params }: Props) {
     dims && { icon: Ruler, label: t('specs.dimensions'), value: dims },
     p.finish && { icon: Palette, label: t('specs.finish'), value: p.finish },
     p.manufacturing && { icon: Hammer, label: t('specs.manufacturing'), value: p.manufacturing },
-    p.weightG && { icon: Scale, label: t('specs.weight'), value: t('weightValue', { g: p.weightG }) },
+    p.weightG && { icon: Scale, label: t('specs.weight'), value: t('weightValue', { g: num(p.weightG) }) },
+    p.sku && { icon: Hash, label: t('specs.sku'), value: p.sku },
   ].filter(Boolean) as Array<{ icon: typeof Layers; label: string; value: string }>;
 
   return (
     <>
       <LocaleAlternates params={slugParams(p)} />
+      <TrackView productId={p.id} />
       <section className="wrap">
         <Breadcrumbs
           locale={locale}
@@ -167,7 +172,7 @@ export default async function ProductPage({ params }: Props) {
                 <span className="sm">
                   <b style={{ color: 'var(--color-ink-900)' }}>{t('freeShipping')}</b>
                   <br />
-                  {remaining > 0 ? t('freeShippingAway', { amount: price(remaining) }) : t('freeShippingYes')}
+                  <FreeShippingHint productId={p.id} priceCents={p.priceCents} thresholdCents={settings.freeShippingThresholdCents} locale={locale} />
                 </span>
               </div>
               <div>

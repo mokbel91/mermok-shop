@@ -27,6 +27,7 @@ import {
   HistoryOutlined,
   SafetyOutlined,
   UserOutlined,
+  BarChartOutlined,
 } from '@ant-design/icons';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
@@ -70,6 +71,7 @@ function useResources(): ResourceProps[] {
   return useMemo(
     () => [
       { name: 'dashboard', list: '/', meta: { label: t('resources.dashboard'), icon: <DashboardOutlined /> } },
+      { name: 'analytics', list: '/analytics', meta: { label: t('resources.analytics'), icon: <BarChartOutlined /> } },
       { name: 'catalog', meta: { label: t('resources.catalog'), icon: <AppstoreOutlined /> } },
       { name: 'products', list: '/products', create: '/products/create', edit: '/products/edit/:id', meta: { parent: 'catalog', label: t('resources.products'), icon: <TagsOutlined /> } },
       { name: 'categories', list: '/categories', create: '/categories/create', edit: '/categories/edit/:id', meta: { parent: 'catalog', label: t('resources.categories'), icon: <AppstoreOutlined /> } },

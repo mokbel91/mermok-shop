@@ -16,7 +16,8 @@
     "dimensions": "Dimensions:",
     "finish": "Finish:",
     "manufacturing": "Manufacturing:",
-    "weight": "Weight:"
+    "weight": "Weight:",
+    "sku": "Item no.:"
   },
   "dims": "Height {h} cm × Width {w} cm",
   "dimsDepth": "Height {h} cm × Width {w} cm × Depth {d} cm",
