@@ -1,5 +1,5 @@
 # Build from the repo root: docker build -f apps/api/Dockerfile .
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN apk add --no-cache openssl
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /app
@@ -16,7 +16,7 @@ RUN pnpm deploy --filter @mermok/api /out && cp -r apps/api/dist apps/api/prisma
   && cp -r apps/web/messages /out/messages \
   && cd /out && npx prisma generate
 
-FROM node:22-alpine AS run
+FROM node:26-alpine AS run
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app/apps/api
