@@ -66,11 +66,18 @@ describe('Mermok API (e2e)', () => {
     const agent = request.agent(app.getHttpServer());
     const product = (await agent.get('/products/copper-candelabra?locale=de')).body;
     const size = product.variants.find((v: { option: string; priceDeltaCents: number }) => v.option === 'size' && v.priceDeltaCents > 0);
+    const finish = product.variants.find((v: { option: string; priceDeltaCents: number }) => v.option === 'finish' && v.priceDeltaCents === 0);
     const stockBefore = (await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).stock;
+
+    // a product with options needs one choice per option (finish AND size), like the product page sends it
+    await agent
+      .post('/cart/items?locale=de')
+      .send({ productId: product.id, variantIds: [size.id], quantity: 1 })
+      .expect(400);
 
     const cart = await agent
       .post('/cart/items?locale=de')
-      .send({ productId: product.id, variantIds: [size.id], quantity: 1 })
+      .send({ productId: product.id, variantIds: [finish.id, size.id], quantity: 1 })
       .expect(201);
     expect(cart.body.lines[0].unitPriceCents).toBe(product.priceCents + size.priceDeltaCents);
     expect(cart.body.totals.shippingCents).toBe(0); // €109 ≥ €100 threshold
