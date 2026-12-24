@@ -8,13 +8,14 @@ const ACCESS: Record<Exclude<Role, 'ADMIN'>, string[]> = {
   EDITOR: ['dashboard', 'products', 'categories', 'pages', 'texts', 'faq', 'media', 'redirects'],
   ORDER_DESK: ['dashboard', 'communications', 'orders', 'inquiries', 'withdrawals', 'customers', 'newsletter'],
 };
-const ADMIN_ONLY = ['settings', 'staff'];
+const ADMIN_ONLY = ['settings', 'staff', 'audit-log'];
 const READ_ONLY_FOR_DESK = ['customers', 'newsletter'];
 
 export function canAccess(role: Role | null | undefined, resource?: string, action?: string): boolean {
   if (!role) return false;
   if (role === 'ADMIN') return true;
   if (!resource) return true;
+  if (resource === 'security' || resource === 'system') return true; // own 2FA settings
   if (ADMIN_ONLY.includes(resource)) return false;
   if (!ACCESS[role].includes(resource)) return false;
   if (role === 'ORDER_DESK' && READ_ONLY_FOR_DESK.includes(resource) && action && !['list', 'show'].includes(action)) {

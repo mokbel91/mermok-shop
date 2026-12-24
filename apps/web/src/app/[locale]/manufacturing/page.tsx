@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import clsx from 'clsx';
 import type { Locale } from '@mermok/shared';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/seo';
 import { ProcessStrip } from '@/components/sections/ProcessStrip';
-import { VideoBanner } from '@/components/sections/VideoBanner';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import styles from '@/components/content/content.module.css';
 
@@ -26,7 +25,7 @@ const STEPS = [
   { key: 's4', img: 'step4' },
 ] as const;
 
-/** Manufacturing page (FR-38): film, 4-step process detail, workshop gallery, artisan quotes. */
+/** Manufacturing page (FR-38): 4-step process detail, workshop gallery, artisan quotes – no film here (that lives on the homepage). */
 export default async function ManufacturingPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -43,7 +42,8 @@ export default async function ManufacturingPage({ params }: Props) {
   return (
     <>
       <section className={styles.mfHero}>
-        <Image src="/images/video.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: '70% 40%' }} />
+        {/* own admin slot ("Fertigung: Titelbild"); framed low and centred so the working hands stay in view */}
+        <Image src={images('manufacturingHero')} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: '50% 62%' }} />
         <div className={styles.mfShade} />
         <div className={clsx('wrap', styles.mfHeroIn)}>
           <p className="eyebrow" style={{ color: 'var(--color-copper-300)' }}>
@@ -53,11 +53,6 @@ export default async function ManufacturingPage({ params }: Props) {
             {t('title')}
           </h1>
           <p className={styles.mfLead}>{t('lead')}</p>
-          <div>
-            <a className={clsx('btn', styles.btnLight)} href="#film">
-              <Play size={18} strokeWidth={1.5} fill="currentColor" aria-hidden /> {t('watch')}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -69,7 +64,15 @@ export default async function ManufacturingPage({ params }: Props) {
           {STEPS.map((s, i) => (
             <div key={s.key} className={clsx('split', styles.stepRow, i % 2 === 1 && styles.stepEven)}>
               <div className={styles.stepImg}>
-                <Image src={images(s.img)} alt={t(`steps.${s.key}.title`)} fill sizes="(max-width: 900px) 100vw, 600px" style={{ objectFit: 'cover' }} />
+                <Image
+                  src={images(s.img)}
+                  alt={t(`steps.${s.key}.title`)}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 600px"
+                  // step 4 shows the finished piece: the whole vase (rim to base) stays visible
+                  className={s.key === 's4' ? styles.stepImgWhole : undefined}
+                  style={{ objectFit: s.key === 's4' ? 'contain' : 'cover' }}
+                />
               </div>
               <div>
                 <span className={styles.stepNum} aria-hidden>
@@ -94,12 +97,6 @@ export default async function ManufacturingPage({ params }: Props) {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className="sec" id="film" style={{ scrollMarginTop: 100 }}>
-        <div className="wrap">
-          <VideoBanner />
-        </div>
       </section>
 
       <section className="sec sec-alt">

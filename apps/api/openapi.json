@@ -15,6 +15,25 @@
         ]
       }
     },
+    "/admin/audit-log": {
+      "get": {
+        "operationId": "AuditController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "admin/audit"
+        ]
+      }
+    },
     "/admin/media": {
       "get": {
         "operationId": "MediaController_list",
@@ -1334,6 +1353,83 @@
         ]
       }
     },
+    "/auth/staff/2fa/setup": {
+      "post": {
+        "operationId": "AuthController_totpSetup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/staff/2fa/enable": {
+      "post": {
+        "operationId": "AuthController_totpEnable",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TotpCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/staff/2fa/disable": {
+      "post": {
+        "operationId": "AuthController_totpDisable",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TotpCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/auth/register": {
       "post": {
         "operationId": "AuthController_register",
@@ -1350,6 +1446,30 @@
         },
         "responses": {
           "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "operationId": "AuthController_verify",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
             "description": ""
           }
         },
@@ -1691,6 +1811,35 @@
       }
     },
     "/admin/orders/{id}": {
+      "delete": {
+        "operationId": "AdminOrdersController_purge",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          },
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "admin/orders"
+        ]
+      },
       "get": {
         "operationId": "AdminOrdersController_get",
         "parameters": [
@@ -2610,6 +2759,34 @@
         ]
       }
     },
+    "/admin/staff/{id}/reset-2fa": {
+      "post": {
+        "operationId": "AdminController_resetTwoFactor",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "mka_at": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/admin/me": {
       "patch": {
         "operationId": "AdminController_updateMe",
@@ -3048,11 +3225,25 @@
           },
           "password": {
             "type": "string"
+          },
+          "code": {
+            "type": "string"
           }
         },
         "required": [
           "email",
           "password"
+        ]
+      },
+      "TotpCodeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
         ]
       },
       "RegisterDto": {
@@ -3063,7 +3254,7 @@
           },
           "password": {
             "type": "string",
-            "minLength": 8
+            "minLength": 10
           },
           "firstName": {
             "type": "string"
@@ -3081,11 +3272,25 @@
           },
           "marketingConsent": {
             "type": "boolean"
+          },
+          "website": {
+            "type": "string"
           }
         },
         "required": [
           "email",
           "password"
+        ]
+      },
+      "VerifyEmailDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
         ]
       },
       "ResetRequestDto": {
@@ -3114,7 +3319,7 @@
           },
           "password": {
             "type": "string",
-            "minLength": 8
+            "minLength": 10
           }
         },
         "required": [

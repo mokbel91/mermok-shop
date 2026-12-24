@@ -23,7 +23,7 @@
       },
       "s4": {
         "title": "Fertiges Stück",
-        "text": "Jedes Stück wird geprüft, mit dem Mermok-Stempel signiert und in Recyclingpapier verpackt. Bestseller lagern in der EU und erreichen Sie in drei bis fünf Werktagen."
+        "text": "Jedes Stück wird geprüft, mit dem Mermok-Stempel signiert und in Recyclingpapier verpackt. Bestseller lagern in der EU und erreichen Sie in zwei bis vier Werktagen."
       }
     },
     "stats": {
@@ -146,7 +146,7 @@
     "stepItems": "Artikel wählen",
     "stepConfirm": "Widerruf bestätigen",
     "orderNumber": "Bestellnummer",
-    "orderNumberPlaceholder": "MRK-2026-00031",
+    "orderNumberPlaceholder": "MRK-7KQ4-X9PM",
     "email": "E-Mail-Adresse der Bestellung",
     "name": "Vollständiger Name",
     "items": "Betroffene Artikel (optional)",
@@ -173,7 +173,7 @@
     "doneTitle": "Ihr Widerruf ist eingegangen",
     "doneText": "Wir haben Ihren Widerruf am {date} erhalten. Eine Eingangsbestätigung wurde an {email} gesendet.",
     "doneUnmatched": "Wir konnten die Bestellnummer nicht automatisch zuordnen. Unser Team prüft Ihren Widerruf und meldet sich bei Ihnen.",
-    "doneNext": "Wir melden uns mit den Informationen zur Rücksendung.",
+    "doneNext": "Wir melden uns mit den Informationen zur Rücksendung. Die Rücksendung ist für Sie kostenlos.",
     "reference": "Vorgangsnummer",
     "home": "Zur Startseite"
   },
@@ -257,9 +257,9 @@
     "q1": "Kann ich ein Geschenk verpacken lassen?",
     "a1": "Ja. Im Warenkorb können Sie eine Geschenkverpackung für {giftWrap} hinzufügen.",
     "q2": "Wie lange dauert der Versand?",
-    "a2": "Innerhalb Deutschlands liefern wir mit DHL in der Regel in 3–5 Werktagen. Ab {threshold} ist der Versand kostenlos.",
+    "a2": "Innerhalb Deutschlands liefern wir mit DHL in 2–4 Werktagen nach Zahlungseingang. Ab {threshold} ist der Versand kostenlos.",
     "q3": "Kann ich ein Geschenk zurückgeben?",
-    "a3": "Sie können den Kauf innerhalb von 14 Tagen nach Erhalt widerrufen. Alle Details stehen in der Widerrufsbelehrung.",
+    "a3": "Sie können den Kauf innerhalb von 14 Tagen nach Erhalt widerrufen; die Rücksendung ist für Sie kostenlos. Alle Details stehen in der Widerrufsbelehrung.",
     "q4": "Wie pflege ich Kupfer?",
     "a4": "Kupfer entwickelt mit der Zeit eine natürliche Patina. Wie Sie den Glanz erhalten oder die Patina wachsen lassen, lesen Sie in unserer Kupferpflege-Anleitung.",
     "q5": "Sind alle Stücke gleich?",

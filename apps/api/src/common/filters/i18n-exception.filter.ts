@@ -32,7 +32,8 @@ export class I18nExceptionFilter implements ExceptionFilter {
         ...obj,
         statusCode: status,
         code: typeof message === 'string' && KEY.test(message) ? message : obj.code,
-        message: typeof message === 'string' ? tr(message, args) : message,
+        // validation errors arrive as an array; keys like "errors.passwordTooShort" are translated too
+        message: typeof message === 'string' ? tr(message, args) : Array.isArray(message) ? message.map((m) => (typeof m === 'string' ? tr(m, args) : m)) : message,
       });
     }
 
@@ -45,7 +46,8 @@ export class I18nExceptionFilter implements ExceptionFilter {
       if (exception.code === 'P2002') {
         return res.status(HttpStatus.CONFLICT).json({
           statusCode: 409,
-          message: `Unique constraint failed: ${String(exception.meta?.target ?? '')}`,
+          // no column names or other internals in the response (details stay in the log)
+          message: 'Conflict',
           code: 'conflict',
         });
       }

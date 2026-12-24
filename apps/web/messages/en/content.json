@@ -23,7 +23,7 @@
       },
       "s4": {
         "title": "Final product",
-        "text": "Every piece is inspected, signed with the Mermok stamp and wrapped in recycled paper. Bestsellers wait in our EU stock so they reach you in 3–5 days."
+        "text": "Every piece is inspected, signed with the Mermok stamp and wrapped in recycled paper. Bestsellers wait in our EU stock so they reach you in 2–4 business days."
       }
     },
     "stats": {
@@ -146,7 +146,7 @@
     "stepItems": "Choose items",
     "stepConfirm": "Confirm withdrawal",
     "orderNumber": "Order number",
-    "orderNumberPlaceholder": "MRK-2026-00031",
+    "orderNumberPlaceholder": "MRK-7KQ4-X9PM",
     "email": "Email used for the order",
     "name": "Full name",
     "items": "Items to withdraw (optional)",
@@ -173,7 +173,7 @@
     "doneTitle": "We received your withdrawal",
     "doneText": "We received your withdrawal on {date}. A confirmation has been sent to {email}.",
     "doneUnmatched": "We could not match the order number automatically. Our team will review your withdrawal and get back to you.",
-    "doneNext": "We will be in touch with return instructions.",
+    "doneNext": "We will contact you with the return details. Return shipping is free for you.",
     "reference": "Reference",
     "home": "Back to home"
   },
@@ -257,9 +257,9 @@
     "q1": "Can I have a gift wrapped?",
     "a1": "Yes. In the cart you can add gift wrapping for {giftWrap}.",
     "q2": "How long does delivery take?",
-    "a2": "Within Germany we usually deliver with DHL in 3–5 working days. Shipping is free from {threshold}.",
+    "a2": "Within Germany we deliver with DHL in 2–4 business days after payment. Shipping is free from {threshold}.",
     "q3": "Can a gift be returned?",
-    "a3": "You can withdraw from the purchase within 14 days of receipt. All details are in the cancellation policy.",
+    "a3": "You can withdraw from the purchase within 14 days of receipt; return shipping is free for you. All details are in the cancellation policy.",
     "q4": "How do I care for copper?",
     "a4": "Copper develops a natural patina over time. How to keep the shine or let the patina grow is explained in our copper care guide.",
     "q5": "Are all pieces identical?",

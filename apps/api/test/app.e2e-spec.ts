@@ -96,7 +96,7 @@ describe('Mermok API (e2e)', () => {
         acceptTerms: true,
       })
       .expect(201);
-    expect(order.body.number).toMatch(/^MRK-\d{4}-\d{5}$/);
+    expect(order.body.number).toMatch(/^MRK-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/);
     expect(order.body.status).toBe('NEW');
     expect(order.body.totalCents).toBe(product.priceCents + size.priceDeltaCents + 1290 + 490);
     expect((await agent.get('/cart')).body.lines).toHaveLength(0);

@@ -21,11 +21,14 @@ export function ProductCard({
   featured = false,
   priority = false,
   sizes = '(max-width: 900px) 50vw, 300px',
+  quickAdd = true,
 }: {
   product: ProductListItemDto;
   featured?: boolean;
   priority?: boolean;
   sizes?: string;
+  /** false where the page shows its own add-to-cart button (wishlist), so there is only one */
+  quickAdd?: boolean;
 }) {
   const t = useTranslations('common.product');
   const { addItem, busy } = useCart();
@@ -60,7 +63,7 @@ export function ProductCard({
       <div className="card-over">
         <ProductBadge badge={product.badge} stock={product.stock} className="card-badge" />
         <WishlistButton productId={product.id} className="card-wish" />
-        {!soldOut && (
+        {!soldOut && quickAdd && (
           <button
             type="button"
             className="btn btn-p btn-sm card-quick"

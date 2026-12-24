@@ -3,7 +3,8 @@
     "account": "Mein Konto",
     "login": "Anmelden",
     "register": "Konto anlegen",
-    "password": "Passwort zurücksetzen"
+    "password": "Passwort zurücksetzen",
+    "verify": "Konto bestätigen"
   },
   "eyebrow": "Mein Konto",
   "loading": "Wird geladen …",
@@ -109,12 +110,14 @@
     "lastName": "Nachname (optional)",
     "email": "E-Mail-Adresse",
     "password": "Passwort",
-    "passwordHint": "Mindestens 8 Zeichen",
+    "passwordHint": "Mindestens 10 Zeichen, kein leicht zu erratendes Passwort",
     "marketing": "Ich möchte den Newsletter erhalten.",
     "privacy": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <link>Datenschutzerklärung</link>.",
     "submit": "Konto anlegen",
     "hasAccount": "Sie haben bereits ein Konto?",
-    "signIn": "Anmelden"
+    "signIn": "Anmelden",
+    "checkMailTitle": "Bitte bestätigen Sie Ihre E-Mail",
+    "checkMailText": "Wir haben einen Bestätigungslink an {email} gesendet. Ihr Konto ist aktiv, sobald Sie auf den Link klicken."
   },
   "password": {
     "title": "Passwort zurücksetzen",
@@ -123,11 +126,19 @@
     "submit": "Link senden",
     "sent": "Falls ein Konto mit dieser Adresse besteht, haben wir Ihnen einen Link gesendet.",
     "newTitle": "Neues Passwort festlegen",
-    "newPassword": "Neues Passwort (mindestens 8 Zeichen)",
+    "newPassword": "Neues Passwort (mindestens 10 Zeichen)",
     "confirm": "Passwort wiederholen",
     "mismatch": "Die Passwörter stimmen nicht überein.",
     "save": "Passwort speichern",
     "done": "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.",
+    "toLogin": "Zur Anmeldung"
+  },
+  "verify": {
+    "title": "E-Mail-Adresse bestätigen",
+    "busy": "Ihre E-Mail-Adresse wird bestätigt …",
+    "ok": "Danke! Ihre E-Mail-Adresse ist bestätigt und Ihr Konto ist aktiv.",
+    "toAccount": "Zu meinem Konto",
+    "missing": "Dieser Link ist unvollständig. Bitte öffnen Sie den Link aus der E-Mail erneut.",
     "toLogin": "Zur Anmeldung"
   }
 }

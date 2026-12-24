@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Handgemachte Kupfer-Deko – alle Stücke",
-    "description": "Alle handgemachten Kupferstücke von Mermok: Kandelaber, Kerzenleuchter, Vasen, Serviettenhalter und Tabletts – gefertigt in Ägypten. Preise inkl. MwSt.",
-    "categoryDescription": "{category} aus handgemachtem Kupfer – in Ägypten in kleinen Serien gefertigt. Preise inkl. MwSt., Versand in Deutschland ab 100 € kostenlos.",
+    "title": "Handgemachte Wohnstücke aus Kupfer, Messing und Alabaster – alle Stücke",
+    "description": "Alle handgemachten Stücke von Mermok aus Kupfer, Messing und Alabaster: Vasen, Kerzenleuchter, Laternen und Schalen – gefertigt in Ägypten. Preise inkl. MwSt.",
+    "categoryDescription": "{category} – von Hand gefertigt in Ägypten, aus Kupfer, Messing oder Alabaster. Preise inkl. MwSt., Versand in Deutschland ab 100 € kostenlos.",
     "categoryTitle": "{category} – handgemacht aus Ägypten"
   },
   "title": "Alle Stücke",
@@ -84,14 +84,16 @@
     "unavailable": "Nicht verfügbar",
     "emptyTitle": "Noch nichts gespeichert",
     "empty": "Tippen Sie auf das Herz bei einem Stück, um es hier zu sammeln.",
-    "discover": "Kollektion entdecken"
+    "discover": "Kollektion entdecken",
+    "loading": "Merkliste wird geladen …"
   },
   "unique": {
     "eyebrow": "Einzelstücke",
     "title": "Unikate",
     "intro": "Seltene Stücke, von denen wir nur ein einziges haben. Ist ein Stück vergeben, ist es weg.",
     "empty": "Im Moment gibt es keine Unikate. Schauen Sie bald wieder vorbei.",
-    "metaTitle": "Unikate – Einzelstücke aus Kupfer | Mermok",
-    "metaDescription": "Seltene Einzelstücke aus Kupfer – jedes Stück nur einmal verfügbar."
-  }
+    "metaTitle": "Unikate – Einzelstücke aus Kupfer, Messing und Alabaster | Mermok",
+    "metaDescription": "Seltene Einzelstücke aus Kupfer, Messing und Alabaster – jedes Stück nur einmal verfügbar."
+  },
+  "priceRangeError": "Der Mindestpreis darf nicht höher sein als der Höchstpreis."
 }

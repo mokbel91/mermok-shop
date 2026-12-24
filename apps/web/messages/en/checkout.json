@@ -74,7 +74,7 @@
   "review": {
     "loading": "Loading …",
     "title": "Review and send your order request",
-    "intro": "Check everything once more. After you send, we confirm availability and email you payment details — nothing is charged now.",
+    "intro": "Please check everything once more. After sending, you will receive our bank details by email – nothing is charged now.",
     "addressTitle": "Delivery address",
     "change": "Change",
     "germany": "Germany",
@@ -89,14 +89,14 @@
     "terms": "I have read the <agb>terms and conditions (AGB)</agb> and the <cancel>cancellation policy</cancel>.",
     "newsletter": "I would like to receive the newsletter (confirmation by email, unsubscribe anytime).",
     "privacy": "Your data is processed according to our <link>privacy policy</link>.",
-    "nonBinding": "This is a non-binding order request. Mermok checks availability and confirms your order by email with payment details. The order only becomes binding once you pay.",
+    "nonBinding": "You pay by bank transfer in advance. We email you our bank details; please use your order number as the payment reference. We ship once the payment has arrived.",
     "submit": "Send order request",
     "sending": "Sending …",
     "back": "Back to delivery",
     "nextTitle": "What happens next",
-    "next1": "We check availability (within 24 hours)",
-    "next2": "You receive payment details by email",
-    "next3": "We ship within 2–4 business days after payment"
+    "next1": "You receive an email with our bank details and your order number",
+    "next2": "You transfer the amount – payment reference: your order number",
+    "next3": "Once the payment arrives we ship – delivery in 2–4 business days"
   },
   "thanks": {
     "loading": "Loading …",
@@ -105,15 +105,15 @@
     "eyebrow": "Order request {number}",
     "title": "Thank you, {name} — your request is on its way to our workshop",
     "titleNoName": "Thank you — your request is on its way to our workshop",
-    "text": "We sent a confirmation to {email}. Within 24 hours you'll receive a second email with availability and payment details.",
+    "text": "We have sent an email to {email} with our bank details. Please transfer the amount using your order number as the payment reference.",
     "timeline": {
       "label": "Next steps",
       "sent": "Request sent",
       "sentWhen": "Today, {time}",
       "confirmed": "Confirmed",
-      "confirmedWhen": "Within 24 h, with payment details",
+      "confirmedWhen": "By email with our bank details",
       "paid": "Paid",
-      "paidWhen": "PayPal or bank transfer",
+      "paidWhen": "Bank transfer with your order number as reference",
       "shipped": "Shipped",
       "shippedWhen": "Tracking by email",
       "cancelled": "This order request has been cancelled. If you have any questions, please get in touch."
@@ -124,9 +124,9 @@
     "accountTitle": "Track this order in your account.",
     "accountText": "Set a password for {email} — it takes a few seconds.",
     "password": "Password",
-    "passwordHint": "At least 8 characters",
+    "passwordHint": "At least 10 characters",
     "createAccount": "Create account",
-    "accountCreated": "Your account has been created. Your order request is visible there.",
+    "accountCreated": "Almost done: we have sent a confirmation link to {email}. After clicking it, your account is active and your order is visible there.",
     "toAccount": "Go to account"
   }
 }

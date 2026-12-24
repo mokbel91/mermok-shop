@@ -1,8 +1,8 @@
 'use client';
 
 import { SlidersHorizontal, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { useState, useTransition, type ReactNode } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useEffect, useState, useTransition, type ReactNode } from 'react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Accordion } from '@/components/ui/Accordion';
 import { useFocusTrap } from '@/components/layout/useFocusTrap';
@@ -66,9 +66,19 @@ function FilterBody({ filters, routeCategoryKey, categories, finishCounts, heigh
   const t = useTranslations('shop');
   const router = useRouter();
   const [pending, start] = useTransition();
+  const locale = useLocale();
+  // German/Arabic UI: "30 €"; English: "€30"
+  const eur = (n: number) => (locale === 'en' ? `€${n}` : `${n} €`);
   const euros = (c?: number) => (c === undefined ? '' : String(Math.round(c / 100)));
   const [min, setMin] = useState(euros(filters.minPrice));
   const [max, setMax] = useState(euros(filters.maxPrice));
+  const [priceError, setPriceError] = useState(false);
+  // keep the inputs in step with the URL (chips, "clear all", back button)
+  useEffect(() => {
+    setMin(euros(filters.minPrice));
+    setMax(euros(filters.maxPrice));
+    setPriceError(false);
+  }, [filters.minPrice, filters.maxPrice]);
 
   const apply = (patch: Partial<ShopFilters>) => {
     const next = { ...filters, ...patch };
@@ -94,9 +104,19 @@ function FilterBody({ filters, routeCategoryKey, categories, finishCounts, heigh
         <b style={{ fontSize: 15, display: 'flex', gap: 8, alignItems: 'center' }}>
           <SlidersHorizontal size={18} strokeWidth={1.5} aria-hidden /> {t('filters')}
         </b>
-        <Link className="lnk" href="/shop" style={{ fontSize: 13 }}>
+        <button
+          type="button"
+          className="lnk"
+          style={{ fontSize: 13, background: 'none', border: 0, padding: 0, cursor: 'pointer' }}
+          onClick={() => {
+            setMin('');
+            setMax('');
+            setPriceError(false);
+            start(() => router.replace('/shop', { scroll: false }));
+          }}
+        >
           {t('clearAll')}
-        </Link>
+        </button>
       </div>
       <Accordion
         defaultOpen={['category', 'price', 'finish', 'height']}
@@ -119,20 +139,32 @@ function FilterBody({ filters, routeCategoryKey, categories, finishCounts, heigh
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  apply({ minPrice: toCents(min), maxPrice: toCents(max) });
+                  const lo = toCents(min);
+                  const hi = toCents(max);
+                  if (lo !== undefined && hi !== undefined && lo > hi) {
+                    setPriceError(true);
+                    return;
+                  }
+                  setPriceError(false);
+                  apply({ minPrice: lo, maxPrice: hi });
                 }}
                 style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
               >
                 <div style={{ display: 'flex', gap: 10 }}>
                   <label style={{ flex: 1 }}>
                     <span className="sr-only">{t('priceMin')}</span>
-                    <input className="inp" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} placeholder={`€${Math.floor(priceRange.min / 100)}`} style={{ height: 40 }} />
+                    <input className="inp" inputMode="numeric" aria-invalid={priceError || undefined} value={min} onChange={(e) => setMin(e.target.value)} placeholder={eur(Math.floor(priceRange.min / 100))} style={{ height: 40 }} />
                   </label>
                   <label style={{ flex: 1 }}>
                     <span className="sr-only">{t('priceMax')}</span>
-                    <input className="inp" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} placeholder={`€${Math.ceil(priceRange.max / 100)}`} style={{ height: 40 }} />
+                    <input className="inp" inputMode="numeric" aria-invalid={priceError || undefined} value={max} onChange={(e) => setMax(e.target.value)} placeholder={eur(Math.ceil(priceRange.max / 100))} style={{ height: 40 }} />
                   </label>
                 </div>
+                {priceError && (
+                  <p role="alert" className="err" style={{ margin: 0 }}>
+                    {t('priceRangeError')}
+                  </p>
+                )}
                 <button type="submit" className="btn btn-s btn-sm" disabled={pending}>
                   {t('apply')}
                 </button>

@@ -118,14 +118,22 @@ export default async function HomePage({ params }: Props) {
       )}
 
       {/* ───── Category tiles (FR-08) ───── */}
-      {categories.length > 0 && (
+      {/* every category with published pieces; a tile without its own image uses a product photo */}
+      {categories.some((c) => c.productCount > 0) && (
         <section className="sec sec-alt">
           <div className="wrap">
             <SectionTitle eyebrow={t('categories.eyebrow')} title={t('categories.title')} />
             <div className="g3">
-              {categories.map((c) => (
-                <CategoryTile key={c.id} category={c} locale={locale} />
-              ))}
+              {categories
+                .filter((c) => c.productCount > 0)
+                .map((c) => (
+                  <CategoryTile
+                    key={c.id}
+                    category={c}
+                    locale={locale}
+                    fallbackImage={all.items.find((p) => p.category?.key === c.key && p.images[0])?.images[0]?.url}
+                  />
+                ))}
             </div>
           </div>
         </section>
@@ -229,10 +237,11 @@ export default async function HomePage({ params }: Props) {
   );
 }
 
-function CategoryTile({ category, locale }: { category: CategoryDto; locale: Locale }) {
+function CategoryTile({ category, locale, fallbackImage }: { category: CategoryDto; locale: Locale; fallbackImage?: string }) {
+  const src = category.image?.url ?? fallbackImage;
   return (
     <Link href={{ pathname: '/shop/[category]', params: { category: category.slug } }} className={styles.tile}>
-      {category.image && <Image src={category.image.url} alt="" fill sizes="(max-width: 900px) 50vw, 400px" style={{ objectFit: 'cover' }} />}
+      {src && <Image src={src} alt="" fill sizes="(max-width: 900px) 50vw, 400px" style={{ objectFit: 'cover' }} />}
       <span className={styles.tileLabel}>
         <span>
           <span className="h4" style={{ display: 'block' }}>

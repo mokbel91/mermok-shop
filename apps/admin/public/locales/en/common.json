@@ -27,7 +27,9 @@
     "service": "Service",
     "system": "System",
     "texts": "Texts & images",
-    "communications": "Communication"
+    "communications": "Communication",
+    "auditLog": "Audit log",
+    "security": "Security"
   },
   "buttons": {
     "create": "Create",
@@ -328,7 +330,11 @@
       "saved": "Saved",
       "fromShop": "Us",
       "fromCustomer": "Customer"
-    }
+    },
+    "purge": "Delete cancelled order",
+    "purgeTitle": "Delete order {{number}} permanently?",
+    "purgeText": "For test orders only. The order, its messages and history are removed for good. Please keep real orders for your accounting.",
+    "purgeOk": "Delete permanently"
   },
   "settings": {
     "title": "Shop settings",
@@ -471,11 +477,12 @@
     "slots": {
       "hero": "Main image (home, about)",
       "story": "Story & contact (home)",
-      "video": "Workshop / film banner (home, about, manufacturing)",
+      "video": "Workshop film / film banner (homepage)",
       "step1": "Manufacturing: step 1",
       "step2": "Manufacturing: step 2",
       "step3": "Manufacturing: step 3",
-      "step4": "Manufacturing: step 4"
+      "step4": "Manufacturing: step 4",
+      "manufacturingHero": "Manufacturing: hero image (manufacturing page)"
     },
     "homeMoved": "The home page texts (headline, subtitle, announcement bar) are now edited under “Texts & images” → section “home” / “common”.",
     "visible": "Show on website",
@@ -560,5 +567,34 @@
       "PAYPAL": "PayPal",
       "NONE": "No refund (not paid)"
     }
+  },
+  "audit": {
+    "search": "Search email or path",
+    "staff": "Staff",
+    "action": "Action",
+    "path": "Area",
+    "status": "Result"
+  },
+  "security": {
+    "title": "Two-factor sign-in",
+    "intro": "Besides the password, sign-in asks for a 6-digit code from an authenticator app (e.g. Google Authenticator, Microsoft Authenticator or 1Password). Someone who only knows your password cannot get into the dashboard.",
+    "on": "On",
+    "off": "Off",
+    "start": "Set up two-factor sign-in",
+    "step1": "Add the key to the app",
+    "step1Text": "Open your authenticator app, choose “Add account” → “Enter a setup key” and type this key (time based):",
+    "openApp": "On your phone: open directly in the app",
+    "step2": "Enter the code from the app",
+    "confirm": "Confirm and switch on",
+    "enabled": "Two-factor sign-in is now on.",
+    "disableText": "To switch it off, enter the current code from the app. You will then sign in again.",
+    "disable": "Switch off",
+    "codeLabel": "Code from the authenticator app",
+    "codeHint": "6 digits, changes every 30 seconds",
+    "loginFailed": "Sign-in failed.",
+    "column": "2FA",
+    "reset": "Reset",
+    "resetTitle": "Reset 2FA for {{name}}?",
+    "resetText": "Only if the phone is lost. The person then signs in with the password only and sets 2FA up again."
   }
 }

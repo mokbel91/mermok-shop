@@ -1,3 +1,7 @@
+// mailparser pulls in ESM-only HTML helpers that Jest's CommonJS runtime cannot load; these helpers don't need it
+jest.mock('mailparser', () => ({ simpleParser: jest.fn() }));
+jest.mock('imapflow', () => ({ ImapFlow: jest.fn() }));
+
 import { stripQuoted } from './mail-import.service';
 import { addressOf } from '../notifications/notifications.service';
 

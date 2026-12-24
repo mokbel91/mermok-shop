@@ -6,6 +6,7 @@ import { AcceptLanguageResolver, I18nModule, QueryResolver } from 'nestjs-i18n';
 import { join } from 'node:path';
 import { validateEnv } from './config/env';
 import { PrismaModule } from './prisma/prisma.module';
+import { SecurityModule } from './common/security/security.module';
 import { I18nExceptionFilter } from './common/filters/i18n-exception.filter';
 import { HealthController } from './health.controller';
 import { AuthModule } from './modules/auth/auth.module';
@@ -34,6 +35,7 @@ import { CommunicationsModule } from './modules/communications/communications.mo
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
     PrismaModule,
+    SecurityModule,
     NotificationsModule,
     MediaModule,
     ContentModule,

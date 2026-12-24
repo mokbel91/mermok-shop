@@ -13,6 +13,7 @@ import { useCart } from '@/components/providers/CartProvider';
 import { usePrice } from '@/components/ui/Price';
 import { formatAddressLines } from './checkoutState';
 import s from './checkout.module.css';
+import { PASSWORD_MIN } from '@/components/account/AuthForms';
 
 /** How many timeline steps (sent → confirmed → paid → shipped) the order status has reached. */
 const STEPS_DONE: Record<OrderStatus, number> = {
@@ -205,8 +206,7 @@ function CreateAccount({
   if (done) {
     return (
       <p className="alert alert-ok" role="status">
-        <CheckCircle2 size={20} strokeWidth={1.5} aria-hidden /> {t('accountCreated')}{' '}
-        <Link href="/account">{t('toAccount')}</Link>
+        <CheckCircle2 size={20} strokeWidth={1.5} aria-hidden /> {t('accountCreated', { email })}
       </p>
     );
   }
@@ -214,8 +214,8 @@ function CreateAccount({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const password = String(new FormData(e.currentTarget).get('password') ?? '');
-    if (password.length < 8) {
-      setError(te('minLength', { min: 8 }));
+    if (password.length < PASSWORD_MIN) {
+      setError(te('minLength', { min: PASSWORD_MIN }));
       return;
     }
     setBusy(true);
@@ -249,7 +249,7 @@ function CreateAccount({
               type="password"
               className="inp"
               autoComplete="new-password"
-              minLength={8}
+              minLength={PASSWORD_MIN}
               style={{ height: 42, width: 240 }}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? 'ty-pw-err' : 'ty-pw-hint'}

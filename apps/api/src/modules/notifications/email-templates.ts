@@ -3,6 +3,7 @@ import type { I18nService } from 'nestjs-i18n';
 
 export type TemplateName =
   | 'passwordReset'
+  | 'verifyEmail'
   | 'orderReceived'
   | 'orderNewShop'
   | 'orderConfirmed'
@@ -121,6 +122,21 @@ function stripHtml(html: string) {
     .trim();
 }
 
+/**
+ * Manual checkout: bank transfer with the order number as payment reference.
+ * Bank details come from the admin settings; until they are filled in, a neutral note is shown.
+ */
+function paymentBlock(locale: Locale, order: OrderEmailData, t: (k: string, o?: Record<string, unknown>) => string) {
+  const lines = [
+    `<b>${esc(t('email.payment.title'))}</b>`,
+    `${esc(t('email.payment.amount'))} <b>${formatPrice(order.totalCents, locale)}</b>`,
+    `${esc(t('email.payment.reference'))} <b dir="ltr">${esc(order.number)}</b>`,
+    order.bankDetails ? esc(order.bankDetails).replace(/\n/g, '<br>') : esc(t('email.payment.bankPending')),
+    esc(t('email.payment.after')),
+  ];
+  return `<p style="margin:0 0 12px;padding:14px 16px;background:#f5ece3;border-radius:12px">${lines.join('<br>')}</p>`;
+}
+
 export function renderEmail(
   i18n: I18nService,
   name: TemplateName,
@@ -136,6 +152,10 @@ export function renderEmail(
   const order = data as unknown as OrderEmailData;
 
   switch (name) {
+    case 'verifyEmail':
+      subject = t('email.verifyEmail.subject');
+      body = p(esc(t('email.verifyEmail.body'))) + button(String(data.url), t('email.verifyEmail.cta'));
+      break;
     case 'passwordReset':
       subject = t('email.passwordReset.subject');
       body = p(esc(t('email.passwordReset.body'))) + button(String(data.url), t('email.passwordReset.cta'));
@@ -145,6 +165,7 @@ export function renderEmail(
       body =
         p(esc(t('email.orderReceived.intro', { number: order.number }))) +
         orderTable(locale, order, t) +
+        paymentBlock(locale, order, t) +
         p(esc(t('email.orderReceived.next')));
       break;
     case 'orderNewShop':
@@ -161,9 +182,7 @@ export function renderEmail(
       body =
         p(esc(t('email.orderConfirmed.intro', { number: order.number }))) +
         orderTable(locale, order, t) +
-        p(`<b>${esc(t('email.orderConfirmed.paymentTitle'))}</b><br>${esc(
-          order.bankDetails ?? t('email.orderConfirmed.paymentDefault'),
-        ).replace(/\n/g, '<br>')}`);
+        paymentBlock(locale, order, t);
       break;
     case 'orderPaid':
       subject = t('email.orderPaid.subject', { number: order.number });

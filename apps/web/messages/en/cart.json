@@ -23,7 +23,7 @@
   "vat": "incl. {rate}% VAT ({amount})",
   "delivery": "Delivery in {min}–{max} business days",
   "checkout": "Continue to checkout",
-  "phase1Note": "You send an order request — we confirm availability and email you payment details (PayPal or bank transfer) within 24 hours. Nothing is charged now.",
+  "phase1Note": "How ordering works: you send us your order and we email you our bank details. You transfer the amount with your order number as the payment reference. As soon as the payment arrives, we ship. Nothing is charged now.",
   "methods": {
     "DHL_STANDARD": "DHL Standard",
     "DHL_EXPRESS": "DHL Express"

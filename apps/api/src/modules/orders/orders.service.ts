@@ -1,8 +1,9 @@
+import { randomBytes } from 'node:crypto';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { OrderRequest, OrderStatus as PrismaOrderStatus, Prisma } from '@prisma/client';
 import {
   canTransition,
-  formatOrderNumber,
+  formatOrderCode,
   toLocale,
   type DeliveryMethod,
   type Locale,
@@ -59,14 +60,14 @@ export class OrdersService {
     };
   }
 
+  /** Random public order code (not sequential, so order numbers reveal nothing and cannot be guessed). */
   private async nextNumber(tx: Prisma.TransactionClient) {
-    const year = new Date().getFullYear();
-    const counter = await tx.orderCounter.upsert({
-      where: { year },
-      update: { value: { increment: 1 } },
-      create: { year, value: 1 },
-    });
-    return formatOrderNumber(year, counter.value);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = formatOrderCode(randomBytes(16));
+      const taken = await tx.orderRequest.findUnique({ where: { number: code }, select: { id: true } });
+      if (!taken) return code;
+    }
+    throw new Error('Could not allocate an order code');
   }
 
   /** Turns the server-side cart into an order request (FR-30). Prices are recomputed here. */
@@ -233,7 +234,12 @@ export class OrdersService {
 
   csv(orders: OrderRequest[]) {
     const head = ['number', 'createdAt', 'status', 'email', 'name', 'postalCode', 'city', 'items', 'subtotal', 'shipping', 'total', 'delivery', 'trackingNo'];
-    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    // CSV/formula injection: a cell that starts with = + - @ (or tab/CR) would run as a formula in Excel
+    const esc = (v: unknown) => {
+      let t = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = `'${t}`;
+      return `"${t.replace(/"/g, '""')}"`;
+    };
     const rows = orders.map((o) => {
       const a = o.shippingAddress as Record<string, string>;
       const items = (o.items as unknown as OrderItemSnapshot[]).map((i) => `${i.quantity}x ${i.sku}`).join('; ');

@@ -8,8 +8,8 @@
   "showImage": "Bild {index} von {total} anzeigen",
   "inclVat": "inkl. MwSt., zzgl.",
   "shipping": "Versand",
-  "inStock": "Auf Lager – Versand in 2–4 Werktagen",
-  "lowStock": "Nur noch {count} auf Lager – Versand in 2–4 Werktagen",
+  "inStock": "Auf Lager – Lieferung in 2–4 Werktagen",
+  "lowStock": "Nur noch {count} auf Lager – Lieferung in 2–4 Werktagen",
   "soldOut": "Derzeit ausverkauft – gerne fertigen wir das Stück für Sie nach.",
   "specs": {
     "material": "Material:",
@@ -30,7 +30,7 @@
   "selected": "{option}: {value}",
   "addToCart": "In den Warenkorb",
   "requestCustom": "Nachfertigung anfragen",
-  "delivery": "Lieferung in 3–5 Werktagen",
+  "delivery": "Lieferung in 2–4 Werktagen",
   "deliveryText": "DHL, versichert, plastikfreie Verpackung",
   "freeShipping": "Kostenloser Versand",
   "freeShippingAway": "Noch {amount} bis zum kostenlosen Versand.",
@@ -43,7 +43,7 @@
     "shipping": "Versand & Rückgabe",
     "safety": "Produktsicherheit"
   },
-  "shippingText": "Versand mit DHL innerhalb Deutschlands in 3–5 Werktagen (Express 1–2 Werktage). Ab {amount} versenden wir kostenlos. Sie können den Vertrag innerhalb von 14 Tagen nach Erhalt widerrufen.",
+  "shippingText": "Versand mit DHL innerhalb Deutschlands in 2–4 Werktagen nach Zahlungseingang (Express 1–2 Werktage). Ab {amount} versenden wir kostenlos. Sie können den Vertrag innerhalb von 14 Tagen nach Erhalt widerrufen; die Rücksendung ist kostenlos.",
   "shippingLink": "Versand & Zahlung",
   "withdrawalLink": "Widerrufsbelehrung",
   "making": {

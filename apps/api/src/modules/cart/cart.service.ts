@@ -117,7 +117,7 @@ export class CartService {
     };
   }
 
-  private async assertStock(productId: string, variantIds: string[], quantity: number) {
+  private async assertStock(productId: string, variantIds: string[], quantity: number, inCart = 0) {
     const p = await this.prisma.product.findUnique({ where: { id: productId }, include: { variants: true } });
     if (!p || p.status !== 'PUBLISHED') throw new NotFoundException('errors.notFound');
     const chosen = p.variants.filter((v) => variantIds.includes(v.id));
@@ -125,6 +125,8 @@ export class CartService {
     const options = new Set(chosen.map((v) => v.option));
     if (options.size !== chosen.length) throw new BadRequestException('One variant per option');
     const stock = Math.min(p.stock, ...chosen.map((v) => v.stock));
+    // e.g. a unique piece (stock 1) that is already in the cart: say so instead of a generic error
+    if (quantity > stock && inCart > 0 && inCart >= stock) throw new BadRequestException('errors.alreadyInCartMax');
     if (quantity > stock) throw new BadRequestException('errors.outOfStock');
   }
 
@@ -135,7 +137,7 @@ export class CartService {
       where: { cartId_productId_variantKey: { cartId, productId, variantKey } },
     });
     const next = (existing?.quantity ?? 0) + quantity;
-    await this.assertStock(productId, ids, next);
+    await this.assertStock(productId, ids, next, existing?.quantity ?? 0);
     if (existing) {
       await this.prisma.cartItem.update({ where: { id: existing.id }, data: { quantity: next } });
     } else {

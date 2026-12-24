@@ -12,7 +12,7 @@
   --color-line-strong: #c9b29f;
   --color-ink-900: #2a211c;
   --color-ink-700: #4b3f37;
-  --color-ink-500: #76675c;
+  --color-ink-500: #6a5c52; /* darker for WCAG AA on cream-200 (was #76675c) */
   --color-ink-on-dark: #fbf7f2;
   --color-copper-700: #8a4f2a;
   --color-copper-500: #b8723f;

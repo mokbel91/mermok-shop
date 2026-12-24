@@ -2,7 +2,12 @@
   "auth": {
     "invalidCredentials": "E-Mail-Adresse oder Passwort ist nicht korrekt.",
     "emailTaken": "Für diese E-Mail-Adresse besteht bereits ein Konto.",
-    "resetInvalid": "Der Link ist ungültig oder abgelaufen."
+    "resetInvalid": "Der Link ist ungültig oder abgelaufen.",
+    "emailNotVerified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Wir haben Ihnen den Link erneut gesendet.",
+    "verifyInvalid": "Dieser Bestätigungslink ist ungültig oder abgelaufen. Melden Sie sich an, um einen neuen Link zu erhalten.",
+    "totpRequired": "Bitte geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+    "totpInvalid": "Der Code ist falsch oder abgelaufen.",
+    "totpAlreadyOn": "Die Zwei-Faktor-Anmeldung ist bereits aktiv."
   },
   "errors": {
     "notFound": "Nicht gefunden.",
@@ -13,7 +18,14 @@
     "orderNotFound": "Wir konnten keine Bestellung mit dieser Nummer und E-Mail-Adresse finden.",
     "spam": "Ihre Nachricht konnte nicht gesendet werden.",
     "translationNotConfigured": "Automatische Übersetzung ist nicht eingerichtet. Bitte die englischen und arabischen Texte manuell eingeben.",
-    "productNotArchived": "Nur archivierte Produkte können endgültig gelöscht werden."
+    "productNotArchived": "Nur archivierte Produkte können endgültig gelöscht werden.",
+    "alreadyInCartMax": "Dieses Stück liegt bereits in Ihrem Warenkorb – mehr sind leider nicht verfügbar.",
+    "tooManyAttempts": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es dann erneut.",
+    "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+    "passwordCommon": "Dieses Passwort ist zu leicht zu erraten. Bitte wählen Sie ein anderes.",
+    "passwordContainsEmail": "Das Passwort darf Ihre E-Mail-Adresse nicht enthalten.",
+    "forbiddenOrigin": "Diese Anfrage wurde aus Sicherheitsgründen abgelehnt.",
+    "orderNotCancelled": "Nur stornierte Bestellungen können endgültig gelöscht werden."
   },
   "delivery": {
     "DHL_STANDARD": "DHL Standard",
@@ -33,15 +45,15 @@
       "cta": "Neues Passwort festlegen"
     },
     "orderReceived": {
-      "subject": "Ihre Bestellanfrage {number} ist eingegangen",
-      "intro": "Vielen Dank für Ihre Bestellanfrage {number}. Dies ist noch keine verbindliche Bestellung.",
-      "next": "Wir prüfen Verfügbarkeit und Versand und senden Ihnen innerhalb eines Werktags eine Bestätigung mit den Zahlungsinformationen."
+      "subject": "Ihre Bestellung {number} – Zahlungsinformationen",
+      "intro": "Vielen Dank für Ihre Bestellung {number}.",
+      "next": "Bitte überweisen Sie den Betrag innerhalb von 7 Tagen. Bei Fragen antworten Sie einfach auf diese E-Mail."
     },
     "orderConfirmed": {
       "subject": "Bestellung {number} bestätigt – Zahlungsinformationen",
-      "intro": "Gute Nachrichten: Ihre Bestellung {number} ist verfügbar und für Sie reserviert.",
+      "intro": "Ihre Bestellung {number} ist für Sie reserviert.",
       "paymentTitle": "So bezahlen Sie",
-      "paymentDefault": "Bitte überweisen Sie den Gesamtbetrag innerhalb von 7 Tagen unter Angabe der Bestellnummer. Die Bankverbindung erhalten Sie in Kürze per separater E-Mail; alternativ senden wir Ihnen gern eine PayPal-Rechnung."
+      "paymentDefault": "Bitte überweisen Sie den Gesamtbetrag innerhalb von 7 Tagen mit Ihrer Bestellnummer als Verwendungszweck."
     },
     "orderPaid": {
       "subject": "Zahlung für {number} erhalten",
@@ -98,6 +110,18 @@
     },
     "customerMessage": {
       "subject": "Ihre Anfrage bei Mermok"
+    },
+    "payment": {
+      "title": "So bezahlen Sie (Banküberweisung)",
+      "amount": "Betrag:",
+      "reference": "Verwendungszweck (bitte genau so angeben):",
+      "bankPending": "Die Bankverbindung senden wir Ihnen in Kürze per E-Mail.",
+      "after": "Sobald Ihre Zahlung eingegangen ist, versenden wir Ihre Bestellung. Die Lieferung dauert 2–4 Werktage."
+    },
+    "verifyEmail": {
+      "subject": "Bitte bestätigen Sie Ihre E-Mail-Adresse",
+      "body": "Willkommen bei Mermok! Bitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Kundenkonto zu aktivieren. Der Link ist 24 Stunden gültig. Wenn Sie kein Konto angelegt haben, können Sie diese E-Mail ignorieren.",
+      "cta": "E-Mail-Adresse bestätigen"
     }
   }
 }

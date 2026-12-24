@@ -71,7 +71,7 @@
     "cancellation": "Widerrufsbelehrung",
     "accessibility": "Barrierefreiheit",
     "cookieSettings": "Cookie-Einstellungen",
-    "bankTransfer": "Überweisung",
+    "bankTransfer": "Banküberweisung (Vorkasse)",
     "social": "Mermok auf {network}",
     "orderStatus": "Bestellstatus",
     "giftIdeas": "Geschenkideen"
@@ -103,7 +103,7 @@
     "added": "Hinzugefügt: {name}",
     "freeShippingAway": "Noch <b>{amount}</b> bis zum kostenlosen Versand.",
     "freeShippingReached": "Ihre Bestellung wird kostenlos versendet.",
-    "inStock": "Auf Lager · Versand in 2–4 Werktagen",
+    "inStock": "Auf Lager · Lieferung in 2–4 Werktagen",
     "lowStock": "Nur noch {count} verfügbar",
     "remove": "Entfernen",
     "subtotal": "Zwischensumme",
@@ -152,7 +152,7 @@
     "shipping": "Kostenloser Versand",
     "shippingText": "In Deutschland ab {amount}",
     "returns": "14 Tage Widerruf",
-    "returnsText": "Einfacher Online-Widerruf"
+    "returnsText": "Kostenlose Rücksendung"
   },
   "process": {
     "eyebrow": "Vom Rohmaterial zum Erbstück",

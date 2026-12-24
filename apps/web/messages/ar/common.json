@@ -71,7 +71,7 @@
     "cancellation": "سياسة الإلغاء",
     "accessibility": "إمكانية الوصول",
     "cookieSettings": "إعدادات ملفات تعريف الارتباط",
-    "bankTransfer": "تحويل بنكي",
+    "bankTransfer": "تحويل بنكي (دفع مسبق)",
     "social": "مرموك على {network}",
     "orderStatus": "حالة الطلب",
     "giftIdeas": "أفكار هدايا"
@@ -103,7 +103,7 @@
     "added": "تمت الإضافة: {name}",
     "freeShippingAway": "يتبقى <b>{amount}</b> للحصول على شحن مجاني.",
     "freeShippingReached": "سيُشحن طلبك مجانًا.",
-    "inStock": "متوفر · يُشحن خلال 2–4 أيام عمل",
+    "inStock": "متوفر · التوصيل خلال 2–4 أيام عمل",
     "lowStock": "متبقٍ {count} فقط",
     "remove": "إزالة",
     "subtotal": "المجموع الفرعي",
@@ -151,8 +151,8 @@
     "copperText": "حِرفية أصيلة",
     "shipping": "شحن مجاني",
     "shippingText": "داخل ألمانيا من {amount}",
-    "returns": "إلغاء خلال 14 يومًا",
-    "returnsText": "إلغاء سهل عبر الإنترنت"
+    "returns": "إرجاع خلال 14 يومًا",
+    "returnsText": "الإرجاع مجاني"
   },
   "process": {
     "eyebrow": "من المادة الخام إلى قطعة تُورَّث",

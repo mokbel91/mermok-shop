@@ -37,7 +37,20 @@ export function WishlistView() {
   }, [key, locale]);
 
   if (products === null) {
-    return <div style={{ minHeight: 320 }} aria-busy="true" />;
+    // visible loading state instead of an empty page while the list is fetched
+    return (
+      <div style={{ minHeight: 320 }} aria-busy="true">
+        <h1 className="h1">{t('title')}</h1>
+        <p className="body muted" role="status" style={{ marginTop: 8 }}>
+          {t('loading')}
+        </p>
+        <ul className="g4" style={{ listStyle: 'none', margin: '32px 0 0', padding: 0 }} aria-hidden>
+          {[0, 1, 2, 3].map((i) => (
+            <li key={i} className="card-img" style={{ borderRadius: 'var(--radius-lg)', opacity: 0.6 }} />
+          ))}
+        </ul>
+      </div>
+    );
   }
 
   const count = products.length;
@@ -97,7 +110,7 @@ export function WishlistView() {
         <ul className="g4" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {products.map((p) => (
             <li key={p.id} className={styles.wishItem}>
-              <ProductCard product={p} />
+              <ProductCard product={p} quickAdd={false} />
               {p.stock > 0 ? (
                 <button
                   type="button"

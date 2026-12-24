@@ -15,7 +15,7 @@ import {
 } from '../../common/decorators/auth.decorators';
 import { ReqLocale } from '../../common/decorators/locale.decorator';
 import { AuthService } from './auth.service';
-import { LoginDto, RegisterDto, ResetConfirmDto, ResetRequestDto } from './auth.dto';
+import { LoginDto, RegisterDto, ResetConfirmDto, ResetRequestDto, TotpCodeDto, VerifyEmailDto } from './auth.dto';
 import { clearAuthCookies, COOKIES, setAuthCookies } from './cookies';
 
 @ApiTags('auth')
@@ -38,8 +38,8 @@ export class AuthController {
   @Post('staff/login')
   @HttpCode(200)
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
-  async staffLogin(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
-    const { user, tokens } = await this.auth.staffLogin(dto.email, dto.password);
+  async staffLogin(@Body() dto: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const { user, tokens } = await this.auth.staffLogin(dto.email, dto.password, req.ip, dto.code);
     setAuthCookies(res, this.env, 'staff', tokens);
     return { id: user.id, email: user.email, name: user.name, role: user.role, locale: user.locale };
   }
@@ -65,12 +65,47 @@ export class AuthController {
     return this.auth.staffMe(user.id);
   }
 
+  // ───────── two-factor authentication (own account) ─────────
+
+  @Post('staff/2fa/setup')
+  @HttpCode(200)
+  @Staff()
+  totpSetup(@CurrentStaff() user: StaffPrincipal) {
+    return this.auth.totpSetup(user.id);
+  }
+
+  @Post('staff/2fa/enable')
+  @HttpCode(200)
+  @Staff()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  totpEnable(@CurrentStaff() user: StaffPrincipal, @Body() dto: TotpCodeDto) {
+    return this.auth.totpEnable(user.id, dto.code);
+  }
+
+  @Post('staff/2fa/disable')
+  @HttpCode(200)
+  @Staff()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  async totpDisable(@CurrentStaff() user: StaffPrincipal, @Body() dto: TotpCodeDto, @Res({ passthrough: true }) res: Response) {
+    const r = await this.auth.totpDisable(user.id, dto.code);
+    clearAuthCookies(res, this.env, 'staff'); // sessions end; sign in again
+    return r;
+  }
+
   // ───────── customers (storefront) ─────────
 
   @Post('register')
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
-  async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) res: Response) {
-    const { customer, tokens } = await this.auth.register(dto);
+  async register(@Body() dto: RegisterDto, @Req() req: Request) {
+    if (dto.website) return { verificationSent: true }; // honeypot filled → bot; same answer, nothing stored
+    return this.auth.register(dto, req.ip);
+  }
+
+  @Post('verify')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  async verify(@Body() dto: VerifyEmailDto, @Res({ passthrough: true }) res: Response) {
+    const { customer, tokens } = await this.auth.verifyEmail(dto.token);
     setAuthCookies(res, this.env, 'customer', tokens);
     return { id: customer.id, email: customer.email };
   }
@@ -78,8 +113,8 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
-    const { customer, tokens } = await this.auth.customerLogin(dto.email, dto.password);
+  async login(@Body() dto: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const { customer, tokens } = await this.auth.customerLogin(dto.email, dto.password, req.ip);
     setAuthCookies(res, this.env, 'customer', tokens);
     return { id: customer.id, email: customer.email };
   }
@@ -116,8 +151,8 @@ export class AuthController {
   @Post('reset')
   @HttpCode(202)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
-  async reset(@Body() dto: ResetRequestDto, @ReqLocale() locale: Locale) {
-    await this.auth.requestReset(dto.email, dto.kind ?? 'customer', locale);
+  async reset(@Body() dto: ResetRequestDto, @ReqLocale() locale: Locale, @Req() req: Request) {
+    await this.auth.requestReset(dto.email, dto.kind ?? 'customer', locale, req.ip);
     return { ok: true };
   }
 

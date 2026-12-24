@@ -52,6 +52,10 @@
 .stepEven .stepImg {
   order: 2;
 }
+/* finished piece: shown whole with a little air around it instead of a cropped close-up */
+.stepImgWhole {
+  padding: 5%;
+}
 .stepNum {
   display: block;
   font-family: var(--font-display);
@@ -271,6 +275,11 @@
 @media (max-width: 900px) {
   .mfHero {
     height: 480px;
+  }
+  /* on phones the text spans the full width: darken the whole picture evenly */
+  .mfShade,
+  :global([dir='rtl']) .mfShade {
+    background: linear-gradient(180deg, rgba(42, 33, 28, 0.55), rgba(42, 33, 28, 0.82));
   }
   .stepImg,
   .roundImg {

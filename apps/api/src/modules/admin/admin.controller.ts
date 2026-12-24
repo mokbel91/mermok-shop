@@ -7,6 +7,7 @@ import { CurrentStaff, Staff, type StaffPrincipal } from '../../common/decorator
 import { parseListQuery, sendList } from '../../common/list-query';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuthService } from '../auth/auth.service';
+import { IsAcceptablePassword } from '../../common/security/password-policy';
 import { LOW_STOCK } from '../catalog/catalog.mapper';
 
 class StaffInputDto {
@@ -15,10 +16,10 @@ class StaffInputDto {
   @ApiProperty({ enum: STAFF_ROLES }) @IsIn(STAFF_ROLES) role: 'ADMIN' | 'EDITOR' | 'ORDER_DESK';
   @ApiPropertyOptional({ enum: LOCALES }) @IsOptional() @IsIn(LOCALES) locale?: string;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
-  @ApiPropertyOptional() @IsOptional() @IsString() @MinLength(10) password?: string;
+  @ApiPropertyOptional() @IsOptional() @IsString() @IsAcceptablePassword() password?: string;
 }
 
-const staffSelect = { id: true, email: true, name: true, role: true, locale: true, active: true, createdAt: true };
+const staffSelect = { id: true, email: true, name: true, role: true, locale: true, active: true, totpEnabledAt: true, createdAt: true };
 
 @ApiTags('admin')
 @Controller('admin')
@@ -135,6 +136,14 @@ export class AdminController {
       },
       select: staffSelect,
     });
+  }
+
+  /** Lost phone: an administrator switches the colleague's 2FA off; they set it up again after signing in. */
+  @Post('staff/:id/reset-2fa')
+  @Staff('ADMIN')
+  async resetTwoFactor(@Param('id') id: string) {
+    await this.prisma.staffUser.update({ where: { id }, data: { totpSecret: null, totpEnabledAt: null, tokenVersion: { increment: 1 } } });
+    return { ok: true };
   }
 
   @Delete('staff/:id')

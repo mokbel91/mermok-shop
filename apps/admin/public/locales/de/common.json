@@ -27,7 +27,9 @@
     "service": "Service",
     "system": "System",
     "texts": "Texte & Bilder",
-    "communications": "Kommunikation"
+    "communications": "Kommunikation",
+    "auditLog": "Änderungsprotokoll",
+    "security": "Sicherheit"
   },
   "buttons": {
     "create": "Anlegen",
@@ -328,7 +330,11 @@
       "saved": "Gespeichert",
       "fromShop": "Wir",
       "fromCustomer": "Kunde"
-    }
+    },
+    "purge": "Stornierte Bestellung löschen",
+    "purgeTitle": "Bestellung {{number}} endgültig löschen?",
+    "purgeText": "Nur für Testbestellungen. Die Bestellung, ihre Nachrichten und ihr Verlauf werden dauerhaft entfernt. Echte Bestellungen bitte für die Buchhaltung aufbewahren.",
+    "purgeOk": "Endgültig löschen"
   },
   "settings": {
     "title": "Shop-Einstellungen",
@@ -471,11 +477,12 @@
     "slots": {
       "hero": "Hauptbild (Startseite, Über uns)",
       "story": "Geschichte & Kontakt (Startseite)",
-      "video": "Werkstatt / Film-Banner (Startseite, Über uns, Fertigung)",
+      "video": "Werkstatt-Film / Film-Banner (Startseite)",
       "step1": "Fertigung: Schritt 1",
       "step2": "Fertigung: Schritt 2",
       "step3": "Fertigung: Schritt 3",
-      "step4": "Fertigung: Schritt 4"
+      "step4": "Fertigung: Schritt 4",
+      "manufacturingHero": "Fertigung: Titelbild (Seite Herstellung)"
     },
     "homeMoved": "Die Texte der Startseite (Überschrift, Untertitel, Hinweisleiste) ändern Sie jetzt unter „Texte & Bilder“ → Bereich „home“ bzw. „common“.",
     "visible": "Auf der Website anzeigen",
@@ -560,5 +567,34 @@
       "PAYPAL": "PayPal",
       "NONE": "Keine Erstattung (nicht bezahlt)"
     }
+  },
+  "audit": {
+    "search": "E-Mail oder Pfad suchen",
+    "staff": "Mitarbeiter",
+    "action": "Aktion",
+    "path": "Bereich",
+    "status": "Ergebnis"
+  },
+  "security": {
+    "title": "Zwei-Faktor-Anmeldung",
+    "intro": "Zusätzlich zum Passwort fragt der Login nach einem 6-stelligen Code aus einer Authenticator-App (z. B. Google Authenticator, Microsoft Authenticator oder 1Password). Wer nur Ihr Passwort kennt, kommt so nicht ins Dashboard.",
+    "on": "Aktiv",
+    "off": "Aus",
+    "start": "Zwei-Faktor-Anmeldung einrichten",
+    "step1": "Schlüssel in die App eintragen",
+    "step1Text": "Öffnen Sie Ihre Authenticator-App, wählen Sie „Konto hinzufügen“ → „Schlüssel eingeben“ und tragen Sie diesen Schlüssel ein (zeitbasiert):",
+    "openApp": "Auf dem Handy: direkt in der App öffnen",
+    "step2": "Code aus der App eingeben",
+    "confirm": "Bestätigen und aktivieren",
+    "enabled": "Die Zwei-Faktor-Anmeldung ist jetzt aktiv.",
+    "disableText": "Zum Ausschalten den aktuellen Code aus der App eingeben. Danach melden Sie sich neu an.",
+    "disable": "Ausschalten",
+    "codeLabel": "Code aus der Authenticator-App",
+    "codeHint": "6 Ziffern, wechselt alle 30 Sekunden",
+    "loginFailed": "Anmeldung fehlgeschlagen.",
+    "column": "2FA",
+    "reset": "Zurücksetzen",
+    "resetTitle": "2FA von {{name}} zurücksetzen?",
+    "resetText": "Nur wenn das Handy verloren ist. Die Person meldet sich danach nur mit Passwort an und richtet 2FA neu ein."
   }
 }

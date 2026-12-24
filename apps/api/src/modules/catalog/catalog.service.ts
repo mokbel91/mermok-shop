@@ -111,6 +111,8 @@ export class CatalogService {
     const page = Math.max(1, query.page ?? 1);
     const pageSize = Math.min(48, Math.max(1, query.pageSize ?? 12));
     const where = this.publishedWhere(locale, query);
+    // a search without an explicit sort is ordered by relevance (name before category before description)
+    if (query.q && (!query.sort || query.sort === 'featured')) return this.searchByRelevance(locale, query.q, where, page, pageSize);
     const [rows, total] = await Promise.all([
       this.prisma.product.findMany({
         where,
@@ -122,6 +124,65 @@ export class CatalogService {
       this.prisma.product.count({ where }),
     ]);
     return { items: rows.map((r) => this.mapper.listItem(r, locale)), total, page, pageSize };
+  }
+
+  /**
+   * Relevance ranking for the (small) catalogue: score every match in memory, then load one page.
+   * "Vase" therefore lists vases (name match) before candle holders that only mention a vase in the text.
+   */
+  private async searchByRelevance(
+    locale: Locale,
+    q: string,
+    where: Prisma.ProductWhereInput,
+    page: number,
+    pageSize: number,
+  ): Promise<Paginated<ProductListItemDto>> {
+    const norm = (v?: string | null) => (v ?? '').toLocaleLowerCase('de').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+    const term = norm(q.trim());
+    const words = (v: string) => v.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const field = (text: string, weight: number) => {
+      const t = norm(text);
+      if (!t || !term) return 0;
+      if (t === term) return weight + 30;
+      if (words(t).some((w) => w === term)) return weight + 20;
+      if (words(t).some((w) => w.startsWith(term))) return weight + 10;
+      return t.includes(term) ? weight : 0;
+    };
+    const candidates = await this.prisma.product.findMany({
+      where,
+      select: {
+        id: true,
+        sku: true,
+        featured: true,
+        sort: true,
+        createdAt: true,
+        translations: { where: { locale: { in: [locale, 'de'] } }, select: { locale: true, name: true, subtitle: true, description: true } },
+        category: { select: { translations: { select: { name: true } } } },
+      },
+    });
+    const scored = candidates.map((c) => {
+      const own = c.translations.filter((x) => x.locale === locale);
+      const texts = own.length ? own : c.translations;
+      const score = Math.max(
+        0,
+        ...texts.map((x) => Math.max(field(x.name, 300), field(x.subtitle ?? '', 120), field(x.description, 40))),
+        ...(c.category?.translations ?? []).map((x) => field(x.name, 200)),
+        field(c.sku, 20),
+      );
+      return { c, score };
+    });
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        Number(b.c.featured) - Number(a.c.featured) ||
+        a.c.sort - b.c.sort ||
+        b.c.createdAt.getTime() - a.c.createdAt.getTime(),
+    );
+    const ids = scored.slice((page - 1) * pageSize, page * pageSize).map((x) => x.c.id);
+    const rows = await this.prisma.product.findMany({ where: { id: { in: ids } }, include: productListInclude });
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const ordered = ids.map((id) => byId.get(id)).filter((r): r is (typeof rows)[number] => !!r);
+    return { items: ordered.map((r) => this.mapper.listItem(r, locale)), total: scored.length, page, pageSize };
   }
 
   async facets(): Promise<ProductFacetsDto> {

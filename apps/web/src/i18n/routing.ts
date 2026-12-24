@@ -32,6 +32,7 @@ export const routing = defineRouting({
     '/account/login': { de: '/konto/anmelden', en: '/account/login', ar: '/account/login' },
     '/account/register': { de: '/konto/registrieren', en: '/account/register', ar: '/account/register' },
     '/account/password': { de: '/konto/passwort', en: '/account/password', ar: '/account/password' },
+    '/account/verify': { de: '/konto/bestaetigen', en: '/account/verify', ar: '/account/verify' },
     '/manufacturing': { de: '/herstellung', en: '/manufacturing', ar: '/manufacturing' },
     '/about': { de: '/ueber-uns', en: '/about', ar: '/about' },
     '/contact': { de: '/kontakt', en: '/contact', ar: '/contact' },

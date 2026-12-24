@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Handmade Egyptian Copper Décor & Gifts",
-    "description": "Handmade copper décor from Egypt: candelabras, candle holders, vases and table accessories – unique gift ideas. Shipping in Germany, free from €100."
+    "title": "Craft from Egypt – home pieces in copper, brass and alabaster",
+    "description": "Handmade home pieces from Egypt: vases, candle holders, lanterns and bowls in copper, brass and alabaster – also as gifts. Shipping in Germany, free from €100."
   },
   "hero": {
     "eyebrow": "Handmade in Egypt",
@@ -43,7 +43,7 @@
     "q4": "Do the pieces make good gifts?",
     "a1": "Mermok is an online shop for handmade copper home accessories from Egypt: candelabras, candle holders, vases and table accessories, made in small batches.",
     "a2": "In our workshop in {workshop}. The craftspeople combine traditional techniques with modern production – small differences in shape and surface are part of each piece’s character.",
-    "a3": "Yes. We ship with DHL within Germany, free from {threshold}. You have a 14-day right of withdrawal from receipt of the goods.",
+    "a3": "Yes. We ship with DHL within Germany in 2–4 business days, free from {threshold}. You have 14 days to withdraw after receipt, and return shipping is free.",
     "a4": "Yes. Our “Gift ideas” page lists pieces by budget and occasion – with optional gift wrapping.",
     "giftsLink": "See gift ideas"
   }

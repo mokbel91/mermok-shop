@@ -1,6 +1,6 @@
 import {
   BadRequestException,
-  ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -13,6 +13,8 @@ import { PrismaService } from '../../prisma/prisma.service';
 import type { Env } from '../../config/env';
 import { NotificationsService } from '../notifications/notifications.service';
 import type { RegisterDto } from './auth.dto';
+import { LoginGuardService } from '../../common/security/login-guard.service';
+import { newTotpSecret, openSecret, otpauthUrl, sealSecret, verifyTotp } from '../../common/security/totp';
 
 interface RefreshPayload {
   sub: string;
@@ -30,6 +32,7 @@ export class AuthService {
     private readonly jwt: JwtService,
     private readonly config: ConfigService<Env, true>,
     private readonly notifications: NotificationsService,
+    private readonly loginGuard: LoginGuardService,
   ) {}
 
   static hash(password: string) {
@@ -56,25 +59,73 @@ export class AuthService {
 
   // ───────── staff ─────────
 
-  async staffLogin(email: string, password: string) {
+  async staffLogin(email: string, password: string, ip?: string, code?: string) {
+    this.loginGuard.assertAllowed('staff', email, ip);
     const user = await this.prisma.staffUser.findUnique({ where: { email: email.toLowerCase() } });
-    if (!user || !user.active || !(await argon2.verify(user.passwordHash, password))) {
+    const ok = await verifyOrDummy(user?.passwordHash, password);
+    if (!user || !user.active || !ok) {
+      this.loginGuard.failure('staff', email, ip);
       throw new UnauthorizedException('auth.invalidCredentials');
     }
+    // second factor: the 6-digit code from the authenticator app (only asked after a correct password)
+    if (user.totpEnabledAt && user.totpSecret) {
+      if (!code) throw new UnauthorizedException('auth.totpRequired');
+      if (!verifyTotp(openSecret(user.totpSecret, this.totpKey()), code)) {
+        this.loginGuard.failure('staff', email, ip);
+        throw new UnauthorizedException('auth.totpInvalid');
+      }
+    }
+    this.loginGuard.success('staff', email);
     return { user, tokens: await this.issue('staff', user.id, user.tokenVersion) };
   }
 
   async staffMe(id: string) {
     const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
-    return { id: u.id, email: u.email, name: u.name, role: u.role, locale: u.locale };
+    return { id: u.id, email: u.email, name: u.name, role: u.role, locale: u.locale, twoFactor: !!u.totpEnabledAt };
+  }
+
+  private totpKey() {
+    return this.config.get('JWT_REFRESH_SECRET', { infer: true });
+  }
+
+  /** Step 1: a new secret for the authenticator app (not active until confirmed with a code). */
+  async totpSetup(id: string) {
+    const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
+    if (u.totpEnabledAt) throw new BadRequestException('auth.totpAlreadyOn');
+    const secret = newTotpSecret();
+    await this.prisma.staffUser.update({ where: { id }, data: { totpSecret: sealSecret(secret, this.totpKey()) } });
+    return { secret, otpauthUrl: otpauthUrl(secret, u.email) };
+  }
+
+  /** Step 2: the first code from the app switches 2FA on. */
+  async totpEnable(id: string, code: string) {
+    const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
+    if (!u.totpSecret || !verifyTotp(openSecret(u.totpSecret, this.totpKey()), code)) throw new BadRequestException('auth.totpInvalid');
+    await this.prisma.staffUser.update({ where: { id }, data: { totpEnabledAt: new Date() } });
+    return { twoFactor: true };
+  }
+
+  /** Switching off needs a current code (or an administrator resetting it for a lost phone). */
+  async totpDisable(id: string, code?: string, byAdmin = false) {
+    const u = await this.prisma.staffUser.findUniqueOrThrow({ where: { id } });
+    if (!byAdmin && (!u.totpSecret || !code || !verifyTotp(openSecret(u.totpSecret, this.totpKey()), code))) {
+      throw new BadRequestException('auth.totpInvalid');
+    }
+    await this.prisma.staffUser.update({ where: { id }, data: { totpSecret: null, totpEnabledAt: null, tokenVersion: { increment: 1 } } });
+    return { twoFactor: false };
   }
 
   // ───────── customer ─────────
 
-  async register(dto: RegisterDto) {
+  /**
+   * Registration needs a confirmed e-mail address (no session until the link is clicked), so nobody
+   * can open an account – and see past orders – with someone else's address. The response is the
+   * same whether or not the address already has an account (no account probing).
+   */
+  async register(dto: RegisterDto, ip?: string) {
     const email = dto.email.toLowerCase();
     const existing = await this.prisma.customer.findUnique({ where: { email } });
-    if (existing?.passwordHash) throw new ConflictException('auth.emailTaken');
+    if (existing?.passwordHash && existing.emailVerifiedAt) return { verificationSent: true as const };
     const passwordHash = await AuthService.hash(dto.password);
     const data = {
       email,
@@ -84,21 +135,57 @@ export class AuthService {
       locale: toLocale(dto.locale),
       marketingConsent: !!dto.marketingConsent,
     };
-    // A guest who ordered before gets their record upgraded to an account (FR-27).
+    // A guest who ordered before gets their record upgraded once the address is confirmed (FR-27).
     const customer = existing
       ? await this.prisma.customer.update({ where: { id: existing.id }, data })
       : await this.prisma.customer.create({ data });
-    await this.prisma.orderRequest.updateMany({
-      where: { email, customerId: null },
-      data: { customerId: customer.id },
+    await this.sendVerification(customer.id, customer.email, toLocale(dto.locale), ip);
+    return { verificationSent: true as const };
+  }
+
+  /** Sends a 24-hour confirmation link (rate-limited per address and IP). */
+  private async sendVerification(customerId: string, email: string, locale: Locale, ip?: string) {
+    try {
+      this.loginGuard.assertAllowed('verify', email, ip);
+    } catch {
+      return;
+    }
+    this.loginGuard.failure('verify', email, ip);
+    const raw = randomBytes(32).toString('base64url');
+    await this.prisma.emailVerificationToken.create({
+      data: { customerId, tokenHash: sha256(raw), expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000) },
+    });
+    const base = this.config.get('WEB_URL', { infer: true });
+    const path = locale === 'de' ? '/de/konto/bestaetigen' : `/${locale}/account/verify`;
+    await this.notifications.send('verifyEmail', email, locale, { url: `${base}${path}?token=${raw}` });
+  }
+
+  /** Confirms the address from the e-mail link, links earlier guest orders and starts the session. */
+  async verifyEmail(token: string) {
+    const record = await this.prisma.emailVerificationToken.findUnique({ where: { tokenHash: sha256(token) } });
+    if (!record || record.usedAt || record.expiresAt < new Date()) throw new BadRequestException('auth.verifyInvalid');
+    const customer = await this.prisma.$transaction(async (tx) => {
+      await tx.emailVerificationToken.update({ where: { id: record.id }, data: { usedAt: new Date() } });
+      const c = await tx.customer.update({ where: { id: record.customerId }, data: { emailVerifiedAt: new Date() } });
+      await tx.orderRequest.updateMany({ where: { email: c.email, customerId: null }, data: { customerId: c.id } });
+      return c;
     });
     return { customer, tokens: await this.issue('customer', customer.id, customer.tokenVersion) };
   }
 
-  async customerLogin(email: string, password: string) {
+  async customerLogin(email: string, password: string, ip?: string) {
+    this.loginGuard.assertAllowed('customer', email, ip);
     const c = await this.prisma.customer.findUnique({ where: { email: email.toLowerCase() } });
-    if (!c?.passwordHash || !(await argon2.verify(c.passwordHash, password))) {
+    const ok = await verifyOrDummy(c?.passwordHash, password);
+    if (!c?.passwordHash || !ok) {
+      this.loginGuard.failure('customer', email, ip);
       throw new UnauthorizedException('auth.invalidCredentials');
+    }
+    this.loginGuard.success('customer', email);
+    if (!c.emailVerifiedAt) {
+      // correct password but address not confirmed yet: send the link again and say so
+      await this.sendVerification(c.id, c.email, toLocale(c.locale), ip);
+      throw new ForbiddenException('auth.emailNotVerified');
     }
     return { customer: c, tokens: await this.issue('customer', c.id, c.tokenVersion) };
   }
@@ -134,8 +221,15 @@ export class AuthService {
     }
   }
 
-  async requestReset(email: string, kind: 'staff' | 'customer', locale: Locale) {
+  async requestReset(email: string, kind: 'staff' | 'customer', locale: Locale, ip?: string) {
     const normalized = email.toLowerCase();
+    // at most 5 reset mails per address / 20 per IP in 15 minutes; the response stays the same either way
+    try {
+      this.loginGuard.assertAllowed('reset', normalized, ip);
+    } catch {
+      return;
+    }
+    this.loginGuard.failure('reset', normalized, ip);
     const subject =
       kind === 'staff'
         ? await this.prisma.staffUser.findUnique({ where: { email: normalized } })
@@ -173,11 +267,27 @@ export class AuthService {
     if (record.subjectType === 'STAFF') {
       await this.prisma.staffUser.update({ where: { id: record.subjectId }, data });
     } else {
-      await this.prisma.customer.update({ where: { id: record.subjectId }, data });
+      // the reset link proves the mailbox, so the address counts as confirmed too
+      await this.prisma.customer.update({ where: { id: record.subjectId }, data: { ...data, emailVerifiedAt: new Date() } });
     }
     await this.prisma.passwordResetToken.update({
       where: { id: record.id },
       data: { usedAt: new Date() },
     });
+  }
+}
+
+// a throw-away argon2id hash, so a login for an unknown e-mail takes as long as a real one (no account probing by timing)
+let dummyHash: Promise<string> | undefined;
+async function verifyOrDummy(hash: string | null | undefined, password: string) {
+  try {
+    if (!hash) {
+      dummyHash ??= argon2.hash(randomBytes(16).toString('hex'), { type: argon2.argon2id });
+      await argon2.verify(await dummyHash, password);
+      return false;
+    }
+    return await argon2.verify(hash, password);
+  } catch {
+    return false;
   }
 }

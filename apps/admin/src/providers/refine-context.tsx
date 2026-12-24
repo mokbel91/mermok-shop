@@ -24,6 +24,8 @@ import {
   SwapOutlined,
   TagsOutlined,
   TeamOutlined,
+  HistoryOutlined,
+  SafetyOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -87,6 +89,8 @@ function useResources(): ResourceProps[] {
       { name: 'system', meta: { label: t('resources.system'), icon: <SettingOutlined /> } },
       { name: 'settings', list: '/settings', meta: { parent: 'system', label: t('resources.settings'), icon: <SettingOutlined /> } },
       { name: 'staff', list: '/staff', create: '/staff/create', edit: '/staff/edit/:id', meta: { parent: 'system', label: t('resources.staff'), icon: <TeamOutlined /> } },
+      { name: 'security', list: '/security', meta: { parent: 'system', label: t('resources.security'), icon: <SafetyOutlined /> } },
+      { name: 'audit-log', list: '/audit-log', meta: { parent: 'system', label: t('resources.auditLog'), icon: <HistoryOutlined /> } },
     ],
     [t],
   );

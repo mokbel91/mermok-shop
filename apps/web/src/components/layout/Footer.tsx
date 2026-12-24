@@ -6,12 +6,6 @@ import { Logo } from '@/components/ui/Logo';
 import { CookieSettingsButton } from './CookieConsent';
 import { NewsletterForm } from './NewsletterForm';
 
-const SOCIAL = [
-  { name: 'Instagram', href: 'https://instagram.com/', path: 'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01', rect: true },
-  { name: 'Facebook', href: 'https://facebook.com/', path: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z' },
-  { name: 'YouTube', href: 'https://youtube.com/', path: 'M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17M10 15l5-3-5-3z' },
-  { name: 'LinkedIn', href: 'https://linkedin.com/', path: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4' },
-];
 
 /** Footer (FR-03) with legal links (Impressum within 2 clicks, §5 DDG) and newsletter. */
 export async function Footer({ locale, categories }: { locale: Locale; categories: CategoryDto[] }) {
@@ -29,18 +23,6 @@ export async function Footer({ locale, categories }: { locale: Locale; categorie
             <p className="sm muted" style={{ maxWidth: 260 }}>
               {t('brandTagline')}
             </p>
-            <ul style={{ display: 'flex', flexDirection: 'row', gap: 6 }}>
-              {SOCIAL.map((s) => (
-                <li key={s.name}>
-                  <a className="ib ibb" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={t('footer.social', { network: s.name })}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      {s.rect && <rect width="20" height="20" x="2" y="2" rx="5" />}
-                      <path d={s.path} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
           <div>
             <h2>{t('footer.shop')}</h2>
@@ -124,11 +106,8 @@ export async function Footer({ locale, categories }: { locale: Locale; categorie
               <CookieSettingsButton label={t('footer.cookieSettings')} />
             </li>
           </ul>
-          <div className="pay" aria-label="PayPal, Visa, Mastercard, Apple Pay">
-            <span>PayPal</span>
-            <span>VISA</span>
-            <span>Mastercard</span>
-            <span>Apple Pay</span>
+          {/* manual checkout: bank transfer is the only payment method (no card/PayPal provider connected) */}
+          <div className="pay">
             <span>{t('footer.bankTransfer')}</span>
           </div>
         </div>

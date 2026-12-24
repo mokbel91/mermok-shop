@@ -1,4 +1,6 @@
-import { Body, Controller, Header, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Header, HttpCode, Post, Req } from '@nestjs/common';
+import type { Request } from 'express';
+import { LoginGuardService } from '../../common/security/login-guard.service';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
@@ -22,19 +24,26 @@ export class OrderStatusController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    private readonly guard: LoginGuardService,
   ) {}
 
   @Post('status')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
   @Throttle({ default: { limit: 8, ttl: 60_000 } })
-  async status(@Body() dto: OrderStatusDto) {
+  async status(@Body() dto: OrderStatusDto, @Req() req: Request) {
     const email = dto.email.trim().toLowerCase();
+    const number = dto.orderNumber.trim().toUpperCase();
+    // guessing protection: 5 wrong tries per order number / 20 per IP → progressive lock
+    this.guard.assertAllowed('orderStatus', number, req.ip);
     const order = await this.prisma.orderRequest.findFirst({
-      where: { number: dto.orderNumber.trim().toUpperCase(), email: { equals: email, mode: 'insensitive' } },
+      where: { number, email: { equals: email, mode: 'insensitive' } },
       select: { number: true, email: true, status: true, trackingNo: true },
     });
-    if (!order) return { found: false };
+    if (!order) {
+      this.guard.failure('orderStatus', number, req.ip);
+      return { found: false };
+    }
     await this.notifications.send('orderStatus', order.email, toLocale(dto.locale), {
       number: order.number,
       status: order.status,

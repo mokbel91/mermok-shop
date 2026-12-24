@@ -12,6 +12,9 @@ import { useAuth } from '@/components/providers/AuthProvider';
 
 type Errors = Record<string, string | undefined>;
 
+/** Same rule as the API (password-policy.ts): at least 10 characters; common passwords are refused there. */
+export const PASSWORD_MIN = 10;
+
 /** Only allow same-site relative redirects after login. */
 function safeNext(raw: string | null): string {
   return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : '/account';
@@ -136,6 +139,7 @@ export function RegisterForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<string | null>(null);
 
   useEffect(() => {
     // @ts-expect-error -- `next` is a validated internal path
@@ -146,6 +150,7 @@ export function RegisterForm() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const input = {
+      website: String(fd.get('website') ?? ''),
       firstName: String(fd.get('reg-first') ?? '').trim(),
       lastName: String(fd.get('reg-last') ?? '').trim(),
       email: String(fd.get('reg-email') ?? '').trim(),
@@ -155,7 +160,7 @@ export function RegisterForm() {
     };
     const errs: Errors = {
       email: isEmail(input.email) ? undefined : te('email'),
-      password: input.password.length >= 8 ? undefined : te('minLength', { min: 8 }),
+      password: input.password.length >= PASSWORD_MIN ? undefined : te('minLength', { min: PASSWORD_MIN }),
     };
     setErrors(errs);
     if (errs.email || errs.password) return;
@@ -163,10 +168,22 @@ export function RegisterForm() {
     setServerError(null);
     try {
       await register(input);
+      setSent(input.email);
     } catch (err) {
       setServerError(err instanceof ApiError ? err.message : te('generic'));
+    } finally {
       setBusy(false);
     }
+  }
+
+  if (sent) {
+    return (
+      <Card title={t('checkMailTitle')}>
+        <p className="alert alert-ok" role="status">
+          <CheckCircle2 size={20} strokeWidth={1.5} aria-hidden /> {t('checkMailText', { email: sent })}
+        </p>
+      </Card>
+    );
   }
 
   return (
@@ -182,7 +199,9 @@ export function RegisterForm() {
           <Field id="reg-last" label={t('lastName')} autoComplete="family-name" />
         </div>
         <Field id="reg-email" label={t('email')} type="email" autoComplete="email" error={errors.email} required />
-        <Field id="reg-password" label={t('password')} type="password" autoComplete="new-password" hint={t('passwordHint')} error={errors.password} required minLength={8} />
+        <Field id="reg-password" label={t('password')} type="password" autoComplete="new-password" hint={t('passwordHint')} error={errors.password} required minLength={PASSWORD_MIN} />
+        {/* honeypot for bots – hidden from people and screen readers */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
         <label className="chk">
           <input type="checkbox" name="reg-marketing" />
           {t('marketing')}
@@ -237,7 +256,7 @@ export function PasswordForm() {
     const fd = new FormData(e.currentTarget);
     const password = String(fd.get('pw-new') ?? '');
     const confirm = String(fd.get('pw-confirm') ?? '');
-    if (password.length < 8) return setError(te('minLength', { min: 8 }));
+    if (password.length < PASSWORD_MIN) return setError(te('minLength', { min: PASSWORD_MIN }));
     if (password !== confirm) return setError(t('mismatch'));
     setBusy(true);
     setError(null);
@@ -272,8 +291,8 @@ export function PasswordForm() {
             {error}
           </p>
         )}
-        <Field id="pw-new" label={t('newPassword')} type="password" autoComplete="new-password" minLength={8} required />
-        <Field id="pw-confirm" label={t('confirm')} type="password" autoComplete="new-password" minLength={8} required />
+        <Field id="pw-new" label={t('newPassword')} type="password" autoComplete="new-password" minLength={PASSWORD_MIN} required />
+        <Field id="pw-confirm" label={t('confirm')} type="password" autoComplete="new-password" minLength={PASSWORD_MIN} required />
         <button className="btn btn-p btn-w" disabled={busy}>
           {t('save')}
         </button>
@@ -295,6 +314,64 @@ export function PasswordForm() {
           {t('toLogin')}
         </Link>
       </form>
+    </Card>
+  );
+}
+
+/** Landing page of the confirmation e-mail: confirms the address and signs the customer in. */
+export function VerifyEmail() {
+  const t = useTranslations('account.verify');
+  const te = useTranslations('common.errors');
+  const token = useSearchParams().get('token');
+  const { refresh } = useAuth();
+  const [state, setState] = useState<'busy' | 'ok' | 'error'>(token ? 'busy' : 'error');
+  const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!token) return;
+    let gone = false;
+    api('/auth/verify', { body: { token } })
+      .then(async () => {
+        await refresh();
+        if (!gone) setState('ok');
+      })
+      .catch((err) => {
+        if (gone) return;
+        setMessage(err instanceof ApiError ? err.message : te('generic'));
+        setState('error');
+      });
+    return () => {
+      gone = true;
+    };
+  }, [token, refresh, te]);
+
+  return (
+    <Card title={t('title')}>
+      {state === 'busy' && (
+        <p className="body muted" role="status">
+          {t('busy')}
+        </p>
+      )}
+      {state === 'ok' && (
+        <>
+          <p className="alert alert-ok" role="status">
+            <CheckCircle2 size={20} strokeWidth={1.5} aria-hidden /> {t('ok')}
+          </p>
+          <Link className="btn btn-p btn-w" href="/account">
+            {t('toAccount')}
+          </Link>
+        </>
+      )}
+      {state === 'error' && (
+        <>
+          <p className="alert alert-err" role="alert">
+            {message ?? t('missing')}
+          </p>
+          <Link className="btn btn-s btn-w" href="/account/login">
+            {t('toLogin')}
+          </Link>
+        </>
+      )}
     </Card>
   );
 }

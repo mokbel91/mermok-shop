@@ -41,7 +41,7 @@ export function OrderStatusForm() {
           <label className="lbl" htmlFor="os-number">
             {t('orderNumber')}
           </label>
-          <input id="os-number" className="inp" dir="ltr" placeholder="MRK-2026-00001" autoComplete="off" value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} required />
+          <input id="os-number" className="inp" dir="ltr" placeholder="MRK-7KQ4-X9PM" autoComplete="off" value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} required />
         </div>
         <div className="fld">
           <label className="lbl" htmlFor="os-email">

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Handmade copper décor – all pieces",
-    "description": "All handmade copper pieces by Mermok: candelabras, candle holders, vases, napkin holders and trays – made in Egypt. Prices incl. VAT.",
-    "categoryDescription": "{category} in handmade copper – made in small batches in Egypt. Prices incl. VAT, free shipping in Germany from €100.",
+    "title": "Handmade home pieces in copper, brass and alabaster – all pieces",
+    "description": "All handmade Mermok pieces in copper, brass and alabaster: vases, candle holders, lanterns and bowls – made in Egypt. Prices incl. VAT.",
+    "categoryDescription": "{category} – handmade in Egypt in copper, brass or alabaster. Prices incl. VAT, free shipping in Germany from €100.",
     "categoryTitle": "{category} – handmade in Egypt"
   },
   "title": "All pieces",
@@ -84,14 +84,16 @@
     "unavailable": "Unavailable",
     "emptyTitle": "Nothing saved yet",
     "empty": "Tap the heart on any piece to keep it here.",
-    "discover": "Discover the collection"
+    "discover": "Discover the collection",
+    "loading": "Loading your wishlist …"
   },
   "unique": {
     "eyebrow": "One of a kind",
     "title": "Unique pieces",
     "intro": "Rare pieces of which we have only one. Once a piece is sold, it is gone.",
     "empty": "There are no unique pieces right now. Please check back soon.",
-    "metaTitle": "Unique pieces – one-of-a-kind copper | Mermok",
-    "metaDescription": "Rare one-of-a-kind copper pieces – each available only once."
-  }
+    "metaTitle": "Unique pieces – one-of-a-kind copper, brass and alabaster | Mermok",
+    "metaDescription": "Rare one-of-a-kind pieces in copper, brass and alabaster – each available only once."
+  },
+  "priceRangeError": "The minimum price cannot be higher than the maximum price."
 }

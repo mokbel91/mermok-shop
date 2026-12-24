@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Param, Patch, Query, Res } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Header, Param, Patch, Query, Res } from '@nestjs/common';
 import { ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { Prisma } from '@prisma/client';
 import { IsBoolean, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
@@ -67,6 +67,20 @@ export class AdminOrdersController {
       orderBy: { createdAt: 'desc' },
     });
     return this.orders.csv(rows);
+  }
+
+  /**
+   * Removes a cancelled order for good (test orders before launch). Only administrators, only status
+   * CANCELLED – real orders are cancelled first, so stock has already been given back. Its messages and
+   * status history go with it; a linked withdrawal stays and loses the link.
+   */
+  @Delete(':id')
+  @Staff('ADMIN')
+  async purge(@Param('id') id: string) {
+    const o = await this.prisma.orderRequest.findUniqueOrThrow({ where: { id }, select: { status: true, number: true } });
+    if (o.status !== 'CANCELLED') throw new BadRequestException('errors.orderNotCancelled');
+    await this.prisma.orderRequest.delete({ where: { id } });
+    return { id, number: o.number };
   }
 
   @Get(':id')

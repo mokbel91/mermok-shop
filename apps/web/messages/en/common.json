@@ -71,7 +71,7 @@
     "cancellation": "Cancellation policy",
     "accessibility": "Accessibility",
     "cookieSettings": "Cookie settings",
-    "bankTransfer": "Bank transfer",
+    "bankTransfer": "Bank transfer (prepayment)",
     "social": "Mermok on {network}",
     "orderStatus": "Order status",
     "giftIdeas": "Gift ideas"
@@ -103,7 +103,7 @@
     "added": "Added: {name}",
     "freeShippingAway": "You're <b>{amount}</b> away from free shipping.",
     "freeShippingReached": "Your order ships free.",
-    "inStock": "In stock · ships in 2–4 days",
+    "inStock": "In stock · delivery in 2–4 business days",
     "lowStock": "Only {count} left",
     "remove": "Remove",
     "subtotal": "Subtotal",
@@ -152,7 +152,7 @@
     "shipping": "Free shipping",
     "shippingText": "In Germany from {amount}",
     "returns": "14-day returns",
-    "returnsText": "Simple online withdrawal"
+    "returnsText": "Free return shipping"
   },
   "process": {
     "eyebrow": "From raw material to heirloom",

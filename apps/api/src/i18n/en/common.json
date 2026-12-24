@@ -2,7 +2,12 @@
   "auth": {
     "invalidCredentials": "Email address or password is incorrect.",
     "emailTaken": "An account already exists for this email address.",
-    "resetInvalid": "This link is invalid or has expired."
+    "resetInvalid": "This link is invalid or has expired.",
+    "emailNotVerified": "Please confirm your email address first. We have sent you the link again.",
+    "verifyInvalid": "This confirmation link is invalid or has expired. Sign in to receive a new link.",
+    "totpRequired": "Please enter the 6-digit code from your authenticator app.",
+    "totpInvalid": "The code is wrong or has expired.",
+    "totpAlreadyOn": "Two-factor sign-in is already on."
   },
   "errors": {
     "notFound": "Not found.",
@@ -13,7 +18,14 @@
     "orderNotFound": "We could not find an order with this number and email address.",
     "spam": "Your message could not be sent.",
     "translationNotConfigured": "Automatic translation is not configured. Please enter the English and Arabic texts manually.",
-    "productNotArchived": "Only archived products can be deleted permanently."
+    "productNotArchived": "Only archived products can be deleted permanently.",
+    "alreadyInCartMax": "This piece is already in your cart – no more are available.",
+    "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again.",
+    "passwordTooShort": "The password must be at least 10 characters long.",
+    "passwordCommon": "This password is too easy to guess. Please choose another one.",
+    "passwordContainsEmail": "The password must not contain your email address.",
+    "forbiddenOrigin": "This request was rejected for security reasons.",
+    "orderNotCancelled": "Only cancelled orders can be deleted permanently."
   },
   "delivery": {
     "DHL_STANDARD": "DHL Standard",
@@ -33,15 +45,15 @@
       "cta": "Set a new password"
     },
     "orderReceived": {
-      "subject": "We received your order request {number}",
-      "intro": "Thank you for your order request {number}. This is not yet a binding order.",
-      "next": "We check availability and shipping and send you a confirmation with payment details within one business day."
+      "subject": "Your order {number} – payment details",
+      "intro": "Thank you for your order {number}.",
+      "next": "Please transfer the amount within 7 days. If you have any questions, just reply to this email."
     },
     "orderConfirmed": {
       "subject": "Order {number} confirmed – payment details",
-      "intro": "Good news: your order {number} is available and reserved for you.",
+      "intro": "Your order {number} is reserved for you.",
       "paymentTitle": "How to pay",
-      "paymentDefault": "Please transfer the total within 7 days quoting your order number. You will receive our bank details in a separate email shortly; we are also happy to send a PayPal invoice."
+      "paymentDefault": "Please transfer the total within 7 days using your order number as the payment reference."
     },
     "orderPaid": {
       "subject": "Payment received for {number}",
@@ -98,6 +110,18 @@
     },
     "customerMessage": {
       "subject": "Your enquiry at Mermok"
+    },
+    "payment": {
+      "title": "How to pay (bank transfer)",
+      "amount": "Amount:",
+      "reference": "Payment reference (please use exactly this):",
+      "bankPending": "We will email you our bank details shortly.",
+      "after": "As soon as your payment has arrived, we ship your order. Delivery takes 2–4 business days."
+    },
+    "verifyEmail": {
+      "subject": "Please confirm your email address",
+      "body": "Welcome to Mermok! Please confirm your email address to activate your account. The link is valid for 24 hours. If you did not create an account, you can ignore this email.",
+      "cta": "Confirm email address"
     }
   }
 }

@@ -6,13 +6,14 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { ORDER_NUMBER_PATTERN } from '@mermok/shared';
 import { ImapFlow } from 'imapflow';
 import { simpleParser } from 'mailparser';
 import type { Env } from '../../config/env';
 import { PrismaService } from '../../prisma/prisma.service';
 import { addressOf, NotificationsService } from '../notifications/notifications.service';
 
-const ORDER_NO = /MRK-\d{4}-\d{5}/i;
+const ORDER_NO = ORDER_NUMBER_PATTERN;
 const MAX_BODY = 20_000;
 
 /** Removes the quoted history below a reply so each message is stored once. */
@@ -231,7 +232,7 @@ export class MailImportService implements OnModuleInit, OnModuleDestroy {
       if (parent && (parent.orderId || parent.inquiryId || parent.withdrawalId)) return parent;
     }
 
-    const number = (subject && ORDER_NO.exec(subject)?.[0]) || ORDER_NO.exec(body)?.[0];
+    const number = ((subject && ORDER_NO.exec(subject)?.[0]) || ORDER_NO.exec(body)?.[0])?.toUpperCase();
     if (number) {
       // an open withdrawal for this order wins: the conversation is about cancelling / returning it
       const wd = await this.prisma.withdrawal.findFirst({

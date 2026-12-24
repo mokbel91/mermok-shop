@@ -15,7 +15,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
 import { randomUUID } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { closeSync, mkdirSync, openSync, readSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { diskStorage } from 'multer';
 import { StorageService } from './storage.service';
@@ -31,6 +31,25 @@ const SITE_FILE_TYPES: Record<string, string> = {
   'video/quicktime': '.mov',
   'image/gif': '.gif',
 };
+
+/** Magic-number check for uploaded site files (video/GIF). */
+function looksLike(path: string, mime: string): boolean {
+  const head = Buffer.alloc(16);
+  let fd: number | undefined;
+  try {
+    fd = openSync(path, 'r');
+    readSync(fd, head, 0, 16, 0);
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
+  if (mime === 'image/gif') return head.subarray(0, 4).toString('latin1') === 'GIF8';
+  if (mime === 'video/webm') return head.readUInt32BE(0) === 0x1a45dfa3;
+  // MP4 / MOV (ISO base media): "ftyp" box at byte 4 (some QuickTime files start with "moov"/"wide"/"mdat")
+  const box = head.subarray(4, 8).toString('latin1');
+  return ['ftyp', 'moov', 'wide', 'mdat', 'free', 'skip'].includes(box);
+}
 
 @ApiTags('admin/media')
 @Controller('admin/media')
@@ -65,6 +84,15 @@ export class MediaController {
   siteFile(@UploadedFile() file?: Express.Multer.File) {
     if (!this.storage.isLocal) throw new BadRequestException('Direct video upload needs local storage');
     if (!file) throw new BadRequestException('Unsupported file. Use MP4, WebM, MOV or GIF (max 300 MB).');
+    // the browser-supplied MIME type is not trusted: check the real file signature, delete anything else
+    if (!looksLike(file.path, file.mimetype)) {
+      try {
+        unlinkSync(file.path);
+      } catch {
+        /* already gone */
+      }
+      throw new BadRequestException('The file content does not match its type. Use MP4, WebM, MOV or GIF.');
+    }
     return { url: this.storage.publicUrl(`site/${file.filename}`), mime: file.mimetype, size: file.size };
   }
 

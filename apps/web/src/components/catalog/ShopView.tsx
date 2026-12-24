@@ -31,7 +31,6 @@ export async function ShopView({
     getFacets(locale, apiQuery),
     getFacets(locale, {}),
   ]);
-  const totalAll = Object.values(allFacets.counts.category).reduce((a, b) => a + b, 0);
   const isGifts = !routeCategory && filters.maxPrice === 5000 && filters.minPrice === undefined && activeCount(filters) === 1;
   const title = routeCategory?.name ?? (isGifts ? t('giftsTitle') : t('title'));
   const count = activeCount(filters, routeCategory?.key);
@@ -72,7 +71,7 @@ export async function ShopView({
           <div>
             <h1 className="h1">{title}</h1>
             <p className="body muted" style={{ marginTop: 8 }}>
-              {t('subtitle', { count: routeCategory ? routeCategory.productCount : totalAll })}
+              {t('subtitle', { count: page.total })}
             </p>
           </div>
           <nav aria-label={t('category')} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

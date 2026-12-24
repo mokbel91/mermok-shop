@@ -34,12 +34,24 @@ export function SearchBox({ initial }: { initial: string }) {
           type="search"
           name="q"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            // emptied (also via the browser's own clear button): reset the results and heading
+            if (!e.target.value && initial) router.replace('/search');
+          }}
           placeholder={t('prompt')}
           style={{ border: 0, outline: 'none', height: 54, fontSize: 18, flex: 1, background: 'transparent', fontFamily: 'inherit', color: 'var(--color-ink-900)' }}
         />
         {q && (
-          <button type="button" className="ib" aria-label={t('clear')} onClick={() => setQ('')}>
+          <button
+            type="button"
+            className="ib"
+            aria-label={t('clear')}
+            onClick={() => {
+              setQ('');
+              if (initial) router.replace('/search');
+            }}
+          >
             <X size={20} strokeWidth={1.5} aria-hidden />
           </button>
         )}

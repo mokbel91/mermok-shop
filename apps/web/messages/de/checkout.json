@@ -74,7 +74,7 @@
   "review": {
     "loading": "Wird geladen …",
     "title": "Bestellanfrage prüfen und senden",
-    "intro": "Bitte prüfen Sie alles noch einmal. Nach dem Absenden bestätigen wir die Verfügbarkeit und senden Ihnen die Zahlungsinformationen per E-Mail – jetzt wird nichts berechnet.",
+    "intro": "Bitte prüfen Sie alles noch einmal. Nach dem Absenden erhalten Sie per E-Mail die Bankverbindung – jetzt wird nichts berechnet.",
     "addressTitle": "Lieferadresse",
     "change": "Ändern",
     "germany": "Deutschland",
@@ -89,14 +89,14 @@
     "terms": "Ich habe die <agb>Allgemeinen Geschäftsbedingungen (AGB)</agb> und die <cancel>Widerrufsbelehrung</cancel> gelesen.",
     "newsletter": "Ich möchte den Newsletter erhalten (Bestätigung per E-Mail, jederzeit abbestellbar).",
     "privacy": "Ihre Daten werden gemäß unserer <link>Datenschutzerklärung</link> verarbeitet.",
-    "nonBinding": "Dies ist eine unverbindliche Bestellanfrage. Mermok prüft die Verfügbarkeit und bestätigt Ihre Bestellung per E-Mail mit den Zahlungsinformationen. Erst mit Ihrer Zahlung wird die Bestellung verbindlich.",
+    "nonBinding": "Sie bezahlen per Banküberweisung (Vorkasse). Wir senden Ihnen die Bankverbindung per E-Mail; bitte geben Sie Ihre Bestellnummer als Verwendungszweck an. Nach Zahlungseingang versenden wir Ihre Bestellung.",
     "submit": "Bestellanfrage senden",
     "sending": "Wird gesendet …",
     "back": "Zurück zur Lieferung",
     "nextTitle": "So geht es weiter",
-    "next1": "Wir prüfen die Verfügbarkeit (innerhalb von 24 Stunden)",
-    "next2": "Sie erhalten die Zahlungsinformationen per E-Mail",
-    "next3": "Wir versenden innerhalb von 2–4 Werktagen nach Zahlungseingang"
+    "next1": "Sie erhalten eine E-Mail mit Bankverbindung und Bestellnummer",
+    "next2": "Sie überweisen den Betrag – Verwendungszweck: Ihre Bestellnummer",
+    "next3": "Nach Zahlungseingang versenden wir – Lieferung in 2–4 Werktagen"
   },
   "thanks": {
     "loading": "Wird geladen …",
@@ -105,15 +105,15 @@
     "eyebrow": "Bestellanfrage {number}",
     "title": "Vielen Dank, {name} – Ihre Anfrage ist auf dem Weg in unsere Werkstatt",
     "titleNoName": "Vielen Dank – Ihre Anfrage ist auf dem Weg in unsere Werkstatt",
-    "text": "Wir haben eine Bestätigung an {email} gesendet. Innerhalb von 24 Stunden erhalten Sie eine zweite E-Mail mit Verfügbarkeit und Zahlungsinformationen.",
+    "text": "Wir haben eine E-Mail an {email} gesendet. Darin finden Sie die Bankverbindung. Bitte überweisen Sie den Betrag mit Ihrer Bestellnummer als Verwendungszweck.",
     "timeline": {
       "label": "Nächste Schritte",
       "sent": "Anfrage gesendet",
       "sentWhen": "Heute, {time}",
       "confirmed": "Bestätigt",
-      "confirmedWhen": "Innerhalb von 24 Std. mit Zahlungsinformationen",
+      "confirmedWhen": "Per E-Mail mit Bankverbindung",
       "paid": "Bezahlt",
-      "paidWhen": "PayPal oder Überweisung",
+      "paidWhen": "Banküberweisung mit Bestellnummer als Verwendungszweck",
       "shipped": "Versendet",
       "shippedWhen": "Sendungsverfolgung per E-Mail",
       "cancelled": "Diese Bestellanfrage wurde storniert. Bei Fragen schreiben Sie uns gern."
@@ -124,9 +124,9 @@
     "accountTitle": "Verfolgen Sie diese Bestellung in Ihrem Konto.",
     "accountText": "Legen Sie ein Passwort für {email} fest – das dauert nur wenige Sekunden.",
     "password": "Passwort",
-    "passwordHint": "Mindestens 8 Zeichen",
+    "passwordHint": "Mindestens 10 Zeichen",
     "createAccount": "Konto anlegen",
-    "accountCreated": "Ihr Konto ist angelegt. Ihre Bestellanfrage ist darin sichtbar.",
+    "accountCreated": "Fast geschafft: Wir haben einen Bestätigungslink an {email} gesendet. Nach dem Klick ist Ihr Konto aktiv und Ihre Bestellung darin sichtbar.",
     "toAccount": "Zum Konto"
   }
 }

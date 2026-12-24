@@ -70,10 +70,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = useCallback<AuthState['register']>(
     async (input) => {
+      // no session yet: the account becomes active via the link in the confirmation e-mail
       await api('/auth/register', { body: input });
-      await refresh();
     },
-    [refresh],
+    [],
   );
 
   const logout = useCallback(async () => {

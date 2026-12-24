@@ -8,8 +8,8 @@
   "showImage": "Show image {index} of {total}",
   "inclVat": "incl. VAT, plus",
   "shipping": "shipping",
-  "inStock": "In stock — ships in 2–4 business days",
-  "lowStock": "Only {count} in stock — ships in 2–4 business days",
+  "inStock": "In stock – delivery in 2–4 business days",
+  "lowStock": "Only {count} left – delivery in 2–4 business days",
   "soldOut": "Currently sold out — we are happy to make it again for you.",
   "specs": {
     "material": "Material:",
@@ -30,7 +30,7 @@
   "selected": "{option}: {value}",
   "addToCart": "Add to cart",
   "requestCustom": "Request a remake",
-  "delivery": "Delivery 3–5 business days",
+  "delivery": "Delivery in 2–4 business days",
   "deliveryText": "DHL, insured, plastic-free packaging",
   "freeShipping": "Free shipping",
   "freeShippingAway": "Add {amount} more to ship free.",
@@ -43,7 +43,7 @@
     "shipping": "Shipping & returns",
     "safety": "Product safety"
   },
-  "shippingText": "Shipped with DHL within Germany in 3–5 business days (Express 1–2 business days). Free shipping from {amount}. You can withdraw from the contract within 14 days of receipt.",
+  "shippingText": "Shipped with DHL within Germany in 2–4 business days after payment (express 1–2 business days). Free shipping from {amount}. You can withdraw within 14 days of receipt; return shipping is free.",
   "shippingLink": "Shipping & payment",
   "withdrawalLink": "Cancellation policy",
   "making": {

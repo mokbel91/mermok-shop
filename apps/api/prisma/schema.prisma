@@ -314,6 +314,9 @@ model Customer {
   locale           String         @default("de")
   marketingConsent Boolean        @default(false)
   tokenVersion     Int            @default(0)
+  /// set when the customer confirmed the e-mail address; login and order linking need it
+  emailVerifiedAt  DateTime?
+  verifications    EmailVerificationToken[]
   addresses        Address[]
   orders           OrderRequest[]
   wishlist         WishlistItem[]
@@ -359,10 +362,42 @@ model StaffUser {
   locale       String       @default("de")
   active       Boolean      @default(true)
   tokenVersion Int          @default(0)
+  /// authenticator-app secret (AES-GCM sealed); 2FA is on once totpEnabledAt is set
+  totpSecret    String?
+  totpEnabledAt DateTime?
   events       OrderEvent[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
   orderMessages OrderMessage[]
+}
+
+/// Every change made in the admin (who, what, when). Request bodies are not stored (no passwords or personal data).
+model AuditLog {
+  id         String   @id @default(cuid())
+  staffId    String?
+  staffEmail String?
+  method     String
+  route      String // route pattern, e.g. /admin/products/:id
+  path       String // concrete path without query string
+  entityId   String?
+  status     Int
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([staffId, createdAt])
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(cuid())
+  customerId String
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([customerId])
 }
 
 model PasswordResetToken {

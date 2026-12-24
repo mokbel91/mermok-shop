@@ -6,8 +6,9 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Craftsmanship film teaser (FR-09, FR-21). Opens the film in a dialog;
- * the video only loads after a click (no third-party request before consent).
+ * Craftsmanship film teaser (FR-09, FR-21). The banner shows a still (poster / first frame) with a
+ * play button – no autoplay, no loop, only metadata is preloaded (mobile data). The film plays with
+ * sound and controls in a dialog after the click, and stops when the dialog closes.
  */
 export function VideoBanner({
   videoUrl,
@@ -22,6 +23,7 @@ export function VideoBanner({
   const images = useTranslations('images');
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
   const H = headingLevel;
   // the site owner can upload a video file instead of a picture for this banner (admin: Texts & images)
   const banner = images('video');
@@ -30,14 +32,31 @@ export function VideoBanner({
 
   useEffect(() => {
     if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    else {
+      // stop playback (and the download) as soon as the dialog closes
+      const v = player.current;
+      if (v) {
+        v.pause();
+        v.currentTime = 0;
+      }
+      dialog.current?.close();
+    }
   }, [open]);
 
   return (
     <>
       <div className="vb" style={height ? { height } : undefined}>
         {bannerIsVideo ? (
-          <video src={banner} autoPlay muted loop playsInline aria-label={t('imageAlt')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 40%' }} />
+          // still frame only: "#t=0.1" makes mobile browsers paint the first frame; nothing plays here
+          <video
+            src={`${banner}#t=0.1`}
+            preload="metadata"
+            muted
+            playsInline
+            tabIndex={-1}
+            aria-label={t('imageAlt')}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 40%', pointerEvents: 'none' }}
+          />
         ) : (
           <Image
             src={banner}
@@ -67,12 +86,14 @@ export function VideoBanner({
       <dialog
         ref={dialog}
         onClose={() => setOpen(false)}
+        // click on the dark area around the player closes it
+        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
         aria-label={t('title')}
         style={{ border: 0, padding: 0, borderRadius: 24, background: 'var(--color-ink-900)', width: 'min(960px, 92vw)' }}
       >
         <div style={{ position: 'relative', aspectRatio: '16 / 9', display: 'grid', placeItems: 'center' }}>
           {open && filmUrl ? (
-            <video src={filmUrl} controls autoPlay playsInline style={{ width: '100%', height: '100%' }} />
+            <video ref={player} src={filmUrl} controls autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%' }} />
           ) : (
             <p style={{ color: 'var(--color-cream-50)' }}>{t('unavailable')}</p>
           )}

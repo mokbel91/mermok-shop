@@ -7,6 +7,7 @@ export interface StaffIdentity {
   name: string;
   role: 'ADMIN' | 'EDITOR' | 'ORDER_DESK';
   locale: 'de' | 'en' | 'ar';
+  twoFactor?: boolean;
 }
 
 let cached: StaffIdentity | null = null;
@@ -32,13 +33,16 @@ async function me(): Promise<StaffIdentity | null> {
 }
 
 export const authProvider: AuthProvider = {
-  login: async ({ email, password }) => {
+  login: async ({ email, password, code }) => {
     try {
-      const { data } = await http<StaffIdentity>('/auth/staff/login', { body: { email, password } });
+      const { data } = await http<StaffIdentity>('/auth/staff/login', { body: { email, password, ...(code ? { code } : {}) } });
       cached = data;
       return { success: true, redirectTo: '/' };
     } catch (e) {
-      return { success: false, error: { name: 'Login', message: (e as ApiHttpError).message } };
+      const err = e as ApiHttpError;
+      // "totpRequired" tells the login page to show the authenticator-code field
+      const name = err.body?.code === 'auth.totpRequired' ? 'totpRequired' : 'Login';
+      return { success: false, error: { name, message: err.message } };
     }
   },
   logout: async () => {

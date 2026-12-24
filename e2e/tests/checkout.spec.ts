@@ -53,9 +53,9 @@ test.describe.serial('order request → admin → withdrawal', () => {
 
     // confirmation
     await expect(page).toHaveURL(/\/de\/kasse\/danke/);
-    const number = page.getByText(/MRK-\d{4}-\d{5}/).first();
+    const number = page.getByText(/MRK-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}/).first();
     await expect(number).toBeVisible();
-    orderNumber = (await number.textContent())!.match(/MRK-\d{4}-\d{5}/)![0];
+    orderNumber = (await number.textContent())!.match(/MRK-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}/)![0];
   });
 
   test('order desk confirms the request in the admin (FR-45)', async ({ page }) => {

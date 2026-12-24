@@ -2,12 +2,13 @@
 
 import { Show } from '@refinedev/antd';
 import { useCustomMutation, useShow, useTranslate, useUpdate } from '@refinedev/core';
-import { App, Button, Card, Checkbox, Col, Descriptions, Form, Input, Modal, Row, Space, Table, Timeline, Typography } from 'antd';
+import { App, Button, Card, Checkbox, Col, Descriptions, Form, Input, Modal, Popconfirm, Row, Space, Table, Timeline, Typography } from 'antd';
 import { PrinterOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import type { OrderItemSnapshot } from '@mermok/shared';
 import { dateTime, euro } from '@/lib/format';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { OrderMessages } from '@/components/OrderMessages';
 import { StatusTag } from '@/components/StatusTag';
 
@@ -83,6 +84,8 @@ export default function OrderShow() {
   const [statusForm] = Form.useForm<{ note?: string; trackingNo?: string; notify: boolean }>();
   const [notesForm] = Form.useForm<{ internalNote?: string; trackingNo?: string }>();
   const { mutate: changeStatus, isLoading: changing } = useCustomMutation();
+  const { mutate: purgeReq } = useCustomMutation();
+  const router = useRouter();
   const { mutate: update, isLoading: savingNotes } = useUpdate();
 
   useEffect(() => {
@@ -122,6 +125,25 @@ export default function OrderShow() {
         <Row gutter={24}>
           <Col xs={24} xl={16}>
             <Card title={t('orders.changeStatus')} style={{ marginBottom: 24 }} extra={<StatusTag status={o.status} />}>
+              {o.status === 'CANCELLED' && (
+                <Popconfirm
+                  title={t('orders.purgeTitle', { number: o.number })}
+                  description={<div style={{ maxWidth: 320 }}>{t('orders.purgeText')}</div>}
+                  okText={t('orders.purgeOk')}
+                  okButtonProps={{ danger: true }}
+                  cancelText={t('buttons.cancel')}
+                  onConfirm={() =>
+                    purgeReq(
+                      { url: `/api/v1/admin/orders/${o.id}`, method: 'delete', values: {}, successNotification: false },
+                      { onSuccess: () => router.push('/orders') },
+                    )
+                  }
+                >
+                  <Button danger style={{ marginBottom: 12 }}>
+                    {t('orders.purge')}
+                  </Button>
+                </Popconfirm>
+              )}
               {o.allowedTransitions.length === 0 ? (
                 <Typography.Text type="secondary">{t('orders.noTransitions')}</Typography.Text>
               ) : (
