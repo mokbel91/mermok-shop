@@ -1,5 +1,5 @@
 # Build from the repo root: docker build -f apps/admin/Dockerfile .
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /app
 
@@ -11,7 +11,7 @@ COPY apps/admin ./apps/admin
 RUN pnpm install --frozen-lockfile --filter @mermok/admin...
 RUN pnpm --filter @mermok/shared build && pnpm --filter @mermok/admin build
 
-FROM node:22-alpine AS run
+FROM node:26-alpine AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3001 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /app/apps/admin/.next/standalone ./
