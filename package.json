@@ -21,8 +21,8 @@
     "e2e": "pnpm --filter @mermok/e2e e2e"
   },
   "devDependencies": {
-    "prettier": "^3.3.3",
-    "turbo": "^2.3.3",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "typescript": "^5.7.2",
     "wait-on": "^8.0.1"
   },
