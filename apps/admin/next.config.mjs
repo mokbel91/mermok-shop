@@ -9,7 +9,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  // videos are uploaded straight to the API host (lib/siteUpload.ts: admin.mermok.de -> api.mermok.de), not via /api/v1
+  "connect-src 'self' https://api.mermok.de",
   "frame-src 'none'",
   "worker-src 'self' blob:",
   "object-src 'none'",
